@@ -13,7 +13,10 @@ rep('<button type="button" class="adminbtn" id="qbtn" hidden>Forslag (0)</button
     '<button type="button" class="adminbtn" id="qbtn" hidden>Forslag (0)</button><button type="button" class="adminbtn" id="admsbtn" hidden>Administratorer</button><button type="button" class="adminbtn" id="loginbtn" hidden>Logg inn</button>')
 
 rep(''' <section>
-  <h2>Påmeldte lag</h2>''', ''' <section>
+  <h2>Historikk</h2>''', ''' <section id="historikk">
+  <h2>Historikk</h2>''')
+rep(''' <section>
+  <h2>Påmeldte lag</h2>''', ''' <section id="halloffame">
   <h2>Hall of Fame</h2>
   <p class="lead">Lagene som har vært med flest ganger og vunnet mest, regnet ut fra alt som er registrert. Lag som har byttet navn telles som samme lag.</p>
   <div class="hofx" id="hofx"></div>
