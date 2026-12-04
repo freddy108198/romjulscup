@@ -25,6 +25,7 @@ function chatAdmin(on){
   if (CH.unsubAll) { CH.unsubAll(); CH.unsubAll = null; }
   if (on) {
     CH.unsubAll = F.onSnapshot(F.collection(web.fs, 'innboks'), s => { CH.threads = s.docs.map(d => ({id:d.id, ...d.data()})).sort((a,b) => (b.upd||'').localeCompare(a.upd||'')); chatBadge(); if (CH.open) chatRender(); }, () => {});
+    devLoad();
     F.getDoc(F.doc(web.fs, 'cfg', 'ai')).then(s => { CH.aiKey = s.exists() ? (s.data().key || null) : null; if (CH.open) chatRender(); }).catch(() => {});
   } else { CH.threads = []; CH.aiKey = null; if (CH.tab !== 'chat') CH.tab = 'chat'; }
   if (CH.open) chatRender(); chatBadge();
@@ -65,7 +66,7 @@ function chatRender(){
       body.innerHTML = `<p class="msg">AI-endringer trenger en API-nøkkel fra Anthropic. ${isSuper ? 'Lag en på console.anthropic.com (API Keys) og lim den inn her. Den lagres i databasen og kan bare leses av admins.' : 'Be eieren av siden legge inn en nøkkel.'}</p>`;
       foot.innerHTML = isSuper ? `<div class="chrow"><input id="chkey" type="password" placeholder="sk-ant-…" autocomplete="off"><button type="button" class="b2 go" data-chkey>Lagre nøkkel</button></div><span class="msg" id="chmsg"></span>` : '';
     } else {
-      body.innerHTML = `<p class="msg">Skriv hva som skal endres, f.eks. «Vinner gutter 2018 var Guttastemning, finale 3-2 mot Lokomotiv Kalinka» eller «Kamp 12 endte 2-1». Du ser endringene før noe lagres.</p>` + CH.ai.map(m => m.role === 'user' ? `<div class="cm me"><div>${esc(m.text)}</div></div>` : `<div class="cm"><div>${esc(m.text)}</div>${m.ops && m.ops.length ? `<ul class="chops">${m.ops.map(o => `<li><code>${esc(o.sti.join(' › '))}</code> ${o.slett ? '<b>slettes</b>' : '= ' + esc(o.verdi_json.slice(0,160))}</li>`).join('')}</ul>${m.applied ? '<small>Brukt og publisert ✓</small>' : m.ok === false ? '<small>Forkastet</small>' : `<div class="btns"><button type="button" class="b2 go" data-chapply="${m.id}">Bruk og publiser</button><button type="button" class="b2" data-chreject="${m.id}">Forkast</button></div>`}` : ''}</div>`).join('') + (CH.aiBusy ? '<p class="msg">Tenker …</p>' : '');
+      body.innerHTML = `<p class="msg">Skriv hva som skal endres, f.eks. «Vinner gutter 2018 var Guttastemning, finale 3-2 mot Lokomotiv Kalinka» eller «Kamp 12 endte 2-1». Du ser endringene før noe lagres.</p>` + CH.ai.map(m => m.role === 'user' ? `<div class="cm me"><div>${esc(m.text)}</div></div>` : `<div class="cm"><div>${esc(m.text)}</div>${m.ops && m.ops.length ? `<ul class="chops">${m.ops.map(o => `<li><code>${esc(o.sti.join(' › '))}</code> ${o.slett ? '<b>slettes</b>' : '= ' + esc(o.verdi_json.slice(0,160))}</li>`).join('')}</ul>${m.applied ? '<small>Brukt og publisert ✓</small>' : m.ok === false ? '<small>Forkastet</small>' : `<div class="btns"><button type="button" class="b2 go" data-chapply="${m.id}">Bruk og publiser</button><button type="button" class="b2" data-chreject="${m.id}">Forkast</button></div>`}` : ''}${m.dev === 'sendt' ? '<small>Sendt videre til utvikleren (Claude). Status vises under.</small>' : m.dev === 'feil' ? '<small>Klarte ikke å sende videre.</small>' : m.role === 'assistant' && !(m.ops||[]).length && m.text ? `<button type="button" class="linkb" data-chdev="${m.id}" style="font-size:12px">Send til utvikleren</button>` : ''}</div>`).join('') + (CH.aiBusy ? '<p class="msg">Tenker …</p>' : '') + ((CH.dev||[]).length ? `<div class="msg" style="margin-top:8px"><b>Ønsker sendt til utvikleren</b>${CH.dev.slice(0,8).map(d => `<div class="cth"><span>${esc((d.sammendrag||d.tekst||'').slice(0,140))}</span><small>${esc(fmtT(d.ts))} · ${d.status==='ferdig'?'✓ ferdig':d.status==='jobber'?'under arbeid':d.status==='avvist'?'ikke gjort':'venter'}${d.svar?' · '+esc(d.svar):''}</small></div>`).join('')}</div>` : '');
       foot.innerHTML = `<div class="chrow"><textarea id="chin" rows="2" placeholder="Hva skal endres?">${esc(CH.pending||'')}</textarea><button type="button" class="b2 go" data-chsend ${CH.aiBusy?'disabled':''}>Send</button></div><span class="msg" id="chmsg"></span>${isSuper ? '<button type="button" class="linkb" data-chkeydel style="font-size:12px">Fjern API-nøkkel</button>' : ''}`;
       CH.pending = null;
     }
@@ -82,6 +83,7 @@ async function chatClick(e){
   if (e.target.closest('[data-chtoai]')) { const t = CH.threads.find(x => x.id === CH.openThread); const g = (t.msgs||[]).filter(m => m.fra === 'gjest').map(m => m.t).join('\n'); CH.tab = 'ai'; CH.pending = `Fra ${t.navn||'en gjest'}: ${g}`; chatRender(); return; }
   if (e.target.closest('[data-chkey]')) { const k = $('chkey').value.trim(); if (!/^sk-ant-/.test(k)) { $('chmsg').textContent = 'Nøkkelen skal starte med sk-ant-'; return; } try { await F.setDoc(F.doc(web.fs,'cfg','ai'), {key:k, by:(web.user.email||'').toLowerCase(), at:new Date().toISOString()}); CH.aiKey = k; chatRender(); } catch(err) { $('chmsg').textContent = 'Klarte ikke å lagre nøkkelen.'; } return; }
   if (e.target.closest('[data-chkeydel]')) { try { await F.deleteDoc(F.doc(web.fs,'cfg','ai')); CH.aiKey = null; chatRender(); } catch(err) {} return; }
+  const dv = e.target.closest('[data-chdev]'); if (dv) { const i = CH.ai.findIndex(x => x.id === dv.dataset.chdev); const q = CH.ai.slice(0,i).reverse().find(x => x.role === 'user'); devSend(q ? q.text : '', CH.ai[i].text, CH.ai[i]); return; }
   const ap = e.target.closest('[data-chapply]'); if (ap) { aiApply(ap.dataset.chapply, ap); return; }
   const rj = e.target.closest('[data-chreject]'); if (rj) { const m = CH.ai.find(x => x.id === rj.dataset.chreject); if (m) m.ok = false; chatRender(); return; }
 }
@@ -105,7 +107,8 @@ async function chatSend(){
     inp.value = '';
   } catch(err) { if (msg) msg.textContent = 'Klarte ikke å sende. Prøv igjen.'; }
 }
-const AI_SCHEMA = {type:'object', additionalProperties:false, required:['svar','endringer'], properties:{
+const AI_SCHEMA = {type:'object', additionalProperties:false, required:['svar','endringer','trenger_utvikler'], properties:{
+  trenger_utvikler:{type:'boolean', description:'true hvis ønsket krever endring i hvordan siden ser ut eller virker (kode/design/nye funksjoner), ikke bare data.'},
   svar:{type:'string', description:'Kort svar på norsk til admin: hva du endrer, eller hva som er uklart.'},
   endringer:{type:'array', items:{type:'object', additionalProperties:false, required:['sti','verdi_json','slett'], properties:{
     sti:{type:'array', items:{type:'string'}, description:'Sti i STATE, f.eks. ["yrs","2018","n","Gutter"] eller ["r","12"]'},
@@ -123,6 +126,8 @@ Datamodell (STATE):
 - off: år uten cup: {"2020":"grunn"}.
 - yrs: per år (nøkkel "2018"): {"n":{"Gutter":16,"Jenter":4} (antall lag), "teams":[{"t":"Lag","k":"Gutter"|"Jenter","g":"Gruppe","l":"Lagleder"}], "m":[{"t":"11:30","s":"Runde","h":"Hjemme","a":"Borte","hs":3,"as":2}], "note":"…","src":"kilde","foto":[{"t":"tekst","id":"fbid"}]}.
 - alias: lag som har byttet navn: [["Nytt navn","Gammelt navn",...]]. Ved endring: sett hele listen med sti ["alias"].
+Hvis admin ber om noe som ikke er en dataendring, men en endring i hvordan siden ser ut eller virker (ny visning, nye felt, design, funksjoner), sett trenger_utvikler=true, gi ingen endringer, og skriv i "svar" en kort oppsummering av ønsket. Det sendes da automatisk videre til utvikleren (Claude) som bygger det. Si aldri bare at noe er umulig.
+
 Bruk minste mulige sti (f.eks. ["yrs","2018","n","Gutter"] = "16"). For lister: sett hele listen med alle gamle elementer pluss endringen. Lov de øverste nøklene: r, sq, hist, aw, off, yrs, alias.
 
 Kampoppsett 2026 (nummer: dag tid runde – hjemme mot borte):
@@ -144,11 +149,29 @@ async function aiAsk(txt){
     const tx = (res.content||[]).filter(b => b.type === 'text').map(b => b.text).join('');
     const out = JSON.parse(tx);
     const ops = (out.endringer||[]).filter(o => Array.isArray(o.sti) && o.sti.length && ['r','sq','hist','aw','off','yrs','alias'].includes(o.sti[0]) && (o.slett || (() => { try { JSON.parse(o.verdi_json); return true; } catch(e) { return false; } })()));
-    CH.ai.push({role:'assistant', text: out.svar || '', ops, id:uid()});
+    const am = {role:'assistant', text: out.svar || '', ops, id:uid()};
+    CH.ai.push(am);
+    if (out.trenger_utvikler) await devSend(txt, out.svar, am);
   } catch(err) {
     const s = err && err.status; CH.ai.push({role:'assistant', text: err && err.msg ? err.msg : s === 401 ? 'API-nøkkelen ble avvist. Sjekk den under «Fjern API-nøkkel».' : s === 429 ? 'For mange forespørsler akkurat nå. Prøv igjen om litt.' : 'AI-en svarte ikke. Prøv igjen.', id:uid()});
   }
   CH.aiBusy = false; chatRender();
+}
+async function devSend(txt, sum, am){
+  const F = web.F, now = new Date().toISOString();
+  try {
+    await F.setDoc(F.doc(F.collection(web.fs, 'utvikling')), {tekst: txt.slice(0,4000), sammendrag: String(sum||'').slice(0,1000), fra: (web.user && web.user.email || '').toLowerCase(), navn: (web.user && web.user.displayName) || '', ts: now});
+    if (am) am.dev = 'sendt';
+  } catch(e) { if (am) am.dev = 'feil'; }
+  devLoad();
+}
+async function devLoad(){
+  try {
+    const F = web.F, s = await F.getDocs(F.collection(web.fs, 'utvikling'));
+    let st = {}; try { st = await (await fetch('utvikling-status.json?' + Date.now(), {cache:'no-store'})).json(); } catch(e) {}
+    CH.dev = s.docs.map(d => ({id:d.id, ...d.data(), status: (st[d.id]||{}).status || 'venter', svar: (st[d.id]||{}).svar || ''})).sort((a,b) => (b.ts||'').localeCompare(a.ts||''));
+  } catch(e) { CH.dev = []; }
+  if (CH.open && CH.tab === 'ai') chatRender();
 }
 async function aiApply(id, btn){
   const m = CH.ai.find(x => x.id === id); if (!m || !m.ops) return;

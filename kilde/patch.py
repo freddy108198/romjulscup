@@ -98,7 +98,7 @@ function renderHof(){
     const rows = arr.filter(x => val(x) > 0).sort((a,b) => val(b)-val(a) || a.n.localeCompare(b.n,'nb')).slice(0, 10);
     let last = null, rk = 0;
     return rows.map((x,i) => { if (val(x) !== last) { rk = i+1; last = val(x); } const cur = currentTeamFor(x.n);
-      return `<li><span class="rk">${rk}</span><span><b>${cur ? `<button type="button" class="linkb" data-hteam="${esc(cur)}">${esc(x.n)}</button>` : esc(x.n)}</b><small>${esc(sub(x))}</small></span><span class="v">${val(x)}</span></li>`; }).join('') || '<li><span></span><span class="msg">Ingen data ennå</span><span></span></li>';
+      return `<li><span class="rk">${rk}</span><span><b><button type="button" class="linkb" data-hteam="${esc(cur || x.n)}">${esc(x.n)}</button></b><small>${esc(sub(x))}</small></span><span class="v">${val(x)}</span></li>`; }).join('') || '<li><span></span><span class="msg">Ingen data ennå</span><span></span></li>';
   };
   const al = x => { const a = aliasNames(x.n); return a.length ? 'Også kjent som ' + a.slice(0,3).join(', ') : ''; };
   $('hofx').innerHTML =
@@ -188,6 +188,33 @@ rep("/* ---------- oppstart ---------- */", open('/home/claude/rc/web.js', encod
 
 rep("  if (yd.src) b += `<p class=\"msg\" style=\"margin:0\">Kilde: ${esc(yd.src)}</p>`;",
     "  const fo = (yd.foto||[]).filter(x => /^\\d{5,25}$/.test(String(x.id||'')));\n  if (fo.length) b += `<div><b>Bilder på Facebook</b><ul style=\"margin:4px 0 0;padding-left:18px;font-size:14px\">${fo.map(x => `<li><a href=\"https://www.facebook.com/photo/?fbid=${x.id}\" target=\"_blank\" rel=\"noopener noreferrer\">${esc(x.t||'Bilde')} ↗</a></li>`).join('')}</ul></div>`;\n  if (yd.src) b += `<p class=\"msg\" style=\"margin:0\">Kilde: ${esc(yd.src)}</p>`;")
+
+# ---------- lagbilder + historiske lagsider ----------
+rep("  if (mode === 'admins') return renderAdmins();\n  const t = openT; if (!t) return;",
+    "  if (mode === 'admins') return renderAdmins();\n  const t = openT; if (!t) return;\n  if (!(t in groupOf)) return renderOldTeam(t);")
+rep("function renderDialog(){", r"""function photoTeam(txt){ return String(txt||'').replace(/\(.*?\)/g,'').trim(); }
+function teamPhotos(t){
+  const s = aliasSet(t), out = [];
+  Object.keys(ST.yrs).sort().forEach(y => (ST.yrs[y].foto||[]).forEach(f => { if (/^\d{5,25}$/.test(String(f.id||'')) && s.has(key(photoTeam(f.t)))) out.push({y:+y, ...f}); }));
+  return out;
+}
+function photosHtml(t){
+  const ph = teamPhotos(t); if (!ph.length) return '';
+  return `<div><b>Lagbilder</b><ul style="margin:4px 0 0;padding-left:18px;font-size:14px">${ph.map(f => `<li><a href="https://www.facebook.com/photo/?fbid=${f.id}" target="_blank" rel="noopener noreferrer">${f.y}: ${esc(f.t)} ↗</a></li>`).join('')}</ul></div>`;
+}
+function renderOldTeam(t){
+  const al = aliasNames(t), th = teamHistory(t), ty = teamYears(t);
+  $('dlgt').textContent = t;
+  $('dlgs').textContent = 'Ikke påmeldt i 2026' + (al.length ? ' · Også kjent som ' + al.join(', ') : '');
+  let b = '';
+  if (th.length || ty.length) b += `<div><b>Historikk</b><div class="msg" style="margin-top:4px">${th.length?'🏆 '+esc(th.join(', '))+'<br>':''}${ty.length?'Med i: '+ty.map(x=>`<button type="button" class="linkb" data-yr="${x.y}">${x.y}${key(x.as)!==key(t)?' ('+esc(x.as)+')':''}</button>`).join(', '):''}</div></div>`;
+  b += photosHtml(t);
+  $('dlgb').innerHTML = b || '<p class="msg">Ingen data om laget ennå.</p>';
+}
+function renderDialog(){""")
+rep("  body += `<div><b>Kamper i 2026</b>", "  body += photosHtml(t);\n  body += `<div><b>Kamper i 2026</b>")
+rep("  const nm = n => { const c = currentTeamFor(n); return c ? `<button type=\"button\" class=\"linkb\" data-team=\"${esc(c)}\">${esc(n)}</button>${key(c)!==key(n)?` <small class=\"msg\">(nå ${esc(c)})</small>`:''}` : esc(n); };",
+    "  const nm = n => { const c = currentTeamFor(n); return c ? `<button type=\"button\" class=\"linkb\" data-team=\"${esc(c)}\">${esc(n)}</button>${key(c)!==key(n)?` <small class=\"msg\">(nå ${esc(c)})</small>`:''}` : `<button type=\"button\" class=\"linkb\" data-team=\"${esc(n)}\">${esc(n)}</button>`; };")
 
 open(sys.argv[2], 'w', encoding='utf-8').write(s)
 print('ok', len(s))
