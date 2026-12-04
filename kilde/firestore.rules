@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function email() { return request.auth.token.email.lower(); }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    // EIER: bytt ut med Freds Google-adresse (små bokstaver) før reglene limes inn i Firebase
+    function isOwner() { return verified() && email() == 'EIER_EPOST'; }
+    function isAdmin() { return isOwner() || (verified() && exists(/databases/$(database)/documents/admins/$(email()))); }
+    function isSuper() { return isOwner() || (isAdmin() && get(/databases/$(database)/documents/admins/$(email())).data.super == true); }
+
+    match /cup/state {
+      allow read: if true;
+      allow write: if isAdmin();
+      match /backup/{b} { allow read, create: if isAdmin(); }
+    }
+    match /admins/{e} {
+      allow get: if verified() && e == email();
+      allow read: if isAdmin();
+      allow write: if isSuper();
+    }
+    match /forslag/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read, update: if isAdmin();
+    }
+  }
+}

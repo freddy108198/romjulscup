@@ -1,0 +1,1239 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Romjulscup Nesodden: kampprogram, live resultater, tabeller og historikk."><style>[hidden]{display:none!important}img{max-width:100%}</style></head><body><!--RC-START-->
+<title>Romjulscup 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday, en lokal cup med lagnavn som er ment å le av
+   IDEA en flombelyst innendørshall om kvelden i romjula, med resultattavla som kort på rekke
+   PICTURE 3D-tidslinje: alle 64 kamper som kort som står på hallgulvet, sveipes gjennom, midtkortet er nå
+   COLOUR mørk hallgrønn scene, hvite kort, gutter blå, jenter rosa, sluttspill gull
+   TYPE Barlow Condensed (tavle) + Inter
+   LAYOUT tittel i scenen øverst, 3D-kortene under, tidsstrek med alle kamper; under: program, tabeller, sluttspill */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f2f5f3,#0d1512);--surface:light-dark(#fff,#15211c);--ink:light-dark(#0f2219,#e5efe9);--muted:light-dark(#5a6d63,#93a79c);--line:light-dark(#d9e3dd,#24352d);
+ --pitch:light-dark(#17784c,#5fd19a);--pitch-soft:light-dark(#dff1e7,#163628);--boys:light-dark(#1f5f99,#86bdf0);--boys-soft:light-dark(#e3edf7,#18304a);
+ --girls:light-dark(#b02e62,#f193b8);--girls-soft:light-dark(#f8e3ec,#45192c);--ko:light-dark(#8a5a00,#f1c46a);--ko-soft:light-dark(#fbf0d9,#3c2f12);--hl:light-dark(#fff2b3,#433c12);
+ --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);overflow-x:clip;margin:0}
+.wrapx{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1180px;margin:0 auto;width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,.stage:focus-visible{outline:2px solid var(--pitch);outline-offset:2px}
+.hall{background:radial-gradient(120% 80% at 50% 0%,#1e4a35 0,#0c1b15 55%,#08110d 100%);color:#e8f3ec;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(38px,7vw,58px)/1 var(--display);margin:0;letter-spacing:-.01em}
+.sub{margin:6px 0 0;color:#a9c4b5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #2f5a46;border-radius:999px;padding:6px 12px;font-size:14px;background:#0f2a1f;white-space:nowrap}
+.chip b{font-variant-numeric:tabular-nums}
+.dot{width:8px;height:8px;border-radius:50%;background:#5fd19a}
+.live .dot{background:#ff5a4e;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.adminbtn{border:1px solid #5a7c6b;background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;color:#e8f3ec}
+.adminbtn[aria-pressed=true]{background:#f1c46a;color:#2a1d00;border-color:#f1c46a}
+.stage{position:relative;height:clamp(390px,58vh,470px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-top:10px;cursor:grab}
+.stage.drag{cursor:grabbing}
+.floor{position:absolute;left:-60%;right:-60%;bottom:0;height:62%;transform:perspective(700px) rotateX(72deg);transform-origin:50% 100%;background-image:repeating-linear-gradient(90deg,rgba(130,230,180,.22) 0 2px,transparent 2px 140px),linear-gradient(rgba(40,120,80,0),rgba(40,140,90,.35));pointer-events:none}
+.beam{position:absolute;top:-20%;width:40%;height:120%;background:radial-gradient(closest-side,rgba(255,255,230,.07),transparent);pointer-events:none}
+.scene{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 30%}
+.cards{position:absolute;left:50%;top:47%;transform-style:preserve-3d}
+.card{--w:min(258px,68vw);position:absolute;width:var(--w);height:312px;left:calc(var(--w)/-2);top:-156px;border-radius:14px;background:#f8fbf9;color:#10231a;box-shadow:0 22px 40px -12px rgba(0,0,0,.6);padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px;border-top:6px solid var(--c,#17784c);will-change:transform}
+.card.Gutter{--c:#2f74b5}.card.Jenter{--c:#c63c73}.card.ko{--c:#d39a1c}.card.fin{background:linear-gradient(#fff8e6,#f8fbf9 40%)}
+.card.me{box-shadow:0 0 0 3px #f1c46a,0 22px 40px -12px rgba(0,0,0,.6)}
+.card.night{background:linear-gradient(#152b3f,#0c1622);color:#dbe8f5;border-top-color:#8fb4d9;justify-content:center;align-items:center;text-align:center}
+.night .moon{width:54px;height:54px;border-radius:50%;box-shadow:inset -14px -6px 0 0 #f3e6b0;transform:rotate(-20deg);margin-bottom:8px}
+.ct{display:flex;justify-content:space-between;align-items:baseline}
+.ct .t{font:800 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.ct .n{font-size:13px;color:#5a6d63;white-space:nowrap}
+.tag{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:#e9efeb;color:#2b4a3b}
+.Gutter .tag{background:#e3edf7;color:#1f5f99}.Jenter .tag{background:#f8e3ec;color:#a02a59}.ko .tag{background:#fbf0d9;color:#7a4f00}
+.teams{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;border-block:1px solid #e1e8e4;padding-block:8px}
+.row{display:flex;align-items:center;gap:8px}
+.nm{flex:1;font-weight:600;font-size:15px;line-height:1.25;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nm.ph{font-weight:500;font-style:italic;color:#5a6d63}
+.nm.w::after{content:" ✓";color:#17784c}
+.sc{font:800 34px/1 var(--display);min-width:24px;text-align:right;font-variant-numeric:tabular-nums}
+.sc.none{color:#c3cec8}
+.stp{display:flex;align-items:center;gap:4px}
+.stp button{width:34px;height:34px;border-radius:8px;border:1px solid #c9d6cf;background:#fff;font-size:20px;line-height:1;font-weight:600;color:#10231a}
+.stp .sc{min-width:26px;text-align:center}
+.st{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;color:#5a6d63;min-height:28px}
+.st .live{color:#c4271c;font-weight:600}
+.st .done{color:#17784c;font-weight:600}
+.mini{border:1px solid #c9d6cf;background:#fff;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;color:#10231a}
+.mini[aria-pressed=true]{background:#10231a;color:#fff}
+.gl{font-size:11.5px;color:#5a6d63;line-height:1.3;margin:-4px 0 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gls{font-size:12.5px;color:#5a6d63;margin-top:3px;grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.topsc td:first-child{width:28px}
+.pen{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:12.5px}
+.nav{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px;align-items:center;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nb{width:44px;height:44px;border-radius:50%;border:1px solid #3d6b55;background:rgba(10,25,19,.75);color:#e8f3ec;font-size:20px}
+.navlbl{font:700 18px var(--display);letter-spacing:.02em;background:rgba(10,25,19,.75);border:1px solid #2f5a46;border-radius:999px;padding:9px 16px;white-space:nowrap}
+.scrub{padding-block:6px 20px;display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center}
+.srow>span{font:700 15px var(--display);color:#a9c4b5}
+.track{position:relative;height:34px;border-bottom:1px solid #2f5a46}
+.tk{position:absolute;bottom:0;width:7px;margin-left:-3.5px;height:22px;border:0;padding:0;border-radius:3px 3px 0 0;background:#3c5c4d}
+.tk.Gutter.d{background:#6aa8e4}.tk.Jenter.d{background:#ef86b0}.tk.ko{height:30px}.tk.ko.d{background:#f1c46a}
+.tk.f{outline:2px solid #fff;outline-offset:1px}
+.hr{position:absolute;bottom:-17px;font-size:11px;color:#7f9c8d;transform:translateX(-50%)}
+.nowl{position:absolute;top:-4px;bottom:0;width:2px;background:#ff5a4e}
+main{display:flex;flex-direction:column;gap:44px;padding-block:32px 120px}
+h2{font:700 32px/1.05 var(--display);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 14px;max-width:68ch}
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid var(--line);margin-bottom:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{font-weight:600;font-size:14px;color:var(--muted);background:none;border:0;padding:8px 14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{font:500 16px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;flex:1 1 220px;max-width:420px}
+.next{flex-basis:100%;font-size:14px;color:var(--ink);background:var(--hl);border-radius:8px;padding:8px 12px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;align-items:start}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.dayh h3{font:700 24px var(--display);margin:0}.dayh span{color:var(--muted);font-size:14px}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.m{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 12px;padding:9px 14px;border-top:1px solid var(--line);align-items:center;cursor:pointer;width:100%;text-align:left;background:none;border-inline:0;border-bottom:0}
+.m:first-child{border-top:0}
+.m:hover{background:color-mix(in srgb,var(--pitch) 6%,transparent)}
+.m .t{font:700 21px/1 var(--display);font-variant-numeric:tabular-nums}
+.m .n{color:var(--muted);font-size:12px;margin-top:2px;white-space:nowrap}
+.m .tm{display:flex;flex-direction:column;gap:1px}
+.m .tm span{font-weight:600;overflow-wrap:anywhere}
+.m .tm span.ph{font-weight:500;font-style:italic;color:var(--muted)}
+.m .tm span.me{background:var(--hl);border-radius:4px;padding:0 4px;margin-inline:-4px;align-self:flex-start}
+.m .tm span.w{color:var(--pitch)}
+.m .res{display:flex;flex-direction:column;align-items:end;font:800 21px/1.05 var(--display);font-variant-numeric:tabular-nums}
+.m .res small{font:600 11px var(--body);color:var(--muted)}
+.m .lbl{grid-column:2/4;font-size:12px;font-weight:600}
+.lbl.Gutter{color:var(--boys)}.lbl.Jenter{color:var(--girls)}.lbl.ko{color:var(--ko)}
+.m.live{background:color-mix(in srgb,#ff5a4e 9%,transparent)}
+.empty{padding:16px 14px;color:var(--muted)}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.g{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.g h3{font:700 21px var(--display);margin:0 0 4px;display:flex;justify-content:space-between;align-items:baseline}
+.g h3 small{font:500 12px var(--body);color:var(--muted)}
+.g.jenter h3{color:var(--girls)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:5px 4px;text-align:right;font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:600;border-top:0}
+td.l,th.l{text-align:left;width:100%}
+td.l{font-weight:600;overflow-wrap:anywhere}
+td.p{font-weight:700}
+tr.q td:first-child{box-shadow:inset 3px 0 var(--pitch)}
+tr.q3 td:first-child{box-shadow:inset 3px 0 var(--ko)}
+tr.me td.l{background:var(--hl)}
+.note{color:var(--muted);font-size:14px;margin:10px 0 0;max-width:72ch}
+.bracket{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:14px;min-width:820px}
+.bcol{display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.bcol h4{font:700 16px var(--display);color:var(--muted);margin:0;text-transform:none}
+.bm{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:grid;gap:2px;font-size:14px;text-align:left;width:100%}
+.bm .r{display:flex;justify-content:space-between;gap:8px}
+.bm .r span:first-child{overflow-wrap:anywhere}
+.bm .r b{font-variant-numeric:tabular-nums}
+.bm .ph{color:var(--muted);font-style:italic}
+.bm .w{font-weight:700;color:var(--pitch)}
+.bm .meta{font-size:11.5px;color:var(--muted)}
+.bm.fin{border-color:var(--ko);background:var(--ko-soft)}
+.jb{display:grid;grid-template-columns:repeat(2,minmax(200px,1fr));gap:14px;max-width:560px;min-width:440px}
+.champ{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.champ div{background:var(--ko-soft);color:var(--ko);border-radius:10px;padding:10px 14px;font-weight:600}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600}
+details table td{text-align:left}
+details table td:first-child{color:var(--muted);width:2.4em}
+.abar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#10231a;color:#fff;padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+.abar button{border-radius:999px;padding:9px 18px;font-weight:700;border:1px solid #5a7c6b;background:transparent;color:#fff}
+.abar button.go{background:#f1c46a;color:#2a1d00;border-color:#f1c46a}
+.abar span{font-size:14px}
+footer{color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+.linkb{background:none;border:0;padding:0;color:var(--boys);font-weight:600;text-decoration:underline;text-underline-offset:2px;text-align:left}
+.ygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px 16px;margin-top:6px}.ygrid ul{margin:2px 0 0;padding-left:18px;font-size:14px}
+.ytab{margin-top:6px}.ytab td,.ytab th{text-align:left}
+.printb{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.card.yr{background:linear-gradient(160deg,#fff6dc,#f3e3b4);border-top-color:#b8860b;color:#3a2a00}
+.card.yr .big{font:800 64px/.9 var(--display);letter-spacing:-.02em}
+.card.yr .wn{display:grid;gap:8px;flex:1;align-content:center;border-block:1px solid rgba(120,90,0,.2);padding-block:8px}
+.card.yr .wn div{display:grid;gap:0}
+.card.yr .wn small{font-size:12px;color:#7a5a10;font-weight:600}
+.card.yr .wn b{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.card.yr .wn i{font-size:12.5px;color:#7a5a10}
+.card.yr .wn .unk{font-weight:500;font-style:italic;color:#8a7440}
+.card.yr.off{background:linear-gradient(160deg,#e8ebee,#d5dade);color:#3d464d;border-top-color:#8c969e}
+.card.start{background:linear-gradient(#17784c,#0f5536);color:#fff;border-top-color:#f1c46a;justify-content:center}
+.tk.hy{background:#b8860b;height:22px}.tk.hy.un{background:#5d5232}.tk.hy.off{background:#39444a;height:10px}
+.teamgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.tt{display:grid;gap:2px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;border-left:4px solid var(--boys)}
+.tt.Jenter{border-left-color:var(--girls)}
+.tt b{overflow-wrap:anywhere}.tt span{font-size:13px;color:var(--muted)}.tt em{font-style:normal;font-size:12.5px;color:var(--ko);font-weight:600}
+.tt:hover{border-color:var(--pitch)}
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100svh - 40px);background:var(--surface);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(5,15,10,.6)}
+.dh{position:sticky;top:0;background:var(--surface);padding:16px 18px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:start;z-index:1}
+.dh h3{font:800 30px/1 var(--display);margin:0;overflow-wrap:anywhere}
+.dh p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.x{border:1px solid var(--line);background:none;border-radius:50%;width:38px;height:38px;font-size:18px;flex:none}
+.db{padding:14px 18px 20px;display:grid;gap:14px}
+.pl{display:grid;gap:6px}
+.pr{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.pr .top2{display:flex;gap:10px;align-items:center}
+.pr .nr{font:800 22px var(--display);min-width:28px;color:var(--pitch);font-variant-numeric:tabular-nums}
+.pr .pn{flex:1;font-weight:600;overflow-wrap:anywhere;background:none;border:0;padding:0;text-align:left}
+.pr a{color:var(--boys);font-size:14px;font-weight:600;white-space:nowrap}
+.pr .fact{margin:8px 0 2px;font-size:14.5px;white-space:pre-wrap}
+.frm{display:grid;gap:8px;background:color-mix(in srgb,var(--ko) 8%,transparent);border:1px dashed var(--ko);border-radius:10px;padding:10px 12px}
+.frm label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--muted)}
+.frm input,.frm textarea{font:16px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
+.frm textarea{min-height:90px;resize:vertical}
+.frow{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.b2{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14px}
+.b2.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.b2.ai{background:var(--ko-soft);color:var(--ko);border-color:var(--ko)}
+.b2:disabled{opacity:.5}
+.msg{font-size:13.5px;color:var(--muted)}
+.hof{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.hy2{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:4px;text-align:left;align-content:start}
+.hy2 h4{font:800 26px/1 var(--display);margin:0;color:var(--ko)}
+.hy2 div{font-size:14px}.hy2 small{color:var(--muted)}
+.hy2.off h4{color:var(--muted)}
+.titles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.titles span{background:var(--ko-soft);color:var(--ko);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.prev{display:grid;gap:6px}
+.hofx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.hofx .g{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.hofx h3{font:800 22px/1.1 var(--display);margin:0 0 8px;color:var(--ko)}
+.hofx ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.hofx li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:14px}
+.hofx li .rk{font:800 18px var(--display);color:var(--muted);text-align:right}
+.hofx li:nth-child(1) .rk{color:var(--ko)}
+.hofx li b{font-weight:600}.hofx li small{display:block;color:var(--muted);font-size:12px}
+.hofx li .v{font:800 20px var(--display);font-variant-numeric:tabular-nums}
+.hy2 .cnt{color:var(--muted);font-size:13px}
+.yed{display:grid;gap:8px}.yed .frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.adml{display:grid;gap:6px}.adml div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prev label{display:flex;gap:8px;align-items:start;font-size:14px}
+@media(max-width:600px){.srow{grid-template-columns:58px minmax(0,1fr)}.tk{width:4px;margin-left:-2px}.m{grid-template-columns:46px minmax(0,1fr) auto;padding:9px 12px}th,td{padding:5px 3px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.live .dot{animation:none}}
+</style>
+
+<div class="hall wrapx">
+ <div class="inner">
+  <div class="top">
+   <div>
+    <h1>Romjulscup 2026</h1>
+    <p class="sub">2. og 3. juledag, 26.–27. desember · 64 kamper · 24 guttelag og 5 jentelag</p>
+   </div>
+   <div class="chips"><span class="chip" id="status"><i class="dot"></i><span>…</span></span><span class="chip"><b id="played">0</b> av 64 spilt</span><button type="button" class="adminbtn" id="qbtn" hidden>Forslag (0)</button><button type="button" class="adminbtn" id="admsbtn" hidden>Administratorer</button><button type="button" class="adminbtn" id="loginbtn" hidden>Logg inn</button><button type="button" class="adminbtn" id="adminbtn" hidden aria-pressed="false">Admin</button></div>
+  </div>
+  <div class="stage" id="stage" tabindex="0" aria-label="Tidslinje over kampene. Bruk piltastene for å bla.">
+   <div class="beam" style="left:5%"></div><div class="beam" style="right:5%"></div>
+   <div class="floor" id="floor"></div>
+   <div class="scene"><div class="cards" id="cards"></div></div>
+   <div class="nav"><button type="button" class="nb" id="prev" aria-label="Forrige kamp">‹</button><span class="navlbl" id="navlbl">…</span><button type="button" class="nb" id="next" aria-label="Neste kamp">›</button></div>
+  </div>
+  <div class="scrub" id="scrub"></div>
+ </div>
+</div>
+
+<main class="wrapx"><div class="inner" style="display:flex;flex-direction:column;gap:44px">
+ <section id="program">
+  <h2>Kampprogram</h2>
+  <p class="lead">Trykk på en kamp for å se den i tidslinjen. Velg laget ditt, så følger siden det gjennom gruppespill og sluttspill.</p>
+  <div class="controls" role="group" aria-label="Filter">
+   <div class="seg" id="seg"><button type="button" data-k="Alle" aria-pressed="true">Alle</button><button type="button" data-k="Gutter" aria-pressed="false">Gutter</button><button type="button" data-k="Jenter" aria-pressed="false">Jenter</button></div>
+   <select id="team" aria-label="Følg ett lag"><option value="">Følg laget ditt …</option></select>
+   <button type="button" class="printb" id="printb" hidden>Last ned kampskjema for utskrift</button>
+   <div class="next" id="nextm" hidden></div>
+  </div>
+  <div class="days" id="days"></div>
+ </section>
+ <section>
+  <h2>Tabeller</h2>
+  <p class="lead">Regnes ut fortløpende fra resultatene: 3 poeng for seier, 1 for uavgjort. Ved likt: målforskjell, så scorede mål.</p>
+  <div class="tables" id="tables"></div>
+  <div class="g" style="margin-top:14px"><h3>Toppscorere <small>fra målscorerne som er lagt inn</small></h3><div class="scroll"><table id="topsc" class="topsc"></table></div></div>
+  <div class="g" style="margin-top:14px"><h3>Beste treere <small>4 av 6 går videre</small></h3><div class="scroll"><table id="thirds"></table></div></div>
+ </section>
+ <section>
+  <h2>Sluttspill</h2>
+  <p class="lead">Fylles ut automatisk når en gruppe er ferdigspilt og når kampene er avgjort.</p>
+  <div class="champ" id="champ"></div>
+  <div class="scroll"><div class="bracket" id="bracket"></div></div>
+  <h3 style="font:700 22px var(--display);margin:22px 0 10px;color:var(--girls)">Jenteklassen</h3>
+  <div class="scroll"><div class="jb" id="jbracket"></div></div>
+ </section>
+ <section>
+  <h2>Lag og kamptropper</h2>
+  <p class="lead">Trykk på et lag for å se troppen, lenker til spillerne og faktasider.</p>
+  <div class="teamgrid" id="teamgrid"></div>
+ </section>
+ <section>
+  <h2>Historikk</h2>
+  <p class="lead">Vinnerne siden starten. Trykk på et år for deltakere og resultater, eller sveip til venstre i tidslinjen for å reise bakover i tid.</p>
+  <div class="titles" id="titles"></div>
+  <div class="hof" id="hof"></div>
+  <div class="btns" id="addyr" hidden style="margin-top:12px"><input id="addyr-y" type="number" inputmode="numeric" placeholder="År, f.eks. 2018" style="max-width:170px"><button type="button" class="b2 go" id="addyr-go">Åpne / legg til år</button></div>
+  <div class="frm" id="aiimp" hidden style="margin-top:16px">
+   <b>Importer resultater med AI</b>
+   <span class="msg">Lim inn tekst fra et innlegg, eller legg ved skjermbilder av resultatsider. AI-en leser ut vinnere, kåringer, deltakerlag og kampresultater, og du godkjenner før noe legges inn.</span>
+   <label>Hvilket år gjelder det? (tomt = AI finner ut)<input id="impyear" type="number" inputmode="numeric" placeholder="F.eks. 2019" style="max-width:160px"></label>
+   <label>Tekst<textarea id="imptext" placeholder="F.eks. «Slik endte cupen! Grattis til Skjeggefaen og Tits i taka»"></textarea></label>
+   <label>Bilder<input type="file" id="impimg" accept="image/*" multiple></label>
+   <div class="btns"><button type="button" class="b2 ai" id="impgo">Hent ut med AI</button><span class="msg" id="impmsg"></span></div>
+   <div class="prev" id="impprev"></div>
+  </div>
+ </section>
+ <section>
+  <h2>Hall of Fame</h2>
+  <p class="lead">Lagene som har vært med flest ganger og vunnet mest, regnet ut fra alt som er registrert. Lag som har byttet navn telles som samme lag.</p>
+  <div class="hofx" id="hofx"></div>
+  <p class="msg" id="hofnote" style="margin-top:10px"></p>
+ </section>
+ <section>
+  <h2>Påmeldte lag</h2>
+  <div style="display:grid;gap:10px">
+   <details><summary>Gutteklassen (24 lag)</summary><div class="scroll"><table id="gt"></table></div></details>
+   <details><summary>Jenteklassen (5 lag)</summary><div class="scroll"><table id="jt"></table></div></details>
+  </div>
+ </section>
+ <footer id="foot">Romjulscup 2026, kampoppsett versjon 2.</footer>
+</div></main>
+<dialog id="dlg"><div class="dh"><div><h3 id="dlgt"></h3><p id="dlgs"></p></div><button type="button" class="x" id="dlgx" aria-label="Lukk">✕</button></div><div class="db" id="dlgb"></div></dialog>
+<div class="abar" id="abar" hidden><span id="abtxt"></span><button type="button" id="discard">Forkast</button><button type="button" class="go" id="save">Lagre og publiser</button></div>
+
+<script id="rcdata" type="application/json">{"v": 2, "r": {}, "sq": {}, "hist": [{"y": 2013, "k": "Gutter", "w": "FC Farsmelk", "note": "Første cup ifølge lagpresentasjonene fra 2017"}, {"y": 2013, "k": "Jenter"}, {"y": 2014, "k": "Gutter", "w": "Vika Taka", "note": "MVP: Nikko Aasen"}, {"y": 2014, "k": "Jenter"}, {"y": 2015, "k": "Gutter", "w": "Lokomotiv Kalinka"}, {"y": 2015, "k": "Jenter", "w": "1450 Hooligans"}, {"y": 2016, "k": "Gutter", "w": "FC Farsmelk", "note": "Vika Taka tok bronse"}, {"y": 2016, "k": "Jenter", "note": "Trolig De Verste Jentene (ikke bekreftet)"}, {"y": 2017, "k": "Gutter", "w": "Guttastemning", "note": "Vika Taka tok bronse. FC Gegenpress trolig i finalen."}, {"y": 2017, "k": "Jenter", "w": "FC Henning"}, {"y": 2018, "k": "Gutter"}, {"y": 2018, "k": "Jenter"}, {"y": 2019, "k": "Gutter", "note": "Rekord med 24 lag"}, {"y": 2019, "k": "Jenter"}, {"y": 2022, "k": "Gutter", "w": "Kommer ila. kvelden", "note": "Comeback etter to år uten cup"}, {"y": 2022, "k": "Jenter", "w": "#MeToo"}, {"y": 2023, "k": "Gutter", "w": "Øsh med følge", "f": "Musefellas"}, {"y": 2023, "k": "Jenter", "w": "Titsi-Taka", "f": "Vintoget"}, {"y": 2024, "k": "Gutter", "w": "Av med BH, på med GH", "f": "Willy Wankers"}, {"y": 2024, "k": "Jenter", "w": "Farlig Tversover"}, {"y": 2025, "k": "Gutter", "w": "Skjeggefaen"}, {"y": 2025, "k": "Jenter", "w": "Tits i taka"}], "aw": [{"y": 2015, "k": "Gutter", "t": "Toppscorer", "n": "Casper De Capua"}, {"y": 2015, "k": "Jenter", "t": "Toppscorer", "n": "Amalie Salamonsen"}, {"y": 2015, "k": "Jenter", "t": "Årets spiller", "n": "Nora Birkelund"}, {"y": 2018, "k": "Gutter", "t": "Årets spiller", "n": "Emil Simmons"}, {"y": 2018, "k": "Gutter", "t": "Toppscorer", "n": "Henrik Lunqvist"}, {"y": 2018, "k": "Jenter", "t": "Årets spiller", "n": "Mathilde Palmers"}, {"y": 2018, "k": "Jenter", "t": "Toppscorer", "n": "Linn Johnsen"}, {"y": 2017, "k": "Gutter", "t": "Årets spiller", "n": "Henrik Lunqvist"}, {"y": 2014, "k": "Gutter", "t": "MVP", "n": "Nikko Aasen"}], "off": {"2020": "Ikke arrangert (covid)", "2021": "Avlyst på grunn av covid-restriksjoner"}, "upd": null, "yrs": {"2015": {"teams": [{"t": "Tunnelsyn", "k": "Gutter", "g": "Gruppe 1"}, {"t": "Chat shit get banged", "k": "Gutter", "g": "Gruppe 1"}, {"t": "Skinkekameratene", "k": "Gutter", "g": "Gruppe 1", "l": "Adrian Tjernsli"}, {"t": "Prostatakameratene", "k": "Gutter", "g": "Gruppe 1", "l": "R. Johnsen"}, {"t": "Svett med Tvedt", "k": "Gutter", "g": "Gruppe 1"}, {"t": "FC Farsmelk", "k": "Gutter", "g": "Gruppe 2", "l": "M. Lindheim"}, {"t": "Trailer Park Boys", "k": "Gutter", "g": "Gruppe 2", "l": "F. Skøien"}, {"t": "Kompani Bang", "k": "Gutter", "g": "Gruppe 2", "l": "L. Bang-Ellingsen"}, {"t": "Nesodden Silverbacks", "k": "Gutter", "g": "Gruppe 2", "l": "E. Larnøy"}, {"t": "Viki-Taka", "k": "Gutter", "g": "Gruppe 3", "l": "A.B. Eriksen"}, {"t": "Tekkersslovakia", "k": "Gutter", "g": "Gruppe 3", "l": "Lars Neerbye"}, {"t": "Sistevalget", "k": "Gutter", "g": "Gruppe 3", "l": "P. Garder"}, {"t": "Lekves legionærer med mer", "k": "Gutter", "g": "Gruppe 3", "l": "Kyrre Lekve"}, {"t": "Anders og gjengen", "k": "Gutter", "g": "Gruppe 4", "l": "M. Rønningen"}, {"t": "En hyllest til mamma", "k": "Gutter", "g": "Gruppe 4", "l": "Tallak G.O. Bright-Taylor"}, {"t": "STG", "k": "Gutter", "g": "Gruppe 4", "l": "Casper De Capua"}, {"t": "Ribba IL", "k": "Gutter", "g": "Gruppe 4", "l": "K. og S. Haugstad"}, {"t": "Liggeunderlaget", "k": "Jenter", "g": "Gruppe 5 (jenter)", "l": "V. Skagen"}, {"t": "Hooligans", "k": "Jenter", "g": "Gruppe 5 (jenter)", "l": "J.M. Sandnes"}, {"t": "Håndball er best", "k": "Jenter", "g": "Gruppe 5 (jenter)"}, {"t": "Shirts of Neon", "k": "Jenter", "g": "Gruppe 5 (jenter)", "l": "K. Andersen"}, {"t": "FC Underdågsa", "k": "Jenter", "g": "Gruppe 5 (jenter)", "l": "M. Eriksen"}], "m": [{"s": "Kvartfinale", "h": "Tunnelsyn", "a": "FC Farsmelk"}, {"s": "Kvartfinale", "h": "Trailer Park Boys", "a": "Skinkekameratene"}], "note": "Ny rekord med 21 lag. Vinnere: Lokomotiv Kalinka og 1450 Hooligans (vinnermiddag 28.12.2015).", "src": "Facebook-innlegg desember 2015", "n": {"Gutter": 17, "Jenter": 5}}, "2016": {"teams": [{"t": "Lokomotiv Kalinka", "k": "Gutter", "g": "Gruppe A", "l": "Casper De Capua"}, {"t": "1-4-5-smultring", "k": "Gutter", "g": "Gruppe A", "l": "Lars AM Bang-Ellingsen"}, {"t": "Svett med Tvedt", "k": "Gutter", "g": "Gruppe A", "l": "Erik Nakkerud"}, {"t": "(T)unge Spillere", "k": "Gutter", "g": "Gruppe A", "l": "Omar Herrada Berg"}, {"t": "Prostatakameratene", "k": "Gutter", "g": "Gruppe A", "l": "Roger S. Johansen"}, {"t": "Anders og Gjengen", "k": "Gutter", "g": "Gruppe B", "l": "Magnus Rønningen"}, {"t": "FK Forflytning", "k": "Gutter", "g": "Gruppe B", "l": "Fredrik Lund Vang"}, {"t": "GBC Arntzen og Co.", "k": "Gutter", "g": "Gruppe B", "l": "Mats Øyvind Arntzen"}, {"t": "Neinei Toure", "k": "Gutter", "g": "Gruppe B", "l": "Sondre Haugstad"}, {"t": "Nesodden Silverbacks", "k": "Gutter", "g": "Gruppe B", "l": "Erik Larnøy"}, {"t": "FC Farsmelk", "k": "Gutter", "g": "Gruppe C", "l": "Markus Lindheim"}, {"t": "Vika-Taka", "k": "Gutter", "g": "Gruppe C", "l": "Aleksander Bergli Eriksen"}, {"t": "En hyllest til mamma", "k": "Gutter", "g": "Gruppe C", "l": "Tallak Bright Taylor"}, {"t": "Bjørnemyr Tigers Reunited", "k": "Gutter", "g": "Gruppe C", "l": "Ulrik S Hagstrøm"}, {"t": "Melkemannens sønner", "k": "Gutter", "g": "Gruppe C", "l": "Daniel Strøm Rausland"}, {"t": "Team Lakenskrekk", "k": "Jenter", "g": "Gruppe D (jenter)", "l": "Gry MM Svae"}, {"t": "De Verste Jentene", "k": "Jenter", "g": "Gruppe D (jenter)", "l": "June Moghal Sandes"}, {"t": "Håndball er best", "k": "Jenter", "g": "Gruppe D (jenter)", "l": "Synne Kibsgaard Andersen"}, {"t": "Håndball er best 2", "k": "Jenter", "g": "Gruppe D (jenter)", "l": "Synne Kibsgaard Andersen"}], "m": [{"t": "11:30", "s": "Mellomspill", "h": "Svett med Tvedt", "a": "Anders og Gjengen"}, {"t": "11:45", "s": "Semifinale jenter", "h": "Team Lakenskrekk", "a": "Håndball er best"}, {"t": "12:00", "s": "Mellomspill", "h": "Vika-Taka", "a": "Svett med Tvedt"}, {"t": "12:15", "s": "Semifinale jenter", "h": "De Verste Jentene", "a": "Håndball er best 2"}, {"t": "12:30", "s": "Mellomspill", "h": "Anders og Gjengen", "a": "Vika-Taka"}], "note": "15 guttelag og 4 jentelag. Gruppevinnere: Lokomotiv Kalinka, FC Farsmelk og GBC Arntzen og Co. FC Farsmelk vant, Vika Taka tok bronse.", "src": "Facebook: gruppeark 18.12.2016 og innlegg 27.12.2016", "n": {"Gutter": 15, "Jenter": 4}}, "2017": {"teams": [{"t": "FC Farsmelk", "k": "Gutter", "l": "Markus Lindheim"}, {"t": "Svett med Tvedt", "k": "Gutter", "l": "Erik Nakkerud"}, {"t": "Vika-Taka", "k": "Gutter", "l": "Aleksander Bergli Eriksen"}, {"t": "Guttastemning GK", "k": "Gutter", "l": "Øystein Lekve"}, {"t": "Prostatakameratene", "k": "Gutter", "l": "Roger Sollied Johansen"}, {"t": "Vi fant Ø på en rasteplass", "k": "Gutter", "l": "Mats Ø. Arntzen"}, {"t": "Ben Dover BK", "k": "Gutter", "l": "Casper De Capua"}, {"t": "Boysa", "k": "Gutter", "l": "Anel R. Ibisevic"}, {"t": "Anders og gjengen", "k": "Gutter", "l": "Magnus Rønningen"}, {"t": "Nesodden Silverbacks", "k": "Gutter", "l": "Håvard Lidal"}, {"t": "Bjørnemyr Tigers ReUnited 1453", "k": "Gutter", "l": "Ulrik S. Hagstrøm"}, {"t": "7 Flasker vodka", "k": "Gutter", "l": "Omar Herreda Berg"}, {"t": "Goals\"R\"Us", "k": "Gutter", "l": "Ola Vatten"}, {"t": "FC Gegenpress", "k": "Gutter"}, {"t": "Gutta", "k": "Gutter"}, {"t": "San Marino", "k": "Gutter"}, {"t": "FC Henning", "k": "Jenter", "l": "Elisabeth Fagereng"}, {"t": "Vintåget", "k": "Jenter", "l": "Gry Martens Meyer Svae"}, {"t": "Side Effect", "k": "Jenter"}, {"t": "Fotballfruer", "k": "Jenter"}], "m": [{"t": "13:35", "s": "Kvartfinale", "h": "FC Farsmelk", "a": "FC Gegenpress"}, {"t": "13:50", "s": "Kvartfinale", "h": "Ben Dover BK", "a": "Gutta"}, {"t": "14:05", "s": "Kvartfinale", "h": "Vi fant Ø på en rasteplass", "a": "Guttastemning GK"}, {"t": "14:20", "s": "Kvartfinale", "h": "San Marino", "a": "Vika-Taka"}], "note": "20 guttelag og 4 jentelag ifølge innleggene. Vinnere Guttastemning og FC Henning, Vika Taka bronse. Laglista er ufullstendig.", "src": "Facebook-innlegg desember 2017", "n": {"Gutter": 20, "Jenter": 4}, "foto": [{"t": "Guttastemning (vinnere)", "id": "1426575764135254"}, {"t": "San Marino", "id": "1417952078330956"}, {"t": "Prostatakameratene", "id": "1418411851618312"}, {"t": "Guttastemning", "id": "1418520008274163"}, {"t": "Goals\"R\"Us", "id": "1419216078204556"}, {"t": "Vi fant Ø på en rasteplass", "id": "1420445754748255"}, {"t": "Svett med Tvedt", "id": "1422072407918923"}, {"t": "Vika-Taka", "id": "1423554231104074"}, {"t": "Bjørnemyr Tigers ReUnited 1453", "id": "1423679064424924"}, {"t": "Boysa", "id": "1424061987719965"}, {"t": "FC Farsmelk", "id": "1424087017717462"}, {"t": "Side Effect", "id": "1424858347640329"}, {"t": "Vintåget", "id": "1424878997638264"}, {"t": "Fotballfruer", "id": "1424892214303609"}, {"t": "FC Henning", "id": "1424905210968976"}]}, "2018": {"teams": [{"t": "StandardGuttaMørings", "k": "Gutter", "g": "Gruppe C"}, {"t": "Wonderkids", "k": "Gutter", "g": "Gruppe C"}, {"t": "Hmm", "k": "Gutter", "g": "Gruppe C"}, {"t": "Prostatakameratene", "k": "Gutter", "g": "Gruppe C"}, {"t": "3. Laget", "k": "Gutter", "g": "Gruppe C"}, {"t": "FC Farsmelk", "k": "Gutter"}, {"t": "Læik med kula", "k": "Gutter"}, {"t": "Svett med Tvedt", "k": "Gutter"}, {"t": "Slava Ukrayini", "k": "Gutter"}, {"t": "Alma FC", "k": "Gutter", "g": "Gruppe B"}, {"t": "Unge naive", "k": "Gutter", "g": "Gruppe A"}, {"t": "Cameltoe", "k": "Gutter", "g": "Gruppe A"}, {"t": "Anders & Gjengen", "k": "Gutter", "g": "Gruppe B"}, {"t": "San Marino", "k": "Gutter", "g": "Gruppe A"}, {"t": "Vintåget", "k": "Jenter"}, {"t": "Osjans", "k": "Jenter"}, {"t": "Evig optimist", "k": "Jenter"}, {"t": "FC Henning", "k": "Jenter"}, {"t": "Tømmerbakkevei", "k": "Gutter", "g": "Gruppe A"}, {"t": "Nesodden Silverbacks", "k": "Gutter", "g": "Gruppe A"}, {"t": "Vika-Taka", "k": "Gutter", "g": "Gruppe B"}, {"t": "Hissige på grøten", "k": "Gutter", "g": "Gruppe B"}, {"t": "Bjørnemyr Tigers ReUnited", "k": "Gutter", "g": "Gruppe B"}], "m": [{"t": "11:00", "s": "Gruppespill", "h": "StandardGuttaMørings", "a": "Wonderkids", "hs": 1, "as": 1}, {"t": "11:15", "s": "Gruppespill", "h": "Hmm", "a": "Prostatakameratene", "hs": 1, "as": 3}, {"t": "11:30", "s": "Gruppespill", "h": "3. Laget", "a": "Wonderkids", "hs": 2, "as": 0}, {"t": "11:45", "s": "Gruppespill", "h": "Hmm", "a": "StandardGuttaMørings", "hs": 1, "as": 5}, {"t": "12:00", "s": "Gruppespill", "h": "FC Farsmelk", "a": "Læik med kula", "hs": 5, "as": 1}, {"t": "12:15", "s": "Gruppespill", "h": "Prostatakameratene", "a": "3. Laget", "hs": 0, "as": 2}, {"t": "12:30", "s": "Gruppespill", "h": "Svett med Tvedt", "a": "Slava Ukrayini", "hs": 2, "as": 0}, {"t": "12:45", "s": "Gruppespill jenter", "h": "Vintåget", "a": "Osjans", "hs": 3, "as": 0}, {"t": "13:15", "s": "Kvartfinale", "h": "Alma FC", "a": "Unge naive"}, {"t": "13:30", "s": "Kvartfinale", "h": "Cameltoe", "a": "Anders & Gjengen"}, {"t": "13:45", "s": "Kvartfinale", "h": "StandardGuttaMørings", "a": "Svett med Tvedt"}, {"t": "14:00", "s": "Kvartfinale", "h": "FC Farsmelk", "a": "3. Laget"}], "note": "Resultater fra 3. juledag er lest av et håndskrevet resultatark. Finalene er ikke funnet. Gruppe A–C er fra lagpresentasjonene.", "src": "Facebook-innlegg og bilde 27. desember 2018", "n": {"Gutter": 19, "Jenter": 4}}, "2019": {"teams": [{"t": "Nesodden Silverbacks", "k": "Gutter"}, {"t": "Braatebassene", "k": "Gutter"}, {"t": "Læik med kula", "k": "Gutter"}, {"t": "Dragene", "k": "Gutter"}, {"t": "Vika-Taka", "k": "Gutter"}, {"t": "Eldrebølgen", "k": "Gutter"}, {"t": "Avdanka Ungdom", "k": "Gutter"}, {"t": "Svett med Tvedt", "k": "Gutter"}, {"t": "Fc Henning", "k": "Jenter"}, {"t": "Biffen", "k": "Jenter"}, {"t": "Lucky Losers", "k": "Jenter"}, {"t": "FC Ballbesittelse", "k": "Jenter"}, {"t": "Fake Taxi", "k": "Gutter"}, {"t": "Team Lakenskrekk", "k": "Jenter"}, {"t": "Wonder Bois", "k": "Gutter"}, {"t": "Real Nesodden", "k": "Gutter"}, {"t": "Håvards Undersåtter", "k": "Gutter"}, {"t": "FC Stefarsmelk", "k": "Gutter"}, {"t": "Øsh med følge", "k": "Gutter"}, {"t": "Light weight", "k": "Gutter"}, {"t": "Heavy weight", "k": "Gutter"}, {"t": "Daddy Cool", "k": "Gutter"}, {"t": "Nikomel FC", "k": "Gutter"}, {"t": "Haugstad og gjengen", "k": "Gutter"}], "m": [{"t": "09:00", "s": "Gruppespill", "h": "Nesodden Silverbacks", "a": "Braatebassene", "hs": 0, "as": 5}, {"t": "09:15", "s": "Gruppespill", "h": "Læik med kula", "a": "Dragene", "hs": 2, "as": 0}, {"t": "09:30", "s": "Gruppespill", "h": "Vika-Taka", "a": "Eldrebølgen", "hs": 3, "as": 1}, {"t": "09:45", "s": "Gruppespill", "h": "Avdanka Ungdom", "a": "Svett med Tvedt", "hs": 0, "as": 0}, {"t": "10:00", "s": "Gruppespill jenter", "h": "Fc Henning", "a": "Biffen", "hs": 1, "as": 1}, {"t": "10:15", "s": "Gruppespill jenter", "h": "Lucky Losers", "a": "FC Ballbesittelse", "hs": 1, "as": 4}, {"t": "10:30", "s": "Gruppespill", "h": "Fake Taxi", "a": "Nesodden Silverbacks", "hs": 2, "as": 0}, {"t": "10:45", "s": "Gruppespill", "h": "Braatebassene", "a": "Læik med kula", "hs": 2, "as": 0}, {"t": "11:00", "s": "Gruppespill", "h": "Avdanka Ungdom", "a": "Vika-Taka", "hs": 0, "as": 0}, {"t": "11:15", "s": "Gruppespill", "h": "Eldrebølgen", "a": "Svett med Tvedt", "hs": 0, "as": 3}, {"t": "11:30", "s": "Gruppespill jenter", "h": "Team Lakenskrekk", "a": "Biffen", "hs": 2, "as": 0}, {"t": "11:45", "s": "Gruppespill jenter", "h": "FC Ballbesittelse", "a": "Fc Henning", "hs": 0, "as": 1}, {"t": "12:00", "s": "Gruppespill", "h": "Dragene", "a": "Fake Taxi", "hs": 0, "as": 0}, {"t": "12:15", "s": "Gruppespill", "h": "Læik med kula", "a": "Nesodden Silverbacks", "hs": 1, "as": 0}, {"t": "12:30", "s": "Gruppespill jenter", "h": "Fc Henning", "a": "Lucky Losers", "hs": 1, "as": 0}, {"t": "12:45", "s": "Gruppespill jenter", "h": "FC Ballbesittelse", "a": "Team Lakenskrekk", "hs": 0, "as": 1}, {"t": "13:00", "s": "Gruppespill", "h": "Braatebassene", "a": "Fake Taxi", "hs": 3, "as": 2}, {"t": "13:15", "s": "Gruppespill", "h": "Nesodden Silverbacks", "a": "Dragene", "hs": 1, "as": 6}, {"t": "13:30", "s": "Gruppespill jenter", "h": "Biffen", "a": "FC Ballbesittelse", "hs": 1, "as": 2}, {"t": "13:45", "s": "Gruppespill jenter", "h": "Lucky Losers", "a": "Team Lakenskrekk", "hs": 0, "as": 6}, {"t": "14:00", "s": "Gruppespill", "h": "Wonder Bois", "a": "Real Nesodden", "hs": 1, "as": 6}, {"t": "14:15", "s": "Gruppespill", "h": "Håvards Undersåtter", "a": "FC Stefarsmelk", "hs": 0, "as": 1}, {"t": "14:30", "s": "Gruppespill jenter", "h": "Biffen", "a": "Lucky Losers", "hs": 3, "as": 0}, {"t": "14:45", "s": "Gruppespill jenter", "h": "Team Lakenskrekk", "a": "Fc Henning", "hs": 0, "as": 0}, {"t": "15:00", "s": "Gruppespill", "h": "Øsh med følge", "a": "Light weight", "hs": 1, "as": 0}, {"t": "15:15", "s": "Gruppespill", "h": "Heavy weight", "a": "Daddy Cool", "hs": 0, "as": 0}, {"t": "15:30", "s": "Gruppespill", "h": "Nikomel FC", "a": "Wonder Bois", "hs": 1, "as": 0}, {"t": "15:45", "s": "Gruppespill", "h": "Real Nesodden", "a": "Håvards Undersåtter", "hs": 1, "as": 0}, {"t": "16:00", "s": "Gruppespill", "h": "Haugstad og gjengen", "a": "Øsh med følge", "hs": 1, "as": 1}, {"t": "16:15", "s": "Gruppespill", "h": "Light weight", "a": "Heavy weight", "hs": 3, "as": 1}, {"t": "16:30", "s": "Gruppespill", "h": "FC Stefarsmelk", "a": "Nikomel FC", "hs": 2, "as": 1}, {"t": "16:45", "s": "Gruppespill", "h": "Wonder Bois", "a": "Håvards Undersåtter", "hs": 1, "as": 2}, {"t": "17:00", "s": "Gruppespill", "h": "Daddy Cool", "a": "Haugstad og gjengen", "hs": 0, "as": 2}, {"t": "17:15", "s": "Gruppespill", "h": "Heavy weight", "a": "Øsh med følge", "hs": 1, "as": 6}], "note": "Rekord med 24 lag (19 gutter, 5 jenter). Kampene fra 2. juledag er lest av resultatarket på Facebook. 3. juledag og finalene er ikke funnet.", "src": "Facebook-bilde 26. desember 2019", "n": {"Gutter": 19, "Jenter": 5}, "foto": [{"t": "Lagbilde (tagget Mathias Lien Smith)", "id": "2519173904875429"}, {"t": "Lagbilde (samme lag)", "id": "2519172844875535"}, {"t": "Lagbilde (blå drakter)", "id": "2519127208213432"}]}, "2022": {"teams": [{"t": "FIFA", "k": "Gutter", "g": "Blå gruppe"}, {"t": "Øsh med følge", "k": "Gutter", "g": "Blå gruppe"}, {"t": "Karoliussens disipler", "k": "Gutter", "g": "Blå gruppe"}, {"t": "Gravemaskin Gunners", "k": "Gutter", "g": "Blå gruppe"}, {"t": "Rio de Nesodden", "k": "Gutter", "g": "Blå gruppe"}, {"t": "Kroos kontroll", "k": "Gutter", "g": "Grå gruppe"}, {"t": "Ben Dover", "k": "Gutter", "g": "Grå gruppe"}, {"t": "Eiriks Løpegutter", "k": "Gutter", "g": "Grå gruppe"}, {"t": "Silverback's", "k": "Gutter", "g": "Grå gruppe"}, {"t": "Kommer ila. kvelden", "k": "Gutter", "g": "Grå gruppe"}, {"t": "Bent Leikvoll FC", "k": "Gutter", "g": "Gul gruppe"}, {"t": "Ullerns sambaskole", "k": "Gutter", "g": "Gul gruppe"}, {"t": "Gresspung", "k": "Gutter", "g": "Gul gruppe"}, {"t": "Tufte IL", "k": "Gutter", "g": "Gul gruppe"}, {"t": "Asyl FC", "k": "Gutter", "g": "Grønn gruppe"}, {"t": "Vika-Taka", "k": "Gutter", "g": "Grønn gruppe"}, {"t": "Kamferdropsene", "k": "Gutter", "g": "Grønn gruppe"}, {"t": "Svett med Tvedt", "k": "Gutter", "g": "Grønn gruppe"}, {"t": "Musefellas", "k": "Gutter", "g": "Oransje gruppe"}, {"t": "Soda on a Tuesday", "k": "Gutter", "g": "Oransje gruppe"}, {"t": "Bruno Unchained", "k": "Gutter", "g": "Oransje gruppe"}, {"t": "Haugstad & Co", "k": "Gutter", "g": "Oransje gruppe"}, {"t": "#MeToo", "k": "Jenter", "g": "Jenter"}, {"t": "Nesoddtunet", "k": "Jenter", "g": "Jenter"}, {"t": "FC Henning", "k": "Jenter", "g": "Jenter"}, {"t": "Pupper og Pils", "k": "Jenter", "g": "Jenter"}], "m": [{"s": "Mellomspill", "h": "Bent Leikvoll FC", "a": "FIFA"}, {"s": "Mellomspill", "h": "Haugstad & Co", "a": "Svett med Tvedt"}], "note": "22 guttelag i fem grupper og 4 jentelag. Første cup etter to år med covid.", "src": "Facebook: kampoppsett 18.12.2022", "n": {"Gutter": 22, "Jenter": 4}}, "2023": {"teams": [{"t": "Banker Leverkusen", "k": "Gutter"}, {"t": "04 Ballblitz", "k": "Gutter"}, {"t": "Soda On a Tuesday", "k": "Gutter"}, {"t": "Kvikke Karer", "k": "Gutter"}, {"t": "Boysalona", "k": "Gutter"}, {"t": "Sindre Finnes", "k": "Gutter"}, {"t": "Æcshjer & Finans", "k": "Gutter"}, {"t": "Happy Neuer", "k": "Gutter"}, {"t": "Rotta", "k": "Gutter"}, {"t": "Halal FC", "k": "Gutter"}, {"t": "Musefellas", "k": "Gutter"}, {"t": "Vika-Taka", "k": "Gutter"}, {"t": "Roger that", "k": "Gutter"}, {"t": "Av med BH, på med GH", "k": "Gutter"}, {"t": "Svett med Tvedt", "k": "Gutter"}, {"t": "Silverbacks", "k": "Gutter"}, {"t": "Vi prøver igjen", "k": "Gutter"}, {"t": "Øsh med følge", "k": "Gutter"}, {"t": "Gresspung", "k": "Gutter"}, {"t": "Blod i Bamsegutt", "k": "Gutter"}, {"t": "Willy Wankers", "k": "Gutter"}, {"t": "FC Skarrapreta", "k": "Gutter"}, {"t": "Benfikatilkonasi", "k": "Gutter"}, {"t": "Gestapo Sportverein Fagerstrand", "k": "Gutter"}, {"t": "Titsi-Taka", "k": "Jenter"}, {"t": "08 ruller igjen", "k": "Jenter"}, {"t": "Johan's angels", "k": "Jenter"}, {"t": "Vintoget", "k": "Jenter"}, {"t": "Pupper & Pils", "k": "Jenter"}], "m": [{"s": "Herrefinale", "h": "Musefellas", "a": "Øsh med følge"}, {"s": "Damefinale", "h": "Titsi-Taka", "a": "Vintoget"}, {"s": "Semifinale damer", "h": "Vintoget", "a": "08 ruller igjen"}, {"s": "Semifinale damer", "h": "Titsi-Taka", "a": "Pupper & Pils"}, {"s": "Bronsefinale damer", "h": "08 ruller igjen", "a": "Pupper & Pils"}], "note": "24 guttelag og 5 jentelag. Johan's Angels trakk seg underveis.", "src": "Facebook-innlegg desember 2023", "n": {"Gutter": 24, "Jenter": 5}}, "2024": {"teams": [{"t": "Av med BH, på med GH", "k": "Gutter"}, {"t": "Willy Wankers", "k": "Gutter"}, {"t": "Tunnelsyn", "k": "Gutter"}, {"t": "Alphas", "k": "Gutter"}, {"t": "Vi prøver igjen, igjen, igjen", "k": "Gutter"}, {"t": "Silverbacks", "k": "Gutter"}, {"t": "Sunnyvale Trailer Park", "k": "Gutter"}, {"t": "Goal Diggers", "k": "Gutter"}, {"t": "Joga Bonita", "k": "Gutter"}, {"t": "Soda on a Tuesday", "k": "Gutter"}, {"t": "Gresspung", "k": "Gutter"}, {"t": "BenFikaTilKonaSi FC", "k": "Gutter"}, {"t": "Vika-Taka", "k": "Gutter"}, {"t": "Mogchester United", "k": "Gutter"}, {"t": "Tunnel FC", "k": "Gutter"}, {"t": "Øsh med følge", "k": "Gutter"}, {"t": "Discomus", "k": "Gutter"}, {"t": "Haugstad & Co", "k": "Gutter"}, {"t": "Sperm IL", "k": "Gutter"}, {"t": "Farlig Tversover", "k": "Jenter"}], "m": [{"s": "Herrefinale", "h": "Av med BH, på med GH", "a": "Willy Wankers"}, {"s": "8-delsfinale", "h": "Silverbacks", "a": "Vi prøver igjen, igjen, igjen"}, {"s": "Sluttspill", "h": "Av med BH, på med GH", "a": "Alphas"}, {"s": "Sluttspill", "h": "Tunnel FC", "a": "Øsh med følge"}], "note": "Ufullstendig: lag nevnt i lagpresentasjonene for 2025. Tunnelsyn tapte bronsefinalen.", "src": "Facebook-innlegg desember 2024 og høsten 2025"}, "2025": {"teams": [{"t": "Brente Mandler", "k": "Gutter", "l": "Mikkel Boretti"}, {"t": "Pølse i offside", "k": "Gutter", "l": "Nikolai Aarrestad"}, {"t": "Willy Wankers", "k": "Gutter", "l": "Ismael Mahdy"}, {"t": "BenFikaTilKonaSi FC", "k": "Gutter", "l": "Axel Ploeg Kringlebotn"}, {"t": "Soda on a Tuesday", "k": "Gutter", "l": "Jakob A. Rondestvedt"}, {"t": "Wet Dreams", "k": "Gutter", "l": "Gabriel Dawda"}, {"t": "Svett med Tvedt", "k": "Gutter", "l": "Erik Nakkerud"}, {"t": "Silverbacks", "k": "Gutter", "l": "Håvard Lidal"}, {"t": "Tunnel FC", "k": "Gutter", "l": "Bjørn Kronstad"}, {"t": "Gretne Gamle Karer", "k": "Gutter", "l": "Henrik Lundqvist"}, {"t": "Mogchester United", "k": "Gutter", "l": "Henrik Ormseth"}, {"t": "Lompelandslaget", "k": "Gutter", "l": "Oscar Melbye"}, {"t": "Av med BH, på med GH", "k": "Gutter", "l": "Theodor L. Lund"}, {"t": "Vi prøver igjen, igjen, igjen", "k": "Gutter", "l": "Adam T. Vik"}, {"t": "Skjeggefaen", "k": "Gutter", "l": "Daniel Lunde"}, {"t": "Plass", "k": "Gutter", "l": "Oscar M. Birkeland"}, {"t": "Gresspung", "k": "Gutter", "l": "Oskar Karoliussen"}, {"t": "Discomus", "k": "Gutter", "l": "Herman Taugbøl Hansen"}, {"t": "Tits i taka", "k": "Jenter"}], "note": "Påmeldte guttelag per 1. desember 2025. Jentelagene er ikke listet i innleggene.", "src": "Facebook-innlegg desember 2025"}, "2013": {"teams": [{"t": "FC Farsmelk", "k": "Gutter"}, {"t": "Vika-Taka", "k": "Gutter"}], "note": "Første cup ifølge lagpresentasjonene fra 2017. Bare to lag er kjent.", "src": "Facebook: lagpresentasjoner desember 2017"}, "2014": {"teams": [{"t": "Vika-Taka", "k": "Gutter"}], "note": "Vika Taka vant (MVP Nikko Aasen). Ellers ingen data.", "src": "Facebook: lagpresentasjon Vika Taka 24.12.2017"}}, "alias": [["Pølse i offside", "Tunnelsyn"], ["Plass", "Sunnyvale Trailer Park"], ["Lompelandslaget", "Goal Diggers"], ["Brente Mandler", "Alphas"], ["Wet Dreams", "Joga Bonita"], ["Vi prøver igjen, igjen, igjen, igjen", "Vi prøver igjen, igjen, igjen", "Vi prøver igjen"], ["Ben Fika Til Kona Si FC", "BenFikaTilKonaSi FC", "Benfikatilkonasi"], ["Silverbacks", "Nesodden Silverbacks", "Silverback's"], ["Vika-Taka", "Viki-Taka"], ["Lagnavn kommer (Adam Kronstad)", "Mysterielaget til Adam Kronstad"], ["FC Farsmelk", "Farsmelk"], ["Vintoget", "Vintåget"], ["Anders og gjengen", "Anders & Gjengen"], ["Guttastemning", "Guttastemning GK", "StandardGuttaMørings"], ["Ben Dover", "Ben Dover BK"], ["Goals\"R\"Us", "Hissige på grøten"], ["1450 Hooligans", "Hooligans"], ["Bjørnemyr Tigers ReUnited", "Bjørnemyr Tigers Reunited", "Bjørnemyr Tigers ReUnited 1453"], ["Team Lakenskrekk", "Team Lakenskrelk"]]}</script>
+<script>
+{
+const ALL = document.body.innerHTML;
+const MS = '<!-'+'-RC-START-'+'->', ME = '<!-'+'-RC-END-'+'->';
+const a0 = ALL.indexOf(MS), a1 = ALL.lastIndexOf(ME);
+const SRC = a0 < 0 ? null : a1 > a0 ? ALL.slice(a0, a1 + ME.length) : ALL.slice(a0) + '\n' + ME;
+const D = {"m": [[1, "2. juledag", "09:00", "Gutter", "Gruppe A", "Soda On a Tuesday", "Nittensøttiåtterne"], [2, "2. juledag", "09:12", "Gutter", "Gruppe B", "Vi prøver igjen, igjen, igjen, igjen", "Escoball"], [3, "2. juledag", "09:24", "Gutter", "Gruppe C", "Yanga FC", "Better Call Sjur"], [4, "2. juledag", "09:36", "Gutter", "Gruppe A", "DiscoMus", "Haugstad & co"], [5, "2. juledag", "09:48", "Gutter", "Gruppe B", "Gresspung", "Silverbacks"], [6, "2. juledag", "10:00", "Gutter", "Gruppe C", "Kval i fiseringen", "Svett med Tvedt"], [7, "2. juledag", "10:12", "Gutter", "Gruppe A", "Haugstad & co", "Soda On a Tuesday"], [8, "2. juledag", "10:24", "Gutter", "Gruppe B", "Silverbacks", "Vi prøver igjen, igjen, igjen, igjen"], [9, "2. juledag", "10:36", "Gutter", "Gruppe C", "Svett med Tvedt", "Yanga FC"], [10, "2. juledag", "10:48", "Gutter", "Gruppe A", "Nittensøttiåtterne", "DiscoMus"], [11, "2. juledag", "11:00", "Gutter", "Gruppe B", "Escoball", "Gresspung"], [12, "2. juledag", "11:12", "Gutter", "Gruppe C", "Better Call Sjur", "Kval i fiseringen"], [13, "2. juledag", "11:24", "Gutter", "Gruppe A", "Soda On a Tuesday", "DiscoMus"], [14, "2. juledag", "11:36", "Gutter", "Gruppe B", "Vi prøver igjen, igjen, igjen, igjen", "Gresspung"], [15, "2. juledag", "11:48", "Gutter", "Gruppe C", "Yanga FC", "Kval i fiseringen"], [16, "2. juledag", "12:00", "Jenter", "Jenteklassen", "Ikke er det damer, ikke er det fotball!", "Neshooden"], [17, "2. juledag", "12:12", "Jenter", "Jenteklassen", "Julenissens B-lag", "Tits i taka"], [18, "2. juledag", "12:24", "Gutter", "Gruppe A", "Haugstad & co", "Nittensøttiåtterne"], [19, "2. juledag", "12:36", "Jenter", "Jenteklassen", "Pinky Punk", "Ikke er det damer, ikke er det fotball!"], [20, "2. juledag", "12:48", "Gutter", "Gruppe B", "Silverbacks", "Escoball"], [21, "2. juledag", "13:00", "Jenter", "Jenteklassen", "Julenissens B-lag", "Neshooden"], [22, "2. juledag", "13:12", "Gutter", "Gruppe C", "Svett med Tvedt", "Better Call Sjur"], [23, "2. juledag", "13:24", "Jenter", "Jenteklassen", "Ikke er det damer, ikke er det fotball!", "Tits i taka"], [24, "2. juledag", "13:36", "Jenter", "Jenteklassen", "Pinky Punk", "Neshooden"], [25, "2. juledag", "13:48", "Gutter", "Gruppe D", "Inter anal", "Lagnavn kommer (Adam Kronstad)"], [26, "2. juledag", "14:00", "Jenter", "Jenteklassen", "Ikke er det damer, ikke er det fotball!", "Julenissens B-lag"], [27, "2. juledag", "14:12", "Jenter", "Jenteklassen", "Pinky Punk", "Tits i taka"], [28, "2. juledag", "14:24", "Gutter", "Gruppe E", "Av med BH, på med GH", "RASTA LA VISTA"], [29, "2. juledag", "14:36", "Gutter", "Gruppe F", "Willy Wankers", "Tippelaget AS"], [30, "2. juledag", "14:48", "Jenter", "Jenteklassen", "Neshooden", "Tits i taka"], [31, "2. juledag", "15:00", "Jenter", "Jenteklassen", "Pinky Punk", "Julenissens B-lag"], [32, "2. juledag", "15:12", "Gutter", "Gruppe D", "Mogchester United", "Skjeggefaen"], [33, "2. juledag", "15:24", "Gutter", "Gruppe E", "Missionary Martin", "Pølse i offside"], [34, "2. juledag", "15:36", "Gutter", "Gruppe F", "Tunnel FC", "Ben Fika Til Kona Si FC"], [35, "2. juledag", "15:48", "Gutter", "Gruppe D", "Skjeggefaen", "Inter anal"], [36, "2. juledag", "16:00", "Gutter", "Gruppe E", "Pølse i offside", "Av med BH, på med GH"], [37, "2. juledag", "16:12", "Gutter", "Gruppe F", "Ben Fika Til Kona Si FC", "Willy Wankers"], [38, "2. juledag", "16:24", "Gutter", "Gruppe D", "Lagnavn kommer (Adam Kronstad)", "Mogchester United"], [39, "2. juledag", "16:36", "Gutter", "Gruppe E", "RASTA LA VISTA", "Missionary Martin"], [40, "2. juledag", "16:48", "Gutter", "Gruppe F", "Tippelaget AS", "Tunnel FC"], [41, "3. juledag", "11:00", "Gutter", "Gruppe D", "Inter anal", "Mogchester United"], [42, "3. juledag", "11:12", "Gutter", "Gruppe E", "Av med BH, på med GH", "Missionary Martin"], [43, "3. juledag", "11:24", "Gutter", "Gruppe F", "Willy Wankers", "Tunnel FC"], [44, "3. juledag", "11:36", "Gutter", "Gruppe D", "Skjeggefaen", "Lagnavn kommer (Adam Kronstad)"], [45, "3. juledag", "11:48", "Gutter", "Gruppe E", "Pølse i offside", "RASTA LA VISTA"], [46, "3. juledag", "12:00", "Gutter", "Gruppe F", "Ben Fika Til Kona Si FC", "Tippelaget AS"], [47, "3. juledag", "12:12", "Gutter", "8-delsfinale 1", "Vinner gruppe C", "Nr. 2 gruppe A"], [48, "3. juledag", "12:24", "Gutter", "8-delsfinale 2", "Vinner gruppe A", "Beste treer"], [49, "3. juledag", "12:36", "Gutter", "8-delsfinale 3", "Nr. 2 gruppe C", "Nr. 2 gruppe D"], [50, "3. juledag", "12:48", "Gutter", "8-delsfinale 4", "Vinner gruppe E", "Tredje beste treer"], [51, "3. juledag", "13:00", "Gutter", "8-delsfinale 5", "Vinner gruppe B", "Nest beste treer"], [52, "3. juledag", "13:12", "Gutter", "8-delsfinale 6", "Nr. 2 gruppe E", "Nr. 2 gruppe F"], [53, "3. juledag", "13:24", "Gutter", "8-delsfinale 7", "Vinner gruppe D", "Nr. 2 gruppe B"], [54, "3. juledag", "13:36", "Gutter", "8-delsfinale 8", "Vinner gruppe F", "Fjerde beste treer"], [55, "3. juledag", "13:48", "Jenter", "Jentesemifinale 1", "Nr. 1 jenteklassen", "Nr. 4 jenteklassen"], [56, "3. juledag", "14:00", "Jenter", "Jentesemifinale 2", "Nr. 2 jenteklassen", "Nr. 3 jenteklassen"], [57, "3. juledag", "14:12", "Gutter", "Kvartfinale 1", "Vinner 8-delsfinale 2", "Vinner 8-delsfinale 3"], [58, "3. juledag", "14:24", "Gutter", "Kvartfinale 2", "Vinner 8-delsfinale 1", "Vinner 8-delsfinale 4"], [59, "3. juledag", "14:36", "Gutter", "Kvartfinale 3", "Vinner 8-delsfinale 5", "Vinner 8-delsfinale 6"], [60, "3. juledag", "14:48", "Gutter", "Kvartfinale 4", "Vinner 8-delsfinale 7", "Vinner 8-delsfinale 8"], [61, "3. juledag", "15:00", "Gutter", "Semifinale 1", "Vinner kvartfinale 1", "Vinner kvartfinale 2"], [62, "3. juledag", "15:12", "Gutter", "Semifinale 2", "Vinner kvartfinale 3", "Vinner kvartfinale 4"], [63, "3. juledag", "15:24", "Jenter", "JENTEFINALE", "Vinner jentesemifinale 1", "Vinner jentesemifinale 2"], [64, "3. juledag", "15:36", "Gutter", "FINALE", "Vinner semifinale 1", "Vinner semifinale 2"]], "g": [["Gruppe A", ["Soda On a Tuesday", "Nittensøttiåtterne", "DiscoMus", "Haugstad & co"]], ["Gruppe B", ["Vi prøver igjen, igjen, igjen, igjen", "Escoball", "Gresspung", "Silverbacks"]], ["Gruppe C", ["Yanga FC", "Better Call Sjur", "Kval i fiseringen", "Svett med Tvedt"]], ["Gruppe D", ["Inter anal", "Lagnavn kommer (Adam Kronstad)", "Mogchester United", "Skjeggefaen"]], ["Gruppe E", ["Av med BH, på med GH", "RASTA LA VISTA", "Missionary Martin", "Pølse i offside"]], ["Gruppe F", ["Willy Wankers", "Tippelaget AS", "Tunnel FC", "Ben Fika Til Kona Si FC"]], ["Jenteklassen", ["Pinky Punk", "Ikke er det damer, ikke er det fotball!", "Julenissens B-lag", "Neshooden", "Tits i taka"]]], "gt": [[1, "Svett med Tvedt", "Erik Nakkerud"], [2, "Mogchester United", "Henrik Ormseth"], [3, "Av med BH, på med GH", "Theodor Doro Lund"], [4, "Tippelaget AS", "August Bjørnevik"], [5, "Vi prøver igjen, igjen, igjen, igjen", "Adam Tamrat Vik"], [6, "Gresspung", "Oskar Karoliussen"], [7, "Skjeggefaen", "Daniel Størseth Lunde"], [8, "Inter anal", "Truls Melby Garder"], [9, "Haugstad & co", "Sondre Haugstad"], [10, "Pølse i offside", "Nicolai Aarrestad"], [11, "Silverbacks", "Håvard Lidal"], [12, "Ben Fika Til Kona Si FC", "Axel Kringlebotn"], [13, "RASTA LA VISTA", "Aksel Kronstad"], [14, "Willy Wankers", "Lukas Pedersen"], [15, "Soda On a Tuesday", "Jakob Rondestvedt"], [16, "(lagnavn kommer)", "Adam Kronstad"], [17, "Missionary Martin", "Max Ytterbøl"], [18, "Kval i fiseringen", "Julian Douglas"], [19, "Nittensøttiåtterne", "Tor Magne Prestøy Lie"], [20, "Better Call Sjur", "Bjørn Henrik Nordlund Lundqvist"], [21, "Tunnel FC", "Bjørn Kronstad"], [22, "Escoball", "Peder Sundby Bonan"], [23, "Yanga FC", "David Mugisha Serubungo"], [24, "DiscoMus", "Henrik Lund Vang"]], "jt": [[1, "Pinky Punk", "Anne Wilson"], [2, "Ikke er det damer, ikke er det fotball!", "Hanna Urke"], [3, "Julenissens B-lag", "Paula Marie Sjong"], [4, "Neshooden", "Salome Sundaune"], [5, "Tits i taka", "Lina Olaussen"]]};
+let DATA = {};
+try { DATA = JSON.parse(document.getElementById('rcdata').textContent) || {}; } catch(e) {}
+const norm = s => { DATA.r = s.r || {}; DATA.sq = s.sq || {}; DATA.hist = s.hist || []; DATA.aw = s.aw || []; DATA.off = s.off || {}; DATA.yrs = s.yrs || {}; DATA.alias = s.alias || []; };
+norm(DATA);
+const clone = o => JSON.parse(JSON.stringify(o));
+let ST = clone(DATA);
+try { const s = JSON.parse(sessionStorage.getItem('rc26-draft')||'null'); if (s && s.ver !== DATA.upd && s.st) ST = s.st; sessionStorage.removeItem('rc26-draft'); } catch(e) {}
+const dirty = () => JSON.stringify(ST) !== JSON.stringify(DATA);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https:\/\/[^\s"'<>]+$/i.test(u||'') ? u : '';
+const key = s => String(s||'').toLowerCase().replace(/[^a-zæøå0-9]/g,'');
+const uid = () => Math.random().toString(36).slice(2,9);
+const DATE = {'2. juledag':'2026-12-26','3. juledag':'2026-12-27'};
+const DAYN = {'2. juledag':'Lørdag 26. desember','3. juledag':'Søndag 27. desember'};
+const DUR = 12*60e3;
+const M = D.m.map(([n,day,t,k,stage,h,a]) => ({n,day,t,k,stage,h,a,group:stage.startsWith('Gruppe')||stage==='Jenteklassen',fin:/FINALE/.test(stage),start:Date.parse(DATE[day]+'T'+t+':00+01:00')}));
+const byStage = {}; M.forEach(m => byStage[m.stage.toLowerCase()] = m);
+const GROUPS = D.g;
+const groupOf = {}; GROUPS.forEach(([g,ts]) => ts.forEach(t => groupOf[t] = g));
+const leader = {}; D.gt.forEach(r => leader[r[1]] = r[2]); D.jt.forEach(r => leader[r[1]] = r[2]); leader['Lagnavn kommer (Adam Kronstad)'] = 'Adam Kronstad';
+const FB_CONFIG = {"apiKey": "AIzaSyCdZycdv_2mIfEaAyJBZ6i90gHRMEbb1CA", "authDomain": "romjulscup-e7568.firebaseapp.com", "projectId": "romjulscup-e7568", "storageBucket": "romjulscup-e7568.firebasestorage.app", "messagingSenderId": "221938435430", "appId": "1:221938435430:web:2f405206561095fabab4a7"}; /*FB_CONFIG*/
+let admin = false, art = null, sample = null, db = null, usr = null, dl = null, myId = null, queue = [], web = null, isSuper = false, canAdmin = false;
+let klasse = 'Alle', team = '';
+try { team = localStorage.getItem('rc26-team') || ''; } catch(e) {}
+if (!(team in groupOf)) team = '';
+const $ = id => document.getElementById(id);
+
+/* ---------- beregning ---------- */
+let C = {};
+const res = n => ST.r[n] || null;
+function compute(){
+  const tab = {}, done = {};
+  GROUPS.forEach(([g,ts]) => { tab[g] = ts.map(t => ({t,k:0,v:0,u:0,tp:0,f:0,a:0,p:0})); done[g] = true; });
+  M.filter(m => m.group).forEach(m => {
+    const r = res(m.n); if (!r) { done[m.stage] = false; return; }
+    const H = tab[m.stage].find(x => x.t === m.h), A = tab[m.stage].find(x => x.t === m.a);
+    H.k++; A.k++; H.f += r.h; H.a += r.a; A.f += r.a; A.a += r.h;
+    if (r.h > r.a) { H.v++; A.tp++; H.p += 3; } else if (r.h < r.a) { A.v++; H.tp++; A.p += 3; } else { H.u++; A.u++; H.p++; A.p++; }
+  });
+  const cmp = (x,y) => y.p-x.p || (y.f-y.a)-(x.f-x.a) || y.f-x.f || x.t.localeCompare(y.t,'nb');
+  Object.values(tab).forEach(r => r.sort(cmp));
+  const boys = GROUPS.slice(0,6).map(([g]) => g);
+  const thirds = boys.map(g => ({...tab[g][2], g})).sort(cmp);
+  C = {tab, done, thirds, allBoys: boys.every(g => done[g]), played: M.filter(m => res(m.n)).length, side:{}, win:{}};
+  M.forEach(m => {
+    const h = resolve(m.h), a = resolve(m.a);
+    C.side[m.n] = [h,a];
+    const r = res(m.n);
+    if (r && h.team && a.team) C.win[m.n] = r.h > r.a ? h.team : r.h < r.a ? a.team : r.w === 'h' ? h.team : r.w === 'a' ? a.team : null;
+  });
+  const yrs = {};
+  ST.hist.forEach(h => { (yrs[h.y] = yrs[h.y] || {y:h.y, Gutter:null, Jenter:null}); yrs[h.y][h.k] = h; });
+  Object.keys(ST.yrs).forEach(y => { if (+y < 2026) yrs[y] = yrs[y] || {y:+y, Gutter:null, Jenter:null}; });
+  Object.keys(ST.off).forEach(y => { yrs[y] = yrs[y] || {y:+y}; yrs[y].off = ST.off[y]; });
+  C.years = Object.values(yrs).sort((a,b) => a.y - b.y);
+}
+const ORD = {'Beste treer':0,'Nest beste treer':1,'Tredje beste treer':2,'Fjerde beste treer':3};
+function resolve(s){
+  if (s in groupOf) return {team:s};
+  let x;
+  if ((x = s.match(/^Vinner gruppe ([A-F])$/))) return pos('Gruppe '+x[1], 0, s);
+  if ((x = s.match(/^Nr\. 2 gruppe ([A-F])$/))) return pos('Gruppe '+x[1], 1, s);
+  if ((x = s.match(/^Nr\. (\d) jenteklassen$/))) return pos('Jenteklassen', +x[1]-1, s);
+  if (s in ORD) return C.allBoys ? {team:C.thirds[ORD[s]].t, label:s} : {team:null, label:s};
+  if ((x = s.match(/^Vinner (.+)$/))) { const m = byStage[x[1].toLowerCase()]; const w = m && C.win[m.n]; return {team:w||null, label:s}; }
+  return {team:null, label:s};
+}
+function pos(g, i, s){
+  if (C.done[g]) return {team:C.tab[g][i].t, label:s};
+  const any = C.tab[g].some(r => r.k > 0);
+  return {team:null, label:s, prov: any ? C.tab[g][i].t : null};
+}
+const now = () => Date.now();
+function status(m){
+  if (res(m.n)) return 'done';
+  const t = now();
+  if (t >= m.start && t < m.start + DUR) return 'live';
+  if (t >= m.start + DUR) return 'wait';
+  return 'soon';
+}
+function involves(m, t){ const [h,a] = C.side[m.n]; return h.team === t || a.team === t; }
+function until(ms){
+  const mi = Math.round(ms/60e3); if (mi < 60) return mi+' min';
+  const h = Math.floor(mi/60), d = Math.floor(h/24);
+  if (d >= 2) return d+' dager'; if (d === 1) return '1 døgn og '+(h-24)+' t';
+  return h+' t '+(mi%60)+' min';
+}
+function aliasSet(t){
+  const k = key(t), s = new Set([k]);
+  ST.alias.forEach(g => { if (g.some(n => key(n) === k)) g.forEach(n => s.add(key(n))); });
+  return s;
+}
+function aliasNames(t){
+  const k = key(t), out = [];
+  ST.alias.forEach(g => { if (g.some(n => key(n) === k)) g.forEach(n => { if (key(n) !== k && !out.some(o => key(o) === key(n))) out.push(n); }); });
+  return out;
+}
+function currentTeamFor(name){ const s = aliasSet(name); return Object.keys(groupOf).find(t => s.has(key(t))) || null; }
+function teamHistory(t){
+  const s = aliasSet(t), out = [];
+  ST.hist.forEach(h => { if (s.has(key(h.w))) out.push(`Vinner ${h.y}${key(h.w)!==key(t)?' som '+h.w:''}`); else if (s.has(key(h.f))) out.push(`Finalist ${h.y}${key(h.f)!==key(t)?' som '+h.f:''}`); });
+  return out;
+}
+function teamYears(t){
+  const s = aliasSet(t), out = [];
+  Object.keys(ST.yrs).sort().forEach(y => { const yd = ST.yrs[y]; const hit = (yd.teams||[]).find(x => s.has(key(x.t))); if (hit) out.push({y:+y, as:hit.t}); });
+  return out;
+}
+
+/* ---------- 3D-tidslinje ---------- */
+let items = [];
+function buildItems(){
+  items = C.years.map(y => ({year:y}));
+  items.push({start:true});
+  M.forEach((m,i) => { if (i && M[i-1].day !== m.day) items.push({night:true}); items.push({m}); });
+}
+const cardsEl = $('cards'), stage = $('stage'), floor = $('floor');
+let f = 0, target = 0, cw = 258;
+function tm(side, m){
+  if (side.team) return `<span class="nm${C.win[m.n]===side.team?' w':''}">${esc(side.team)}</span>`;
+  return `<span class="nm ph">${esc(side.label)}${side.prov?'<br><small style="font-style:normal">nå: '+esc(side.prov)+'</small>':''}</span>`;
+}
+function yearCard(y, i){
+  if (y.off) return `<div class="card yr off" data-i="${i}"><div class="big">${y.y}</div><div class="wn"><div><b>Ingen cup</b><i>${esc(y.off)}</i></div></div><div class="st"><span>Romjulscup ${y.y}</span></div></div>`;
+  const one = k => { const h = y[k]; const lab = k==='Gutter' ? 'Gutteklassen' : 'Jenteklassen';
+    if (!h || !h.w) return `<div><small>${lab}</small><b class="unk">Vinner ikke registrert</b></div>`;
+    return `<div><small>🏆 ${lab}</small><b>${esc(h.w)}</b>${h.f?`<i>Finale mot ${esc(h.f)}${h.s?' · '+esc(h.s):''}</i>`:''}</div>`; };
+  const aw = ST.aw.filter(a => a.y === y.y);
+  const note = countsTxt(y.y) || (y.Gutter && y.Gutter.note) || (y.Jenter && y.Jenter.note) || (aw.length ? aw.length+' kåringer' : '');
+  return `<div class="card yr" data-i="${i}"><div class="ct"><span class="big">${y.y}</span><span class="n">${y.y===2014?'1. utgave':''}</span></div><div class="wn">${one('Gutter')}${one('Jenter')}</div><div class="st"><span>${esc(note)}</span><span style="font-weight:600">Trykk for mer ›</span></div></div>`;
+}
+const gfmt = arr => (arr||[]).map(([n,c]) => esc(n) + (c > 1 ? ' ' + c : '')).join(', ');
+function parseGoals(txt){
+  const out = [];
+  txt.split(/[,\n;]+/).map(x => x.trim()).filter(Boolean).slice(0,30).forEach(x => {
+    const mm = x.match(/^(.*?)\s*(?:[x×]\s*)?\(?(\d{1,2})\)?$/); let n = (mm && mm[1] ? mm[1] : x).trim(), c = mm && mm[1] ? +mm[2] : 1;
+    if (!n) return; n = n.slice(0,50); c = Math.max(1, Math.min(30, c||1));
+    const ex = out.find(o => key(o[0]) === key(n)); if (ex) ex[1] += c; else out.push([n, c]);
+  });
+  return out;
+}
+function topScorers(){
+  const t = {};
+  M.forEach(m => { const r = res(m.n); if (!r || !r.g) return; const [h,a] = C.side[m.n];
+    ['h','a'].forEach(s => (r.g[s]||[]).forEach(([n,c]) => { if (/^selvm[aå]l/i.test(n)) return; const tn = (s==='h'?h:a).team || ''; const k = key(n)+'|'+key(tn); (t[k] = t[k] || {n, t:tn, c:0, k:m.k}).c += c; })); });
+  return Object.values(t).sort((a,b) => b.c - a.c || a.n.localeCompare(b.n,'nb'));
+}
+function cardHtml(it, i){
+  if (it.year) return yearCard(it.year, i);
+  if (it.start) return `<div class="card start" data-i="${i}"><div style="font:800 54px/.9 var(--display)">2026</div><div style="font:700 22px var(--display);margin-top:6px">Romjulscup nr. ${C.years.filter(y=>!y.off).length+1}</div><div style="font-size:14px;margin-top:8px;opacity:.9">29 lag · 64 kamper · Bjørnemyrhallen<br>Avspark lørdag 26. desember kl. 09:00</div></div>`;
+  if (it.night) return `<div class="card night" data-i="${i}"><div class="moon"></div><div style="font:700 26px var(--display)">Natt</div><div style="font-size:14px;margin-top:4px">3. juledag starter kl. 11:00 med siste runde i gruppe D, E og F</div></div>`;
+  const m = it.m, r = res(m.n), [h,a] = C.side[m.n], st = status(m), ko = !m.group;
+  const cls = [ko ? 'ko' : m.k, m.fin ? 'fin' : '', team && involves(m, team) ? 'me' : ''].join(' ');
+  const pending = JSON.stringify(ST.r[m.n]||null) !== JSON.stringify(DATA.r[m.n]||null);
+  const gl = s => r && r.g && (r.g[s]||[]).length ? `<div class="gl" title="${gfmt(r.g[s])}">⚽ ${gfmt(r.g[s])}</div>` : '';
+  let rows;
+  if (admin) {
+    const v = r || {h:0,a:0};
+    const sp = s => `<div class="stp"><button type="button" data-act="dec" data-s="${s}" aria-label="Ett mål mindre">−</button><b class="sc${r?'':' none'}">${v[s]}</b><button type="button" data-act="inc" data-s="${s}" aria-label="Ett mål mer">+</button></div>`;
+    rows = `<div class="row">${tm(h,m)}${sp('h')}</div>${gl('h')}<div class="row">${tm(a,m)}${sp('a')}</div>${gl('a')}`;
+    if (ko && r && r.h === r.a) rows += `<div class="pen">Avgjort på sudden death: <button type="button" class="mini" data-act="pen" data-s="h" aria-pressed="${r.w==='h'}">Hjemme</button><button type="button" class="mini" data-act="pen" data-s="a" aria-pressed="${r.w==='a'}">Borte</button></div>`;
+  } else {
+    const sc = s => `<b class="sc${r?'':' none'}">${r ? r[s] : '–'}</b>`;
+    rows = `<div class="row">${tm(h,m)}${sc('h')}</div>${gl('h')}<div class="row">${tm(a,m)}${sc('a')}</div>${gl('a')}`;
+  }
+  const lab = st==='done' ? `<span class="done">Ferdig${r&&r.h===r.a&&ko&&r.w?' (sudden death)':''}</span>` : st==='live' ? '<span class="live">● Pågår nå</span>' : st==='wait' ? '<span>Venter på resultat</span>' : `<span>${m.day==='2. juledag'?'Lør':'Søn'} ${m.t}</span>`;
+  let act = '';
+  if (admin) act = r ? `<span style="display:flex;gap:4px">${r.h+r.a>0?'<button type="button" class="mini" data-act="goals">Målscorere</button>':''}<button type="button" class="mini" data-act="clr">Fjern</button></span>` : `<button type="button" class="mini" data-act="zero">Sett 0–0</button>`;
+  return `<div class="card ${cls}" data-i="${i}" data-n="${m.n}"><div class="ct"><span class="t">${m.t}</span><span class="n">Kamp ${m.n}${pending?' · ulagret':''}</span></div><span class="tag">${esc(m.stage)}${m.group&&m.stage!=='Jenteklassen'?' · gutter':''}</span><div class="teams">${rows}</div><div class="st">${lab}${act}</div></div>`;
+}
+let cardEls = [];
+function renderCards(){
+  cardsEl.innerHTML = items.map(cardHtml).join('');
+  cardEls = [...cardsEl.children];
+  layout();
+}
+function layout(){
+  cw = cardEls[0] ? cardEls[0].offsetWidth || 258 : 258;
+  cardEls.forEach((el, i) => {
+    const d = i - f, a = Math.abs(d), s = Math.sign(d);
+    if (a > 6.5) { el.style.visibility = 'hidden'; return; }
+    el.style.visibility = 'visible';
+    const x = s * (a < 1 ? a*cw*0.78 : cw*0.78 + (a-1)*cw*0.34);
+    const z = -(a < 1 ? a*230 : 230 + (a-1)*110);
+    const ry = -s * Math.min(a,1) * 52;
+    el.style.transform = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg)`;
+    el.style.opacity = Math.max(0, 1 - Math.max(0, a-3.2)*0.32).toFixed(2);
+    el.style.zIndex = 100 - Math.round(a*10);
+  });
+  floor.style.backgroundPosition = `${(-f*140).toFixed(1)}px 0, 0 0`;
+  const it = items[Math.round(target)] || {};
+  $('navlbl').textContent = it.year ? `Romjulscup ${it.year.y}` : it.start ? 'Romjulscup 2026' : it.night ? 'Natt mellom dagene' : it.m ? `${it.m.day} · ${it.m.t}` : '';
+  document.querySelectorAll('.tk').forEach(t => t.classList.toggle('f', +t.dataset.i === Math.round(target)));
+}
+let raf = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function animate(){
+  cancelAnimationFrame(raf);
+  const step = () => {
+    const diff = target - f;
+    if (Math.abs(diff) < 0.002 || reduce) { f = target; layout(); return; }
+    f += diff * 0.16; layout(); raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+function go(i){ target = Math.max(0, Math.min(items.length-1, i)); animate(); }
+const idxOf = n => items.findIndex(it => it.m && it.m.n === n);
+const toStage = () => stage.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'center'});
+$('prev').onclick = () => go(Math.round(target)-1);
+$('next').onclick = () => go(Math.round(target)+1);
+stage.addEventListener('keydown', e => { if (e.key==='ArrowLeft'){go(Math.round(target)-1);e.preventDefault();} if (e.key==='ArrowRight'){go(Math.round(target)+1);e.preventDefault();} });
+let drag = null, wacc = 0;
+stage.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; drag = {x:e.clientX, f0:f, moved:false, id:e.pointerId}; });
+stage.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; stage.classList.add('drag'); try{stage.setPointerCapture(drag.id);}catch(_){} cancelAnimationFrame(raf); }
+  if (drag.moved) { f = Math.max(0, Math.min(items.length-1, drag.f0 - dx/(cw*0.5))); target = f; layout(); }
+});
+stage.addEventListener('pointerup', e => {
+  if (!drag) return;
+  const d = drag; drag = null; stage.classList.remove('drag');
+  if (d.moved) { go(Math.round(f)); return; }
+  const c = e.target.closest && e.target.closest('.card'); if (!c) return;
+  const it = items[+c.dataset.i];
+  if (+c.dataset.i === Math.round(target) && it && it.year) openYear(it.year.y); else go(+c.dataset.i);
+});
+stage.addEventListener('pointercancel', () => { if (drag) { drag = null; stage.classList.remove('drag'); go(Math.round(f)); } });
+stage.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 4) { e.preventDefault(); wacc += e.deltaX; if (Math.abs(wacc) > 60) { go(Math.round(target) + Math.sign(wacc)); wacc = 0; } } }, {passive:false});
+cardsEl.addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b || !admin) return;
+  const card = b.closest('.card'), n = +card.dataset.n;
+  if (+card.dataset.i !== Math.round(target)) { go(+card.dataset.i); return; }
+  const cur = res(n) ? {...res(n)} : {h:0,a:0}, s = b.dataset.s, act = b.dataset.act;
+  if (act === 'inc') cur[s] = Math.min(30, cur[s]+1);
+  else if (act === 'dec') cur[s] = Math.max(0, cur[s]-1);
+  else if (act === 'pen') cur.w = s;
+  else if (act === 'clr') { delete ST.r[n]; refresh(); return; }
+  else if (act === 'goals') { openGoals(n); return; }
+  if (cur.h !== cur.a) delete cur.w;
+  ST.r[n] = cur; refresh();
+});
+
+/* ---------- tidsstrek ---------- */
+const RANGE = {'2. juledag':[8*60+50,17*60+10],'3. juledag':[10*60+50,16*60]};
+function renderScrub(){
+  const y0 = C.years.length ? C.years[0].y : 2014, y1 = 2025;
+  const pcY = y => ((y - y0 + .5)/(y1 - y0 + 1)*100).toFixed(2);
+  let hist = '';
+  items.forEach((it,i) => { if (!it.year) return; const y = it.year, un = !y.off && !(y.Gutter&&y.Gutter.w) && !(y.Jenter&&y.Jenter.w);
+    hist += `<button type="button" class="tk hy${y.off?' off':un?' un':''}" data-i="${i}" style="left:${pcY(y.y)}%" aria-label="Romjulscup ${y.y}"></button>`; });
+  for (let y = y0; y <= y1; y += (y1-y0 > 8 ? 2 : 1)) hist += `<span class="hr" style="left:${pcY(y)}%">${y}</span>`;
+  let html = `<div class="srow"><span>Tidligere</span><div class="track">${hist}</div></div>`;
+  html += Object.keys(DATE).map(day => {
+    const [s,e] = RANGE[day], pc = mins => ((mins - s)/(e - s)*100).toFixed(2);
+    let hrs = ''; for (let h = Math.ceil(s/60); h*60 <= e; h++) hrs += `<span class="hr" style="left:${pc(h*60)}%">${h}</span>`;
+    const tks = items.map((it,i) => {
+      if (!it.m || it.m.day !== day) return '';
+      const m = it.m, [hh,mm] = m.t.split(':').map(Number);
+      return `<button type="button" class="tk ${m.group?m.k:'ko'}${res(m.n)?' d':''}" data-i="${i}" style="left:${pc(hh*60+mm+5)}%" aria-label="Kamp ${m.n} kl. ${m.t}"></button>`;
+    }).join('');
+    const nm = (now() - Date.parse(DATE[day]+'T00:00:00+01:00'))/60e3;
+    const nl = nm >= s && nm <= e ? `<i class="nowl" style="left:${pc(nm)}%"></i>` : '';
+    return `<div class="srow"><span>${day==='2. juledag'?'Lør 26.':'Søn 27.'}</span><div class="track">${hrs}${tks}${nl}</div></div>`;
+  }).join('');
+  $('scrub').innerHTML = html;
+}
+$('scrub').addEventListener('click', e => { const b = e.target.closest('.tk'); if (b) go(+b.dataset.i); });
+
+/* ---------- program ---------- */
+const sel = $('team');
+[['Gutteklassen',GROUPS.slice(0,6)],['Jenteklassen',GROUPS.slice(6)]].forEach(([lbl,gs]) => {
+  const og = document.createElement('optgroup'); og.label = lbl;
+  gs.flatMap(([,ts]) => ts).sort((a,b) => a.localeCompare(b,'nb')).forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; og.appendChild(o); });
+  sel.appendChild(og);
+});
+sel.value = team;
+function side(s, m){
+  if (s.team) return `<span class="${s.team===team?'me ':''}${C.win[m.n]===s.team?'w':''}">${esc(s.team)}</span>`;
+  return `<span class="ph">${esc(s.label)}</span>`;
+}
+function renderProgram(){
+  $('days').innerHTML = Object.keys(DATE).map(day => {
+    const ms = M.filter(m => m.day === day && (klasse==='Alle' || m.k===klasse) && (!team || involves(m, team)));
+    const rows = ms.map(m => {
+      const r = res(m.n), [h,a] = C.side[m.n], st = status(m);
+      const rs = r ? `${r.h}–${r.a}${!m.group&&r.h===r.a&&r.w?'<small>sudden death</small>':''}` : st==='live' ? '<small style="color:#d23a2e">PÅGÅR</small>' : '';
+      return `<button type="button" class="m${st==='live'?' live':''}" data-n="${m.n}"><div><div class="t">${m.t}</div><div class="n">Kamp ${m.n}</div></div><div class="tm">${side(h,m)}${side(a,m)}</div><div class="res">${rs}</div>${r&&r.g&&((r.g.h||[]).length||(r.g.a||[]).length)?`<div class="gls">⚽ ${[gfmt(r.g.h),gfmt(r.g.a)].filter(Boolean).join(' · ')}</div>`:''}<div class="lbl ${m.group?m.k:'ko'}">${esc(m.stage)}${m.group&&m.k==='Gutter'?' · gutter':''}</div></button>`;
+    }).join('');
+    return `<div><div class="dayh"><h3>${day}</h3><span>${DAYN[day]} · ${ms.length} kamper</span></div><div class="list">${rows || '<div class="empty">Ingen kamper denne dagen med dette filteret.</div>'}</div></div>`;
+  }).join('');
+  const nx = $('nextm');
+  if (team) {
+    const mine = M.filter(m => involves(m, team)), up = mine.find(m => !res(m.n));
+    const g = groupOf[team], gi = C.tab[g].findIndex(r => r.t === team), th = teamHistory(team);
+    let txt = `${esc(team)} spiller i ${esc(g)} og ligger på ${gi+1}. plass.`;
+    if (th.length) txt += ` Historikk: ${esc(th.join(', '))}.`;
+    if (up) { const [h,a] = C.side[up.n], opp = h.team === team ? a : h, dt = up.start - now();
+      txt += ` Neste kamp: ${up.day} kl. ${up.t} mot ${esc(opp.team || opp.label)}${dt > 0 ? ' (om '+until(dt)+')' : ''}.`; }
+    nx.innerHTML = txt; nx.hidden = false;
+  } else nx.hidden = true;
+}
+$('days').addEventListener('click', e => { const b = e.target.closest('.m'); if (!b) return; go(idxOf(+b.dataset.n)); toStage(); });
+$('seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; klasse = b.dataset.k;
+  document.querySelectorAll('#seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderProgram();
+});
+sel.addEventListener('change', () => { team = sel.value; try { localStorage.setItem('rc26-team', team); } catch(e) {} refresh(); });
+
+/* ---------- tabeller og sluttspill ---------- */
+function renderTopsc(){
+  const ts = topScorers().slice(0,15);
+  $('topsc').innerHTML = ts.length ? `<thead><tr><th>#</th><th style="text-align:left">Spiller</th><th style="text-align:left">Lag</th><th>Mål</th></tr></thead><tbody>${ts.map((x,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${esc(x.n)}</td><td style="text-align:left">${esc(x.t)}</td><td><b>${x.c}</b></td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="msg" style="text-align:left">Ingen målscorere registrert ennå.</td></tr></tbody>';
+}
+function renderTables(){
+  const thirdsOk = new Set(C.thirds.slice(0,4).map(r => r.t));
+  $('tables').innerHTML = GROUPS.map(([g]) => {
+    const j = g === 'Jenteklassen', n = M.filter(m => m.stage === g), pl = n.filter(m => res(m.n)).length;
+    const rows = C.tab[g].map((r,i) => {
+      const q = j ? i < 4 : i < 2, q3 = !j && i === 2 && thirdsOk.has(r.t) && C.tab[g].some(x=>x.k);
+      return `<tr class="${q?'q':''}${q3?' q3':''}${r.t===team?' me':''}"><td>${i+1}</td><td class="l">${esc(r.t)}</td><td>${r.k}</td><td>${r.v}</td><td>${r.u}</td><td>${r.tp}</td><td style="white-space:nowrap">${r.f}–${r.a}</td><td class="p">${r.p}</td></tr>`;
+    }).join('');
+    return `<div class="g${j?' jenter':''}"><h3>${esc(g)}<small>${pl} av ${n.length} spilt${C.done[g]?' · ferdig':''}</small></h3><div class="scroll"><table><tr><th>#</th><th class="l">Lag</th><th>K</th><th>V</th><th>U</th><th>T</th><th>Mål</th><th>P</th></tr>${rows}</table></div></div>`;
+  }).join('');
+  $('thirds').innerHTML = '<tr><th>#</th><th class="l">Lag</th><th>Gr.</th><th>K</th><th>Mål</th><th>P</th></tr>' + C.thirds.map((r,i) =>
+    `<tr class="${i<4?'q3':''}${r.t===team?' me':''}"><td>${i+1}</td><td class="l">${esc(r.t)}</td><td>${r.g.slice(-1)}</td><td>${r.k}</td><td style="white-space:nowrap">${r.f}–${r.a}</td><td class="p">${r.p}</td></tr>`).join('');
+}
+function bm(st){
+  const m = byStage[st.toLowerCase()], r = res(m.n), [h,a] = C.side[m.n], w = C.win[m.n];
+  const rr = (s,k) => `<div class="r"><span class="${s.team?(w&&w===s.team?'w':''):'ph'}">${esc(s.team || s.label)}</span><b>${r ? r[k] : ''}</b></div>`;
+  return `<button type="button" class="bm${m.fin?' fin':''}" data-n="${m.n}"><span class="meta">${esc(m.stage)} · ${m.day==='2. juledag'?'lør':'søn'} ${m.t}${r&&r.h===r.a&&r.w?' · sudden death':''}</span>${rr(h,'h')}${rr(a,'a')}</button>`;
+}
+function renderBracket(){
+  const col = (t, st) => `<div class="bcol"><h4>${t}</h4>${st.map(bm).join('')}</div>`;
+  $('bracket').innerHTML = col('8-delsfinaler', [2,3,1,4,5,6,7,8].map(i => '8-delsfinale '+i)) + col('Kvartfinaler', [1,2,3,4].map(i => 'Kvartfinale '+i)) + col('Semifinaler', ['Semifinale 1','Semifinale 2']) + col('Finale', ['FINALE']);
+  $('jbracket').innerHTML = col('Semifinaler', ['Jentesemifinale 1','Jentesemifinale 2']) + col('Finale', ['JENTEFINALE']);
+  $('champ').innerHTML = [['FINALE','Vinner gutteklassen'],['JENTEFINALE','Vinner jenteklassen']].map(([s,l]) => { const w = C.win[byStage[s.toLowerCase()].n]; return w ? `<div>🏆 ${l}: ${esc(w)}</div>` : ''; }).join('');
+}
+document.querySelectorAll('#bracket,#jbracket').forEach(el => el.addEventListener('click', e => { const b = e.target.closest('.bm'); if (!b) return; go(idxOf(+b.dataset.n)); toStage(); }));
+const tbl = rows => '<tr><th>Nr</th><th class="l">Lag</th><th class="l">Lagleder</th></tr>' + rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+$('gt').innerHTML = tbl(D.gt); $('jt').innerHTML = tbl(D.jt);
+
+/* ---------- historikk ---------- */
+function yearCounts(y){
+  const yd = ST.yrs[y] || {}, n = yd.n || {}, t = yd.teams || [];
+  const cG = t.filter(x => x.k === 'Gutter').length, cJ = t.filter(x => x.k === 'Jenter').length;
+  return {G: n.Gutter != null && n.Gutter !== '' ? +n.Gutter : null, J: n.Jenter != null && n.Jenter !== '' ? +n.Jenter : null, cG, cJ};
+}
+function countsTxt(y){
+  const c = yearCounts(y), part = (v, reg, l) => v != null ? `${v} ${l}` : reg ? `${reg} ${l} registrert` : '';
+  return [part(c.G, c.cG, 'guttelag'), part(c.J, c.cJ, 'jentelag')].filter(Boolean).join(' · ');
+}
+function idOf(name){ return [...aliasSet(name)].sort()[0]; }
+function hallOfFame(){
+  const T = {};
+  const get = (name, y) => { const id = idOf(name); const o = T[id] = T[id] || {id, n:name, ny:-1, yrs:new Set(), ti:0, tiy:[], fi:0, mw:0, mp:0, k:null}; if (y >= o.ny) { o.ny = y; o.n = name; } return o; };
+  Object.keys(ST.yrs).forEach(y => { (ST.yrs[y].teams||[]).forEach(x => { const o = get(x.t, +y); o.yrs.add(+y); if (x.k) o.k = x.k; }); });
+  ST.hist.forEach(h => { if (h.w) { const o = get(h.w, h.y); o.yrs.add(h.y); o.ti++; o.tiy.push(h.y); o.k = o.k || h.k; } if (h.f) { const o = get(h.f, h.y); o.yrs.add(h.y); o.fi++; o.k = o.k || h.k; } });
+  Object.keys(ST.yrs).forEach(y => { (ST.yrs[y].m||[]).forEach(m => { const hs = parseInt(m.hs), as = parseInt(m.as); if (!Number.isFinite(hs) || !Number.isFinite(as)) return; const H = get(m.h, +y), A = get(m.a, +y); H.yrs.add(+y); A.yrs.add(+y); H.mp++; A.mp++; if (hs > as) H.mw++; else if (as > hs) A.mw++; }); });
+  allTeams.forEach(x => { const o = get(x.t, 2026); o.yrs.add(2026); o.k = x.k; });
+  M.forEach(m => { const r = res(m.n), [h,a] = C.side[m.n]; if (!r || !h.team || !a.team) return; const H = get(h.team, 2026), A = get(a.team, 2026); H.mp++; A.mp++; const w = C.win[m.n]; if (w === h.team) H.mw++; else if (w === a.team) A.mw++; });
+  return Object.values(T);
+}
+function renderHof(){
+  const L = hallOfFame();
+  const list = (arr, val, sub) => {
+    const rows = arr.filter(x => val(x) > 0).sort((a,b) => val(b)-val(a) || a.n.localeCompare(b.n,'nb')).slice(0, 10);
+    let last = null, rk = 0;
+    return rows.map((x,i) => { if (val(x) !== last) { rk = i+1; last = val(x); } const cur = currentTeamFor(x.n);
+      return `<li><span class="rk">${rk}</span><span><b>${cur ? `<button type="button" class="linkb" data-hteam="${esc(cur)}">${esc(x.n)}</button>` : esc(x.n)}</b><small>${esc(sub(x))}</small></span><span class="v">${val(x)}</span></li>`; }).join('') || '<li><span></span><span class="msg">Ingen data ennå</span><span></span></li>';
+  };
+  const al = x => { const a = aliasNames(x.n); return a.length ? 'Også kjent som ' + a.slice(0,3).join(', ') : ''; };
+  $('hofx').innerHTML =
+    `<div class="g"><h3>Flest deltakelser</h3><ol>${list(L, x => x.yrs.size, x => [[...x.yrs].sort().join(', '), al(x)].filter(Boolean).join(' · '))}</ol></div>` +
+    `<div class="g"><h3>Flest cuptitler</h3><ol>${list(L, x => x.ti, x => [x.tiy.sort().join(', '), x.fi ? x.fi + ' tapte finaler' : '', al(x)].filter(Boolean).join(' · '))}</ol></div>` +
+    `<div class="g"><h3>Flest kampseire</h3><ol>${list(L, x => x.mw, x => `${x.mp} kamper registrert` + (al(x) ? ' · ' + al(x) : ''))}</ol></div>`;
+  const miss = C.years.filter(y => !y.off && !((ST.yrs[y.y]||{}).teams||[]).length).map(y => y.y);
+  $('hofnote').textContent = (miss.length ? `Mangler deltakerlister for ${miss.join(', ')}, så tallene for disse årene er ufullstendige. ` : '') + 'Kampseire telles bare der resultatet er registrert.';
+}
+$('hofx').addEventListener('click', e => { const b = e.target.closest('[data-hteam]'); if (b) openTeam(b.dataset.hteam); });
+function renderHistory(){
+  const cnt = {};
+  ST.hist.forEach(h => { if (h.w) { const k = key(h.w); cnt[k] = cnt[k] || {n:h.w, c:0, y:0}; cnt[k].c++; if (h.y > cnt[k].y) { cnt[k].y = h.y; cnt[k].n = h.w; } } });
+  const multi = Object.values(cnt).filter(x => x.c > 1);
+  const champs = C.years.filter(y => !y.off).length;
+  $('titles').innerHTML = `<span>${champs} cuper spilt siden 2014</span>` + multi.map(x => `<span>${esc(x.n)}: ${x.c} titler</span>`).join('') +
+    `<span>Regjerende: ${esc(((C.years.filter(y=>y.Gutter&&y.Gutter.w).pop()||{}).Gutter||{}).w||'–')} og ${esc(((C.years.filter(y=>y.Jenter&&y.Jenter.w).pop()||{}).Jenter||{}).w||'–')}</span>`;
+  $('hof').innerHTML = C.years.slice().reverse().map(y => {
+    const i = items.findIndex(it => it.year === y);
+    if (y.off) return `<button type="button" class="hy2 off" data-i="${i}" data-y="${y.y}"><h4>${y.y}</h4><small>${esc(y.off)}</small></button>`;
+    const line = (k,l) => { const h = y[k]; return `<div>${l}: ${h&&h.w ? '<b>'+esc(h.w)+'</b>'+(h.f?' <small>(finale mot '+esc(h.f)+')</small>':'') : '<small>ikke registrert</small>'}</div>`; };
+    const aw = ST.aw.filter(a => a.y === y.y).map(a => `${esc(a.t)} ${a.k==='Jenter'?'jenter':'gutter'}: ${esc(a.n)}`).join(' · ');
+    const del = '';
+    const yd = ST.yrs[y.y] || {}, ct = countsTxt(y.y), extra = (yd.m||[]).length ? yd.m.length+' kamper registrert' : '';
+    return `<button type="button" class="hy2" data-i="${i}" data-y="${y.y}"><h4>${y.y}</h4>${ct?`<span class="cnt">${esc(ct)}</span>`:''}${extra?`<small>${extra}</small>`:''}${line('Gutter','Gutter')}${line('Jenter','Jenter')}${aw?`<small>${aw}</small>`:''}${del}</button>`;
+  }).join('');
+  $('aiimp').hidden = !admin || !sample;
+  $('addyr').hidden = !admin;
+  renderHof();
+}
+$('addyr-go').onclick = () => { const y = +$('addyr-y').value; if (y >= 2014 && y <= 2025) openYear(y); };
+$('hof').addEventListener('click', e => { const b = e.target.closest('.hy2'); if (b) { go(+b.dataset.i); openYear(b.dataset.y); } });
+
+/* ---------- lag, tropper og faktasider ---------- */
+const allTeams = GROUPS.flatMap(([g,ts]) => ts.map(t => ({t, g, k: g==='Jenteklassen'?'Jenter':'Gutter'})));
+function renderTeams(){
+  $('teamgrid').innerHTML = allTeams.map(x => {
+    const n = (ST.sq[x.t]||[]).length, th = teamHistory(x.t);
+    return `<button type="button" class="tt ${x.k}" data-t="${esc(x.t)}"><b>${esc(x.t)}</b><span>${esc(x.g)} · ${n ? n+' spillere' : 'tropp ikke lagt inn'}</span>${th.length?`<em>🏆 ${esc(th.join(', '))}</em>`:''}</button>`;
+  }).join('');
+}
+$('teamgrid').addEventListener('click', e => { const b = e.target.closest('.tt'); if (b) openTeam(b.dataset.t); });
+const dlg = $('dlg');
+let mode = null, openT = null, openP = null, openY = null;
+$('dlgx').onclick = () => dlg.close();
+dlg.addEventListener('close', () => { mode = null; openT = null; openP = null; openY = null; if (/^#(lag|spiller|ar)-/.test(location.hash)) try { history.replaceState(null,'',' '); } catch(e) {} });
+function showDlg(){ renderDialog(); if (!dlg.open) { try { dlg.showModal(); } catch(e) { dlg.setAttribute('open',''); } } $('dlgb').scrollTop = 0; }
+function openTeam(t, pid){ mode = 'team'; openT = t; openP = pid || null; showDlg(); }
+function openYear(y){ mode = 'year'; openY = +y; showDlg(); try { history.replaceState(null,'','#ar-'+y); } catch(e) {} }
+function openQueue(){ mode = 'queue'; showDlg(); }
+let openN = null;
+function openGoals(n){ mode = 'goals'; openN = n; showDlg(); }
+function renderGoals(){
+  const m = M.find(x => x.n === openN), r = res(openN) || {h:0,a:0}, [h,a] = C.side[openN];
+  $('dlgt').textContent = `Målscorere, kamp ${openN}`;
+  $('dlgs').textContent = `${h.team||h.label} ${r.h}–${r.a} ${a.team||a.label} · ${m.day} ${m.t}`;
+  const one = (s, sd) => { const sq = (sd.team && ST.sq[sd.team]) || [], cur = (r.g && r.g[s]) || [];
+    const txt = cur.map(([n,c]) => n + (c>1?' '+c:'')).join(', ');
+    return `<div class="frm"><b>${esc(sd.team||sd.label)} <span class="msg">(${r[s]} mål)</span></b><label>Målscorere<input id="g-${s}" value="${esc(txt)}" placeholder="F.eks. Ola Nordmann 2, Kari"></label>${sq.length?`<span class="msg">Trykk på en spiller for å legge til ett mål:</span><div class="chips">${sq.slice().sort((x,y)=>(+x.nr||99)-(+y.nr||99)).map(p=>`<button type="button" class="mini" data-gadd="${s}" data-gn="${esc(p.n)}">${esc(p.nr?p.nr+' ':'')}${esc(p.n)}</button>`).join('')}</div>`:''}</div>`; };
+  $('dlgb').innerHTML = `<p class="msg" style="margin:0">Skriv navn og antall mål, skilt med komma. Selvmål kan skrives som «Selvmål».</p>${one('h',h)}${one('a',a)}<div class="btns"><button type="button" class="b2 go" data-gsave="1">Lagre målscorere</button><span class="msg" id="g-msg"></span></div>`;
+}
+function addGoal(s, n){ const el = $('g-'+s), list = parseGoals(el.value), ex = list.find(o => key(o[0]) === key(n)); if (ex) ex[1]++; else list.push([n,1]); el.value = list.map(([x,c]) => x + (c>1?' '+c:'')).join(', '); }
+function saveGoals(){
+  const r = ST.r[openN]; if (!r) { dlg.close(); return; }
+  const g = {h: parseGoals($('g-h').value), a: parseGoals($('g-a').value)}, sum = s => g[s].reduce((t,x) => t + x[1], 0);
+  if (g.h.length || g.a.length) r.g = g; else delete r.g;
+  const warn = ['h','a'].filter(s => g[s].length && sum(s) !== r[s]);
+  refresh();
+  if (warn.length) { renderGoals(); $('g-msg').textContent = 'Lagret, men antall mål stemmer ikke med resultatet. Sjekk gjerne.'; }
+  else dlg.close();
+}
+function teamMatches(t){
+  return M.filter(m => involves(m,t)).map(m => { const r = res(m.n), [h,a] = C.side[m.n], opp = h.team===t ? a : h, me = h.team===t ? 'h':'a', ot = me==='h'?'a':'h';
+    return `<li>${m.day==='2. juledag'?'Lør':'Søn'} ${m.t} · ${esc(m.stage)} mot ${esc(opp.team||opp.label)}${r?` · <b>${r[me]}–${r[ot]}</b>`:''}${r&&r.g&&(r.g[me]||[]).length?` <span class="msg">⚽ ${gfmt(r.g[me])}</span>`:''}</li>`; }).join('');
+}
+function suggestBox(kind, extra){
+  if (admin) return '';
+  if (!db && web) return `<div class="frm"><span class="msg">Vil du sende inn ${kind==='tropp'?'kamptropp eller rettelser':'informasjon'}? Logg inn med Google, så får du et skjema her.</span><div class="btns"><button type="button" class="b2 go" data-login>Logg inn med Google</button></div></div>`;
+  if (!db) return `<p class="msg" style="margin:0">Vil du sende inn ${kind==='tropp'?'kamptropp eller rettelser':'informasjon'}? Logg inn på claude.ai og åpne siden på nytt, så får du et skjema her.</p>`;
+  const ph = kind === 'tropp' ? 'Én spiller per linje: nr, navn, lenke\n7 Ola Nordmann https://www.facebook.com/…\n1 Kari Keeper' : 'F.eks. hvem som vant, deltakerlag, resultater eller morsomme fakta';
+  let h = `<div class="frm"><b>${kind==='tropp'?'Send inn kamptropp':'Vet du mer om dette året?'}</b><span class="msg">Forslaget går til arrangøren, som godkjenner før det vises.</span>`;
+  if (kind === 'tropp') h += `<label>Spillere<textarea id="s-pl" placeholder="${esc(ph)}"></textarea></label><label>Har laget vært med før under et annet navn? (valgfritt)<input id="s-al" placeholder="F.eks. Tunnelsyn (2016–2024)"></label>`;
+  h += `<label>${kind==='tropp'?'Annet (valgfritt)':'Hva vil du legge til?'}<textarea id="s-tx" placeholder="${kind==='tropp'?'Rettelser eller fakta om laget':esc(ph)}" style="min-height:${kind==='tropp'?60:90}px"></textarea></label><div class="btns"><button type="button" class="b2 go" data-sact="${kind}" ${extra||''}>Send forslag</button><span class="msg" id="s-msg"></span></div></div>`;
+  return h;
+}
+function renderDialog(){
+  if (mode === 'year') return renderYear();
+  if (mode === 'queue') return renderQueue();
+  if (mode === 'goals') return renderGoals();
+  if (mode === 'admins') return renderAdmins();
+  const t = openT; if (!t) return;
+  const sq = ST.sq[t] || [], g = groupOf[t], th = teamHistory(t), al = aliasNames(t), ty = teamYears(t);
+  $('dlgt').textContent = t;
+  $('dlgs').textContent = `${g}${leader[t] ? ' · Lagleder: '+leader[t] : ''}${al.length ? ' · Tidligere: '+al.join(', ') : ''}`;
+  const rows = sq.slice().sort((a,b) => (+a.nr||99)-(+b.nr||99) || a.n.localeCompare(b.n,'nb')).map(p => {
+    const u = safeUrl(p.url), open = openP === p.id;
+    let h = `<div class="pr" id="p-${esc(p.id)}"><div class="top2"><span class="nr">${esc(p.nr||'')}</span><button type="button" class="pn" data-pid="${esc(p.id)}" aria-expanded="${open}">${esc(p.n)}</button>${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Profil ↗</a>`:''}</div>`;
+    if (open) {
+      h += p.fact ? `<p class="fact">${esc(p.fact)}</p>` : `<p class="fact msg">Ingen faktatekst ennå.</p>`;
+      if (admin) h += `<div class="frm" style="margin-top:8px"><div class="frow"><label>Nr<input id="e-nr" value="${esc(p.nr||'')}" inputmode="numeric"></label><label>Navn<input id="e-n" value="${esc(p.n)}"></label></div><label>Lenke til Facebook eller annen profil<input id="e-url" value="${esc(p.url||'')}" placeholder="https://www.facebook.com/…"></label><label>Faktatekst<textarea id="e-fact">${esc(p.fact||'')}</textarea></label><label>Stikkord til AI (valgfritt)<input id="e-notes" placeholder="F.eks. keeper, spilte for Fjellstrand, kjent for frispark"></label><div class="btns"><button type="button" class="b2 go" data-pact="save">Oppdater</button><button type="button" class="b2 ai" data-pact="ai">Skriv faktatekst med AI</button><button type="button" class="b2" data-pact="del">Fjern spiller</button><span class="msg" id="e-msg"></span></div></div>`;
+    }
+    return h + '</div>';
+  }).join('');
+  let body = '';
+  if (th.length || ty.length) body += `<div><b>Historikk</b><div class="msg" style="margin-top:4px">${th.length?'🏆 '+esc(th.join(', '))+'<br>':''}${ty.length?'Med i: '+ty.map(x=>`<button type="button" class="linkb" data-yr="${x.y}">${x.y}${key(x.as)!==key(t)?' ('+esc(x.as)+')':''}</button>`).join(', '):''}</div></div>`;
+  body += `<div><b>Kamper i 2026</b><ul style="margin:6px 0 0;padding-left:18px;font-size:14px">${teamMatches(t)}</ul></div>`;
+  body += `<div><b>Kamptropp</b> <span class="msg">(${sq.length} av maks 12)</span><div class="pl" style="margin-top:6px">${rows || '<p class="msg" style="margin:0">Troppen er ikke lagt inn ennå.</p>'}</div></div>`;
+  if (admin && sq.length < 12) body += `<div class="frm"><b>Legg til spiller</b><div class="frow"><label>Nr<input id="a-nr" inputmode="numeric"></label><label>Navn<input id="a-n" autocomplete="off"></label></div><label>Lenke til Facebook eller annen profil (valgfritt)<input id="a-url" placeholder="https://www.facebook.com/…"></label><div class="btns"><button type="button" class="b2 go" data-pact="add">Legg til</button><span class="msg" id="a-msg"></span></div></div>`;
+  if (admin) body += `<div class="frm"><b>Koble til tidligere lagnavn</b><span class="msg">Skill navn med komma. Laget får da med seg titler og år fra de gamle navnene.</span><label>Tidligere navn<input id="al-in" value="${esc(al.join(', '))}" placeholder="F.eks. Tunnelsyn"></label><div class="btns"><button type="button" class="b2 go" data-pact="alias">Lagre kobling</button></div></div>`;
+  body += suggestBox('tropp');
+  $('dlgb').innerHTML = body;
+}
+function yearEditor(y){
+  const yd = ST.yrs[y] || {}, n = yd.n || {}, hG = ST.hist.find(h => h.y === y && h.k === 'Gutter') || {}, hJ = ST.hist.find(h => h.y === y && h.k === 'Jenter') || {};
+  const c = yearCounts(y), v = x => esc(x ?? '');
+  const teams = (yd.teams||[]).map(x => [x.t, x.k === 'Jenter' ? 'J' : x.k === 'Gutter' ? 'G' : '', x.l||''].filter((p,i) => p || i < 2).join(' ; ')).join('\n');
+  const mt = (yd.m||[]).map(m => [m.s||'', m.h, (m.hs ?? '') + '-' + (m.as ?? ''), m.a].join(' ; ')).join('\n');
+  return `<div class="frm yed"><b>Rediger ${y}</b>
+  <div class="frow"><label>Antall guttelag<input id="y-nG" type="number" inputmode="numeric" min="0" value="${v(n.Gutter)}" placeholder="${c.cG||''}"></label><label>Antall jentelag<input id="y-nJ" type="number" inputmode="numeric" min="0" value="${v(n.Jenter)}" placeholder="${c.cJ||''}"></label></div>
+  <div class="frow"><label>Vinner gutter<input id="y-wG" value="${v(hG.w)}"></label><label>Finalist gutter<input id="y-fG" value="${v(hG.f)}"></label><label>Resultat finale<input id="y-sG" value="${v(hG.s)}" placeholder="3-2"></label></div>
+  <div class="frow"><label>Vinner jenter<input id="y-wJ" value="${v(hJ.w)}"></label><label>Finalist jenter<input id="y-fJ" value="${v(hJ.f)}"></label><label>Resultat finale<input id="y-sJ" value="${v(hJ.s)}" placeholder="2-1"></label></div>
+  <label>Deltakere, én per linje: lagnavn ; G eller J ; lagleder (valgfritt)<textarea id="y-teams" style="min-height:110px" placeholder="Skjeggefaen ; G\nTits i taka ; J">${esc(teams)}</textarea></label>
+  <label>Kamper, én per linje: runde ; hjemmelag ; resultat ; bortelag<textarea id="y-m" style="min-height:90px" placeholder="Finale ; Skjeggefaen ; 3-2 ; Willy Wankers">${esc(mt)}</textarea></label>
+  <label>Notat<input id="y-note" value="${v(yd.note)}"></label><label>Kilde<input id="y-src" value="${v(yd.src)}" placeholder="F.eks. Facebook-innlegg 27. des"></label>
+  <label>Ikke arrangert? Skriv grunnen (ellers tomt)<input id="y-off" value="${v(ST.off[y])}"></label>
+  <div class="btns"><button type="button" class="b2 go" data-ysave="${y}">Oppdater ${y}</button><span class="msg" id="y-msg">Husk å trykke «Lagre og publiser» etterpå.</span></div></div>`;
+}
+function saveYear(y){
+  const g = id => $(id).value.trim();
+  const yd = ST.yrs[y] = ST.yrs[y] || {};
+  const nG = g('y-nG'), nJ = g('y-nJ'); yd.n = {}; if (nG !== '') yd.n.Gutter = +nG; if (nJ !== '') yd.n.Jenter = +nJ; if (!Object.keys(yd.n).length) delete yd.n;
+  ['Gutter','Jenter'].forEach(k => { const s = k[0]; const old = ST.hist.find(h => h.y === y && h.k === k) || {}; ST.hist = ST.hist.filter(h => !(h.y === y && h.k === k)); const o = clean({...old, y, k, w: g('y-w'+s) || undefined, f: g('y-f'+s) || undefined, s: g('y-s'+s) || undefined}); ST.hist.push(o); });
+  ST.hist.sort((a,b) => a.y - b.y || a.k.localeCompare(b.k));
+  const old = yd.teams || [];
+  yd.teams = g('y-teams').split('\n').map(l => l.split(';').map(x => x.trim())).filter(p => p[0]).map(([t,k,l]) => { const o = old.find(x => key(x.t) === key(t)) || {}; return clean({...o, t:t.slice(0,80), k: /^j/i.test(k||'') ? 'Jenter' : /^g/i.test(k||'') ? 'Gutter' : o.k, l: l ? l.slice(0,80) : o.l}); });
+  if (!yd.teams.length) delete yd.teams;
+  const oldm = yd.m || [];
+  yd.m = g('y-m').split('\n').map(l => l.split(';').map(x => x.trim())).filter(p => p.length >= 4 && p[1] && p[3]).map(([st,h,sc,a]) => { const x = (sc||'').match(/^(\d+)\s*[-–]\s*(\d+)/); const o = oldm.find(q => key(q.h) === key(h) && key(q.a) === key(a)) || {}; return clean({...o, s: st || undefined, h, a, hs: x ? +x[1] : undefined, as: x ? +x[2] : undefined}); });
+  if (!yd.m.length) delete yd.m;
+  yd.note = g('y-note') || undefined; yd.src = g('y-src') || undefined; clean(yd);
+  const off = g('y-off'); if (off) ST.off[y] = off; else delete ST.off[y];
+  if (!Object.keys(yd).length) delete ST.yrs[y];
+  refresh(true); openYear(y);
+}
+function renderYear(){
+  const y = openY, yd = ST.yrs[y] || {}, yr = C.years.find(x => x.y === y) || {};
+  $('dlgt').textContent = `Romjulscup ${y}`;
+  const nT = (yd.teams||[]).length;
+  const ct = countsTxt(y);
+  $('dlgs').textContent = yr.off ? yr.off : `${ct || (nT ? nT+' lag registrert' : 'Antall lag ikke registrert')}${(yd.m||[]).length ? ' · '+yd.m.length+' kamper' : ''}`;
+  const nm = n => { const c = currentTeamFor(n); return c ? `<button type="button" class="linkb" data-team="${esc(c)}">${esc(n)}</button>${key(c)!==key(n)?` <small class="msg">(nå ${esc(c)})</small>`:''}` : esc(n); };
+  let b = '';
+  if (!yr.off) {
+    const w = k => { const h = yr[k]; return `<div>${k==='Gutter'?'Gutteklassen':'Jenteklassen'}: ${h&&h.w?'🏆 <b>'+nm(h.w)+'</b>'+(h.f?' · finale mot '+nm(h.f)+(h.s?' ('+esc(h.s)+')':''):''):'<span class="msg">vinner ikke registrert</span>'}</div>`; };
+    b += `<div style="display:grid;gap:4px">${w('Gutter')}${w('Jenter')}</div>`;
+    const aw = ST.aw.filter(a => a.y === y);
+    if (aw.length) b += `<div><b>Kåringer</b><ul style="margin:4px 0 0;padding-left:18px;font-size:14px">${aw.map(a=>`<li>${esc(a.t)} ${a.k==='Jenter'?'jenter':'gutter'}: ${esc(a.n)}</li>`).join('')}</ul></div>`;
+  }
+  if (yd.note) b += `<p class="msg" style="margin:0">${esc(yd.note)}</p>`;
+  if (nT) {
+    const grp = {}; yd.teams.forEach(x => { const g = x.g || (x.k==='Jenter'?'Jenteklassen':x.k==='Gutter'?'Gutteklassen':'Lag'); (grp[g] = grp[g] || []).push(x); });
+    b += `<div><b>Deltakere</b><div class="ygrid">${Object.entries(grp).map(([g,xs]) => `<div><small class="msg">${esc(g)}</small><ul>${xs.map(x=>`<li>${nm(x.t)}${x.l?` <small class="msg">· ${esc(x.l)}</small>`:''}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+  }
+  if ((yd.m||[]).length) {
+    b += `<div><b>Kamper</b><div class="scroll"><table class="ytab"><tr><th>Tid</th><th class="l">Hjemme</th><th>Res.</th><th class="l">Borte</th></tr>${yd.m.map(m=>`<tr><td style="white-space:nowrap">${esc(m.t||'')}</td><td class="l">${nm(m.h)}${m.s?`<br><small class="msg">${esc(m.s)}</small>`:''}</td><td style="white-space:nowrap"><b>${m.hs!=null&&m.hs!==''?esc(m.hs)+'–'+esc(m.as):'–'}</b></td><td class="l">${nm(m.a)}</td></tr>`).join('')}</table></div></div>`;
+  }
+  const fo = (yd.foto||[]).filter(x => /^\d{5,25}$/.test(String(x.id||'')));
+  if (fo.length) b += `<div><b>Bilder på Facebook</b><ul style="margin:4px 0 0;padding-left:18px;font-size:14px">${fo.map(x => `<li><a href="https://www.facebook.com/photo/?fbid=${x.id}" target="_blank" rel="noopener noreferrer">${esc(x.t||'Bilde')} ↗</a></li>`).join('')}</ul></div>`;
+  if (yd.src) b += `<p class="msg" style="margin:0">Kilde: ${esc(yd.src)}</p>`;
+  if (admin) b += yearEditor(y);
+  if (admin && sample) b += `<div class="frm"><b>Fyll på ${y} med AI</b><span class="msg">Lim inn tekst eller bilder (resultatark, lagliste) i AI-importen, så legges deltakere og kamper til dette året.</span><div class="btns"><button type="button" class="b2 ai" data-goimp="${y}">Åpne AI-import for ${y}</button></div></div>`;
+  else if (!yr.off) b += suggestBox('aar');
+  $('dlgb').innerHTML = b || '<p class="msg">Ingen data ennå.</p>';
+}
+$('dlgb').addEventListener('click', async e => {
+  const ly = e.target.closest('[data-yr]'); if (ly) { openYear(ly.dataset.yr); return; }
+  const ys = e.target.closest('[data-ysave]'); if (ys && admin) { saveYear(+ys.dataset.ysave); return; }
+  if (e.target.closest('[data-login]')) { if (web) web.login(); return; }
+  const ad = e.target.closest('[data-adm]'); if (ad && web) { admAct(ad.dataset.adm, ad.dataset.em); return; }
+  const lt = e.target.closest('[data-team]'); if (lt) { openTeam(lt.dataset.team); return; }
+  const gi = e.target.closest('[data-goimp]'); if (gi) { dlg.close(); $('impyear').value = gi.dataset.goimp; $('aiimp').scrollIntoView({behavior: reduce?'auto':'smooth'}); $('imptext').focus({preventScroll:true}); return; }
+  const sa = e.target.closest('[data-sact]'); if (sa) { submitSuggestion(sa.dataset.sact, sa); return; }
+  const qa = e.target.closest('[data-qact]'); if (qa) { handleQueue(qa.dataset.qact, qa.dataset.qid); return; }
+  const ga = e.target.closest('[data-gadd]'); if (ga && admin) { addGoal(ga.dataset.gadd, ga.dataset.gn); return; }
+  if (e.target.closest('[data-gsave]') && admin) { saveGoals(); return; }
+  const pn = e.target.closest('.pn');
+  if (pn) { openP = openP === pn.dataset.pid ? null : pn.dataset.pid; renderDialog(); if (openP) try { history.replaceState(null,'','#spiller-'+openP); } catch(_) {} return; }
+  const b = e.target.closest('[data-pact]'); if (!b || !admin) return;
+  const t = openT, sq = ST.sq[t] = ST.sq[t] || [], act = b.dataset.pact;
+  if (act === 'alias') { setAlias(t, $('al-in').value.split(',').map(s => s.trim()).filter(Boolean)); afterEdit(); return; }
+  if (act === 'add') {
+    const n = $('a-n').value.trim(), url = $('a-url').value.trim();
+    if (!n) { $('a-msg').textContent = 'Skriv inn et navn.'; return; }
+    if (url && !safeUrl(url)) { $('a-msg').textContent = 'Lenken må starte med https://'; return; }
+    sq.push({id:uid(), n, nr:$('a-nr').value.trim().slice(0,3), url}); afterEdit(); return;
+  }
+  const p = sq.find(x => x.id === openP); if (!p) return;
+  if (act === 'save') {
+    const url = $('e-url').value.trim();
+    if (url && !safeUrl(url)) { $('e-msg').textContent = 'Lenken må starte med https://'; return; }
+    p.n = $('e-n').value.trim() || p.n; p.nr = $('e-nr').value.trim().slice(0,3); p.url = url; p.fact = $('e-fact').value.trim(); afterEdit();
+  } else if (act === 'del') { ST.sq[t] = sq.filter(x => x !== p); openP = null; afterEdit(); }
+  else if (act === 'ai') {
+    if (!sample) { $('e-msg').textContent = 'AI er ikke tilgjengelig i denne visningen.'; return; }
+    b.disabled = true; $('e-msg').textContent = 'Skriver …';
+    const ctx = {spiller:p.n, draktnr:p.nr||null, lag:t, tidligere_lagnavn:aliasNames(t), gruppe:groupOf[t], lagleder:leader[t]||null, lagets_historikk:teamHistory(t), år_med_i_cupen:teamYears(t).map(x=>x.y), kamper_2026:M.filter(m=>involves(m,t)).map(m=>{const r=res(m.n),[h,a]=C.side[m.n];return `${m.stage}: ${h.team||h.label} – ${a.team||a.label}${r?` ${r.h}-${r.a}`:''}`;}), kåringer_med_samme_navn:ST.aw.filter(a=>key(a.n)===key(p.n)).map(a=>`${a.t} ${a.y}`), stikkord_fra_admin:$('e-notes').value.trim(), eksisterende_tekst:$('e-fact').value.trim()};
+    try {
+      const r = await sample(`Du skriver korte, morsomme og vennlige faktatekster om spillere i Romjulscup Nesodden, en uhøytidelig futsalcup i romjula i Bjørnemyrhallen. Skriv på norsk bokmål, 2–4 setninger, i samme lune tone som cupens egne lagpresentasjoner. Bruk BARE opplysningene under. Ikke finn på fakta, alder, jobb, bosted eller private forhold, og ikke skriv noe nedsettende. Mangler det opplysninger, skriv heller om laget og cupen. Svar bare med teksten.\n\nOpplysninger (JSON):\n${JSON.stringify(ctx)}`, {modelTier:'quick'});
+      $('e-fact').value = (r.text||'').trim(); $('e-msg').textContent = 'Utkast klart. Les gjennom og trykk Oppdater.';
+    } catch(err) { $('e-msg').textContent = err && err.code === 'not_granted' ? 'AI er slått av for denne siden.' : 'AI svarte ikke. Prøv igjen om litt.'; }
+    b.disabled = false;
+  }
+});
+function setAlias(t, names){
+  const k = key(t);
+  ST.alias = ST.alias.filter(g => !g.some(n => key(n) === k));
+  if (names.length) ST.alias.push([t, ...names.filter(n => key(n) !== k)]);
+}
+function afterEdit(){ renderDialog(); renderTeams(); renderTop(); }
+function routeHash(){
+  const h = location.hash; let x;
+  if ((x = h.match(/^#spiller-([a-z0-9]+)$/))) { for (const t in ST.sq) { const p = ST.sq[t].find(p => p.id === x[1]); if (p) { openTeam(t, p.id); return; } } }
+  if ((x = h.match(/^#ar-(\d{4})$/))) openYear(x[1]);
+}
+window.addEventListener('hashchange', routeHash);
+
+/* ---------- forslag fra publikum (db) ---------- */
+function parsePlayers(txt){
+  return txt.split('\n').map(l => l.trim()).filter(Boolean).slice(0,12).map(l => {
+    const url = (l.match(/https:\/\/\S+/)||[''])[0]; let rest = l.replace(url,'').trim();
+    const nr = (rest.match(/^#?(\d{1,2})[.,:)\-\s]+/)||[])[1] || ''; if (nr) rest = rest.replace(/^#?\d{1,2}[.,:)\-\s]+/,'');
+    return {n:rest.replace(/[,;–-]+$/,'').trim().slice(0,60), nr, url: safeUrl(url)};
+  }).filter(p => p.n);
+}
+async function submitSuggestion(kind, btn){
+  const msg = $('s-msg');
+  if (!db || !myId) { msg.textContent = 'Du må være logget inn for å sende forslag.'; return; }
+  const it = {id:uid(), ts:new Date().toISOString(), st:'ny', kind};
+  if (kind === 'tropp') { it.team = openT; it.players = parsePlayers($('s-pl').value); it.alias = $('s-al').value.trim().slice(0,200); }
+  else it.year = openY;
+  it.text = $('s-tx').value.trim().slice(0,3000);
+  if (!it.text && !(it.players||[]).length && !it.alias) { msg.textContent = 'Skriv noe først.'; return; }
+  btn.disabled = true; msg.textContent = 'Sender …';
+  try {
+    const ref = db.doc('forslag/' + myId);
+    const cur = await ref.get();
+    const items = ((cur && cur.exists && cur.data && cur.data().items) || (cur && cur.items) || []).filter(x => x && x.st === 'ny').slice(-20);
+    items.push(it);
+    await ref.set({items});
+    msg.textContent = 'Takk! Forslaget er sendt til arrangøren.';
+    ['s-pl','s-al','s-tx'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+  } catch(err) { msg.textContent = 'Klarte ikke å sende. Prøv igjen senere.'; }
+  btn.disabled = false;
+}
+let qNames = {};
+function watchQueue(){
+  try {
+    db.collection('forslag').onSnapshot(snap => {
+      const docs = snap.docs || snap || [];
+      queue = [];
+      docs.forEach(d => { const data = typeof d.data === 'function' ? d.data() : d.data || d; (data.items||[]).forEach(it => { if (it.st === 'ny') queue.push({...it, uid: d.id}); }); });
+      queue.sort((a,b) => (a.ts||'').localeCompare(b.ts||''));
+      const ids = [...new Set(queue.map(q => q.uid))];
+      if (usr && ids.length && usr.profiles) usr.profiles(ids).then(ps => { qNames = ps || {}; if (mode === 'queue') renderDialog(); }).catch(() => {});
+      renderQBtn(); if (mode === 'queue') renderDialog();
+    }, () => {});
+  } catch(e) {}
+}
+function renderQBtn(){ const b = $('qbtn'); if (!b) return; b.hidden = !admin; b.textContent = `Forslag (${queue.length})`; }
+function renderQueue(){
+  $('dlgt').textContent = 'Forslag til godkjenning';
+  $('dlgs').textContent = queue.length ? `${queue.length} venter` : 'Ingen forslag venter';
+  $('dlgb').innerHTML = queue.map(q => {
+    const who = (qNames[q.uid] && qNames[q.uid].name) || 'Noen';
+    let w = q.kind === 'tropp' ? `Kamptropp for <b>${esc(q.team)}</b>` : `Info om <b>${esc(q.year)}</b>`;
+    let det = '';
+    if ((q.players||[]).length) det += `<ul style="margin:4px 0;padding-left:18px;font-size:14px">${q.players.map(p=>`<li>${esc(p.nr||'')} ${esc(p.n)}${p.url?' · <span class="msg">'+esc(p.url)+'</span>':''}</li>`).join('')}</ul>`;
+    if (q.alias) det += `<div class="msg">Tidligere navn: ${esc(q.alias)}</div>`;
+    if (q.text) det += `<p class="fact">${esc(q.text)}</p>`;
+    const ok = q.kind === 'tropp' ? 'Godkjenn' : 'Send til AI-import';
+    return `<div class="pr"><div class="msg">${esc(who)} · ${esc(new Date(q.ts).toLocaleString('nb-NO',{timeZone:'Europe/Oslo',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</div><div>${w}</div>${det}<div class="btns" style="margin-top:6px"><button type="button" class="b2 go" data-qact="ok" data-qid="${esc(q.id)}">${ok}</button><button type="button" class="b2" data-qact="no" data-qid="${esc(q.id)}">Avvis</button></div></div>`;
+  }).join('') || '<p class="msg">Når noen sender inn kamptropper eller info, dukker det opp her.</p>';
+}
+async function handleQueue(act, id){
+  const q = queue.find(x => x.id === id); if (!q) return;
+  if (act === 'ok') {
+    if (q.kind === 'tropp' && q.team in groupOf) {
+      if ((q.players||[]).length) {
+        const sq = ST.sq[q.team] = ST.sq[q.team] || [];
+        q.players.forEach(p => { const ex = sq.find(x => key(x.n) === key(p.n)); if (ex) { if (p.nr) ex.nr = p.nr; if (p.url) ex.url = p.url; } else if (sq.length < 12) sq.push({id:uid(), n:p.n, nr:p.nr, url:p.url}); });
+      }
+      if (q.alias) setAlias(q.team, [...aliasNames(q.team), ...q.alias.split(/[,;]/).map(s => s.replace(/\(.*?\)/g,'').trim()).filter(Boolean)]);
+      if (q.text) { $('imptext').value = (($('imptext').value ? $('imptext').value + '\n\n' : '') + `Fra forslag om ${q.team}: ${q.text}`); }
+    } else { $('impyear').value = q.year || ''; $('imptext').value = (($('imptext').value ? $('imptext').value + '\n\n' : '') + q.text); }
+  }
+  try {
+    const ref = db.doc('forslag/' + q.uid), cur = await ref.get();
+    const items = ((cur && cur.exists && cur.data && cur.data().items) || []).map(x => x.id === id ? {...x, st: act === 'ok' ? 'godkjent' : 'avvist'} : x);
+    await ref.set({items});
+  } catch(e) {}
+  refresh();
+}
+
+/* ---------- utskriftsark ---------- */
+function printSheetHtml(){
+  const css = `@page{size:A4;margin:12mm 10mm}*{box-sizing:border-box}body{font:11pt/1.3 Arial,Helvetica,sans-serif;color:#000;margin:0}
+h1{font-size:20pt;margin:0}h2{font-size:14pt;margin:14px 0 6px;break-after:avoid}.sub{margin:2px 0 10px;font-size:10pt}
+table{border-collapse:collapse;width:100%;page-break-inside:auto}tr{break-inside:avoid}th,td{border:1px solid #444;padding:3px 5px;vertical-align:middle;text-align:left}
+th{background:#e6e6e6;font-size:9pt}td.n,td.t{white-space:nowrap;font-variant-numeric:tabular-nums;width:1%}.sc{width:22mm;text-align:center;font-size:13pt;color:#999}
+.tm{font-weight:bold;width:24%}.ph{font-weight:normal;font-style:italic}.st{font-size:8.5pt;width:13%}.gs{height:12mm}td.sc{white-space:nowrap;text-align:center;width:19mm}.bx{display:inline-block;width:6.5mm;height:7mm;border:1px solid #888;border-radius:1mm;vertical-align:middle}.gs td.ms{width:30%}
+.grp{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grp table td{height:8mm}.pb{break-before:page}.foot{font-size:8.5pt;margin-top:8px;color:#333}
+.ko td{background:#f6f0dc}`;
+  const day = d => {
+    const rows = M.filter(m => m.day === d).map(m => {
+      const [h,a] = C.side[m.n], nm = s => s.team ? esc(s.team) : `<span class="ph">${esc(s.label)}</span>`;
+      return `<tr class="gs${m.group?'':' ko'}"><td class="n">${m.n}</td><td class="t">${m.t}</td><td class="st">${esc(m.stage)}${m.group&&m.k==='Gutter'?' (G)':''}${m.k==='Jenter'?' (J)':''}</td><td class="tm">${nm(h)}</td><td class="sc"><span class="bx"></span> – <span class="bx"></span></td><td class="tm">${nm(a)}</td><td class="ms"></td></tr>`;
+    }).join('');
+    return `<h2>${d} · ${DAYN[d]}</h2><table><thead><tr><th>Nr</th><th>Tid</th><th>Gruppe</th><th>Hjemmelag</th><th>Resultat</th><th>Bortelag</th><th>Målscorere (navn/nr, antall)</th></tr></thead><tbody>${rows}</tbody></table>`;
+  };
+  const grp = GROUPS.map(([g,ts]) => `<table><thead><tr><th>${esc(g)}</th><th>K</th><th>V</th><th>U</th><th>T</th><th>Mål</th><th>P</th><th>Pl.</th></tr></thead><tbody>${ts.map(t=>`<tr><td><b>${esc(t)}</b></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join('')}</tbody></table>`).join('');
+  const scorers = `<table><thead><tr><th style="width:34%">Spiller</th><th style="width:34%">Lag</th><th>Mål (strek per mål)</th></tr></thead><tbody>${'<tr><td style="height:8mm"></td><td></td><td></td></tr>'.repeat(22)}</tbody></table>`;
+  return `<!doctype html><html lang="nb"><head><meta charset="utf-8"><title>Romjulscup 2026 – kampskjema</title><style>${css}</style></head><body>
+<h1>Romjulscup 2026 – kampskjema</h1><p class="sub">Bjørnemyrhallen, 26.–27. desember 2026. Skriv resultat og målscorere for hver kamp. Uavgjort i sluttspillet avgjøres med sudden death: noter vinner.</p>
+${day('2. juledag')}<div class="pb"></div>${day('3. juledag')}
+<h2 class="pb">Tabeller (fylles ut for hånd)</h2><div class="grp">${grp}</div>
+<p class="foot">Rangering ved likhet: poeng, innbyrdes, målforskjell, scorede mål. De fire beste treerne i gutteklassen går videre.</p>
+<h2>Toppscorerliste</h2>${scorers}
+</body></html>`;
+}
+
+/* ---------- AI-import av historikk ---------- */
+let impRows = [];
+$('impgo').onclick = async () => {
+  const msg = $('impmsg'), txt = $('imptext').value.trim(), files = [...$('impimg').files].slice(0,6), fy = +$('impyear').value || null;
+  if (!sample) { msg.textContent = 'AI er ikke tilgjengelig i denne visningen.'; return; }
+  if (!txt && !files.length) { msg.textContent = 'Lim inn tekst eller velg bilder først.'; return; }
+  $('impgo').disabled = true; msg.textContent = 'Leser …';
+  const prompt = `Du hjelper arrangøren av Romjulscup Nesodden (futsalcup 26.–27. desember hvert år siden 2014) med å registrere historikk. Les teksten og eventuelle bilder (ofte bilder av resultatark eller laglister, kan være håndskrevet), og hent ut bare det som faktisk står der. Gjett aldri; er et tall eller navn uleselig, utelat det. ${fy ? 'Alt gjelder året ' + fy + ' med mindre kilden sier noe annet. ' : ''}Svar med JSON: {"y":år eller null,"vinnere":[{"y":år,"k":"Gutter"|"Jenter","w":"vinnerlag","f":"finalemotstander eller null","s":"finaleresultat eller null"}],"kåringer":[{"y":år,"k":"Gutter"|"Jenter","t":"f.eks. Årets spiller","n":"navn"}],"deltakere":[{"t":"lagnavn","k":"Gutter"|"Jenter"|null,"g":"gruppe eller null","l":"lagleder eller null"}],"kamper":[{"t":"klokkeslett eller null","s":"gruppe/runde eller null","h":"hjemmelag","a":"bortelag","hs":mål hjemme eller null,"as":mål borte eller null}],"usikkert":"kort om hva som var uklart, eller null"}. Herre-/guttesiden = Gutter, dame-/jentesiden = Jenter.\n\nKjente vinnere: ${JSON.stringify(ST.hist.filter(h=>h.w).map(h=>[h.y,h.k,h.w]))}\n\nTekst fra admin:\n${txt || '(ingen tekst, se bilder)'}`;
+  try {
+    const out = await sample.json(prompt, files.length ? {images: files, modelTier:'default'} : {modelTier:'default'});
+    const Y = fy || +out.y || null;
+    impRows = [];
+    (out.vinnere||[]).forEach(v => { if (v && v.w) impRows.push({type:'h', v:{y:+v.y||Y, k:v.k==='Jenter'?'Jenter':'Gutter', w:String(v.w), f:v.f?String(v.f):undefined, s:v.s?String(v.s):undefined}}); });
+    (out.kåringer||out.kaaringer||[]).forEach(a => { if (a && a.n) impRows.push({type:'a', v:{y:+a.y||Y, k:a.k==='Jenter'?'Jenter':'Gutter', t:String(a.t||'Kåring'), n:String(a.n)}}); });
+    const tm = (out.deltakere||[]).filter(x => x && x.t).map(x => ({t:String(x.t).slice(0,80), k:x.k==='Jenter'||x.k==='Gutter'?x.k:undefined, g:x.g?String(x.g).slice(0,40):undefined, l:x.l?String(x.l).slice(0,80):undefined}));
+    if (tm.length) impRows.push({type:'p', v:{y:Y, list:tm}});
+    const km = (out.kamper||[]).filter(x => x && x.h && x.a).map(x => ({t:x.t?String(x.t).slice(0,10):undefined, s:x.s?String(x.s).slice(0,40):undefined, h:String(x.h).slice(0,80), a:String(x.a).slice(0,80), hs:Number.isFinite(+x.hs)&&x.hs!==null?+x.hs:undefined, as:Number.isFinite(+x.as)&&x.as!==null?+x.as:undefined}));
+    if (km.length) impRows.push({type:'k', v:{y:Y, list:km}});
+    msg.textContent = impRows.length ? (out.usikkert ? 'Merk: ' + out.usikkert : 'Sjekk forslagene og huk av det som skal inn.') : 'Fant ingen resultater i kilden.';
+    renderImp();
+  } catch(err) { msg.textContent = err && err.code === 'not_granted' ? 'AI er slått av for denne siden.' : 'Klarte ikke å lese kilden. Prøv igjen, eller med færre bilder.'; }
+  $('impgo').disabled = false;
+};
+function renderImp(){
+  $('impprev').innerHTML = impRows.map((r,i) => {
+    const v = r.v, yr = `<input type="number" data-iy="${i}" value="${v.y||''}" placeholder="År" style="width:84px;font-size:16px">`;
+    let txt;
+    if (r.type==='h') txt = `${esc(v.k)}: vinner <b>${esc(v.w)}</b>${v.f?' (finale mot '+esc(v.f)+(v.s?', '+esc(v.s):'')+')':''}`;
+    else if (r.type==='a') txt = `${esc(v.t)} ${v.k==='Jenter'?'jenter':'gutter'}: <b>${esc(v.n)}</b>`;
+    else if (r.type==='p') txt = `<b>${v.list.length} deltakerlag</b>: ${esc(v.list.map(x=>x.t).join(', '))}`;
+    else txt = `<b>${v.list.length} kamper</b>: ${esc(v.list.slice(0,6).map(x=>`${x.h} ${x.hs??''}–${x.as??''} ${x.a}`).join(' · '))}${v.list.length>6?' …':''}`;
+    return `<label><input type="checkbox" data-ic="${i}" checked> ${yr} <span>${txt}</span></label>`;
+  }).join('') + (impRows.length ? `<div class="btns"><button type="button" class="b2 go" id="impadd">Legg inn valgte</button></div>` : '');
+}
+const clean = o => { Object.keys(o).forEach(k => o[k] === undefined && delete o[k]); return o; };
+$('impprev').addEventListener('click', e => {
+  if (e.target.id !== 'impadd') return;
+  let n = 0;
+  impRows.forEach((r,i) => {
+    if (!document.querySelector(`[data-ic="${i}"]`).checked) return;
+    const y = +document.querySelector(`[data-iy="${i}"]`).value; if (!y || y < 2000 || y > 2100) return;
+    if (r.type === 'h') { const v = clean({...r.v, y}); ST.hist = ST.hist.filter(h => !(h.y === y && h.k === v.k)); ST.hist.push(v); }
+    else if (r.type === 'a') { const v = clean({...r.v, y}); if (!ST.aw.some(a => a.y === y && a.k === v.k && a.t === v.t && key(a.n) === key(v.n))) ST.aw.push(v); }
+    else if (r.type === 'p') { const yd = ST.yrs[y] = ST.yrs[y] || {}; yd.teams = yd.teams || []; r.v.list.forEach(x => { const ex = yd.teams.find(o => key(o.t) === key(x.t)); if (ex) Object.assign(ex, clean({...x})); else yd.teams.push(clean({...x})); }); }
+    else if (r.type === 'k') { const yd = ST.yrs[y] = ST.yrs[y] || {}; yd.m = yd.m || []; r.v.list.forEach(x => { const ex = yd.m.find(o => key(o.h) === key(x.h) && key(o.a) === key(x.a) && (o.s||'') === (x.s||'')); if (ex) Object.assign(ex, clean({...x})); else yd.m.push(clean({...x})); }); }
+    n++;
+  });
+  impRows = []; renderImp(); $('impmsg').textContent = n ? `${n} lagt til. Husk å lagre.` : 'Ingenting lagt til (mangler år?).';
+  refresh(true);
+});
+
+/* ---------- topp og admin ---------- */
+function renderTop(){
+  $('played').textContent = C.played;
+  const t = now(), first = M[0].start, last = M[63].start + DUR, live = M.find(m => status(m) === 'live');
+  const st = $('status'), sp = st.querySelector('span');
+  st.classList.toggle('live', !!live);
+  if (live) sp.textContent = `Kamp ${live.n} pågår`;
+  else if (t < first) sp.textContent = `Avspark om ${until(first - t)}`;
+  else if (t > last || C.played === 64) sp.textContent = 'Turneringen er ferdig';
+  else { const nx = M.find(m => m.start > t); sp.textContent = nx ? `Neste kamp ${nx.t}` : 'Pause'; }
+  const d = dirty();
+  $('abar').hidden = !admin && !d;
+  $('abtxt').textContent = d ? 'Du har endringer som ikke er lagret' : 'Admin: bruk + og − på kortet i midten, eller åpne et lag';
+  $('save').disabled = !d;
+  renderQBtn(); $('printb').hidden = !dl;
+  $('admsbtn').hidden = !(admin && isSuper && web);
+  if (web) { const lb = $('loginbtn'); lb.hidden = false; lb.textContent = web.user ? 'Logg ut' : 'Logg inn'; lb.title = web.user ? (web.user.email || '') : 'Logg inn med Google'; }
+  $('foot').textContent = 'Romjulscup 2026, kampoppsett versjon 2. Historikk hentet fra Romjulscup Nesoddens Facebook-side.' + (DATA.upd ? ' Sist oppdatert ' + new Date(DATA.upd).toLocaleString('nb-NO',{timeZone:'Europe/Oslo',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}) + '.' : '');
+}
+function refresh(rebuild){
+  compute();
+  if (rebuild) { const cur = items[Math.round(target)]; buildItems(); const k = cur && cur.m ? idxOf(cur.m.n) : cur && cur.year ? items.findIndex(it => it.year && it.year.y === cur.year.y) : -1; if (k >= 0) f = target = k; }
+  renderCards(); renderScrub(); renderProgram(); renderTables(); renderTopsc(); renderBracket(); renderHistory(); renderTeams(); renderTop();
+  if (openT) renderDialog();
+}
+const ab = $('adminbtn');
+$('qbtn').onclick = () => openQueue();
+$('printb').onclick = async () => { const b = $('printb'); try { await dl.save({filename:'romjulscup-2026-kampskjema.html', data: printSheetHtml()}); b.textContent = 'Åpne filen og skriv ut'; } catch(e) { b.textContent = 'Nedlasting avbrutt'; } setTimeout(() => b.textContent = 'Last ned kampskjema for utskrift', 4000); };
+$('admsbtn').onclick = () => { mode = 'admins'; showDlg(); if (web) web.loadAdmins(); };
+$('loginbtn').onclick = () => { if (!web) return; web.user ? web.logout() : web.login(); };
+ab.onclick = () => { admin = !admin; ab.setAttribute('aria-pressed', admin); ab.textContent = admin ? 'Ferdig med admin' : 'Admin'; refresh(); };
+$('discard').onclick = () => { ST = clone(DATA); refresh(true); };
+$('save').onclick = async () => {
+  const btn = $('save');
+  if (web) { btn.disabled = true; $('abtxt').textContent = 'Lagrer …'; try { await web.save(); $('abtxt').textContent = 'Lagret. Alle ser endringen nå.'; } catch(e) { btn.disabled = false; $('abtxt').textContent = e && e.code === 'permission-denied' ? 'Du har ikke admintilgang.' : 'Lagring feilet. Prøv igjen om litt.'; } return; }
+  if (!art || !SRC) { $('abtxt').textContent = 'Lagring er ikke tilgjengelig i denne visningen.'; return; }
+  const upd = new Date().toISOString(), state = {...clone(ST), v:2, upd};
+  const json = JSON.stringify(state).replace(/</g,'\\u003c');
+  const body = SRC.replace(/(<script id="rcdata" type="application\/json">)[\s\S]*?(<\/script>)/, (_,a,b) => a + json + b);
+  const hs = document.head.querySelector('style'), reset = hs && /margin/.test(hs.textContent) ? hs.textContent : RESET;
+  const html = '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>' + reset + '</style></head><body>' + body + '</body></html>';
+  try { sessionStorage.setItem('rc26-draft', JSON.stringify({ver:upd, st:ST})); } catch(e) {}
+  btn.disabled = true; $('abtxt').textContent = 'Lagrer …';
+  try { await art.publish(html); }
+  catch (e) {
+    const c = e && e.code;
+    if (c === 'conflict') { $('abtxt').textContent = 'Noen andre lagret samtidig. Siden lastes på nytt med endringene dine.'; try { sessionStorage.setItem('rc26-draft', JSON.stringify({ver:'x', st:ST})); } catch(_) {} return; }
+    try { sessionStorage.removeItem('rc26-draft'); } catch(_) {}
+    btn.disabled = false;
+    $('abtxt').textContent = c === 'not_writer' || c === 'not_granted' ? 'Du har ikke tilgang til å lagre. Bare arrangøren kan legge inn resultater.' : c === 'rate_limited' ? 'Lagret for ofte. Vent litt og prøv igjen.' : 'Lagring feilet. Prøv igjen om litt.';
+  }
+};
+const RESET = ':root{color-scheme:light;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+
+/* ---------- nettversjon: Firebase (Firestore + Google-innlogging) ---------- */
+function merge3(base, mine, theirs){
+  const J = JSON.stringify, out = clone(theirs);
+  Object.keys(mine).forEach(k => {
+    if (k === 'upd' || k === 'v') return;
+    if (J(mine[k]) === J(base[k])) return;
+    const isObj = o => o && typeof o === 'object' && !Array.isArray(o);
+    if (isObj(mine[k]) && isObj(base[k]) && isObj(theirs[k])) {
+      const o = out[k];
+      new Set([...Object.keys(mine[k]), ...Object.keys(base[k])]).forEach(s => { if (J(mine[k][s]) !== J(base[k][s])) { if (mine[k][s] === undefined) delete o[s]; else o[s] = clone(mine[k][s]); } });
+    } else out[k] = clone(mine[k]);
+  });
+  return out;
+}
+let admList = [];
+function renderAdmins(){
+  $('dlgt').textContent = 'Administratorer';
+  $('dlgs').textContent = 'Admins kan legge inn resultater, tropper og historikk. Superadmins kan i tillegg gi og fjerne adminrett.';
+  const me = web && web.user && (web.user.email||'').toLowerCase();
+  $('dlgb').innerHTML = `<div class="adml">${admList.map(a => `<div><b>${esc(a.id)}</b>${a.super?' <span class="msg">superadmin</span>':''}${a.id===me?' <span class="msg">(deg)</span>':''}${a.id!==me?`<button type="button" class="b2" data-adm="del" data-em="${esc(a.id)}">Fjern</button><button type="button" class="b2" data-adm="sup" data-em="${esc(a.id)}">${a.super?'Gjør til vanlig admin':'Gjør til superadmin'}</button>`:''}</div>`).join('') || '<p class="msg">Ingen andre admins ennå. Du er eier og har alltid full tilgang.</p>'}</div>
+  <div class="frm"><b>Gi adminrett</b><span class="msg">Skriv Google-adressen (Gmail eller annen Google-konto) personen logger inn med.</span><label>E-post<input id="adm-em" type="email" autocomplete="off" placeholder="navn@gmail.com"></label><label style="flex-direction:row;gap:8px;align-items:center"><input id="adm-sup" type="checkbox" style="width:auto"> Kan også gi adminrett til andre</label><div class="btns"><button type="button" class="b2 go" data-adm="add">Legg til</button><span class="msg" id="adm-msg"></span></div></div>`;
+}
+async function admAct(act, em){
+  const msg = $('adm-msg');
+  try {
+    if (act === 'add') { em = $('adm-em').value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = 'Skriv en gyldig e-postadresse.'; return; } await web.setAdmin(em, {super: $('adm-sup').checked}); }
+    else if (act === 'del') await web.delAdmin(em);
+    else if (act === 'sup') { const a = admList.find(x => x.id === em); await web.setAdmin(em, {super: !(a && a.super)}); }
+    await web.loadAdmins();
+  } catch(e) { if (msg) msg.textContent = 'Klarte ikke å lagre: ' + (e && e.code === 'permission-denied' ? 'du mangler superadmin-rett.' : 'prøv igjen.'); }
+}
+async function initWeb(){
+  const V = '12.19.0', base = `https://www.gstatic.com/firebasejs/${V}/`;
+  const [A, F, U] = await Promise.all([import(base+'firebase-app.js'), import(base+'firebase-firestore.js'), import(base+'firebase-auth.js')]);
+  const app = A.initializeApp(FB_CONFIG), fs = F.getFirestore(app), auth = U.getAuth(app);
+  const stateRef = F.doc(fs, 'cup', 'state');
+  let names = {}, unsubQ = null;
+  web = {user: null};
+  dl = {save: async ({filename, data}) => { const u = URL.createObjectURL(new Blob([data], {type:'text/html'})); const a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }};
+  web.login = () => U.signInWithPopup(auth, new U.GoogleAuthProvider()).catch(e => { if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') U.signInWithRedirect(auth, new U.GoogleAuthProvider()); });
+  web.logout = () => U.signOut(auth);
+  const parse = snap => { try { return snap.exists() ? JSON.parse(snap.data().json) : null; } catch(e) { return null; } };
+  web.save = async () => {
+    const by = (web.user && web.user.email) || '';
+    await F.runTransaction(fs, async tx => {
+      const cur = parse(await tx.get(stateRef));
+      let st = clone(ST);
+      if (cur && cur.upd !== DATA.upd) { st = merge3(DATA, ST, cur); }
+      const upd = new Date().toISOString(), state = {...st, v:2, upd};
+      const json = JSON.stringify(state);
+      tx.set(stateRef, {json, upd, by});
+      tx.set(F.doc(F.collection(fs, 'cup', 'state', 'backup')), {json, upd, by});
+    });
+  };
+  web.loadAdmins = async () => { try { const s = await F.getDocs(F.collection(fs, 'admins')); admList = s.docs.map(d => ({id: d.id, ...d.data()})).sort((a,b) => a.id.localeCompare(b.id)); } catch(e) { admList = []; } if (mode === 'admins') renderDialog(); };
+  web.setAdmin = (em, o) => F.setDoc(F.doc(fs, 'admins', em), {super: !!o.super, by: (web.user.email||'').toLowerCase(), at: new Date().toISOString()});
+  web.delAdmin = em => F.deleteDoc(F.doc(fs, 'admins', em));
+  // live-data for alle
+  F.onSnapshot(stateRef, snap => {
+    const nd = parse(snap); if (!nd) return;
+    if (nd.upd && nd.upd === DATA.upd) return;
+    const wasDirty = dirty(), old = DATA;
+    DATA = nd; norm(DATA);
+    ST = wasDirty ? merge3(old, ST, DATA) : clone(DATA);
+    refresh(true);
+  }, () => {});
+  // forslag-kø: samme grensesnitt som Claude-db
+  const docShim = path => { const r = F.doc(fs, ...path.split('/')); return { get: async () => { const s = await F.getDoc(r); return {exists: s.exists(), data: () => s.data()}; }, set: o => F.setDoc(r, path === 'forslag/' + myId ? {...o, name: (web.user && web.user.displayName) || 'Noen'} : o, {merge: true}) }; };
+  const dbShim = { doc: docShim, collection: c => ({ onSnapshot: (cb, err) => { unsubQ && unsubQ(); unsubQ = F.onSnapshot(F.collection(fs, c), s => { s.docs.forEach(d => names[d.id] = {name: d.data().name}); cb(s.docs.map(d => ({id: d.id, data: () => d.data()}))); }, err); } }) };
+  usr = {profiles: async ids => names};
+  U.onAuthStateChanged(auth, async u => {
+    web.user = u; db = u ? dbShim : null; myId = u ? u.uid : null;
+    canAdmin = false; isSuper = false;
+    if (u && u.email) {
+      const em = u.email.toLowerCase();
+      try { const s = await F.getDoc(F.doc(fs, 'admins', em)); if (s.exists()) { canAdmin = true; isSuper = !!s.data().super; } } catch(e) {}
+      if (!isSuper) { try { const s = await F.getDocs(F.collection(fs, 'admins')); canAdmin = true; if (!s.docs.some(d => d.id === em)) isSuper = true; } catch(e) {} }
+    }
+    ab.hidden = !canAdmin;
+    if (!canAdmin && admin) { admin = false; ab.setAttribute('aria-pressed', false); ab.textContent = 'Admin'; }
+    if (canAdmin) watchQueue(); else if (unsubQ) { unsubQ(); unsubQ = null; queue = []; }
+    refresh();
+    if (dlg.open) renderDialog();
+  });
+}
+
+/* ---------- oppstart ---------- */
+compute(); buildItems();
+(function initFocus(){
+  const t = now(); let i = items.findIndex(it => it.start);
+  if (t >= M[0].start - 3600e3 || Object.keys(DATA.r).length) { const cur = M.find(m => !res(m.n) && t < m.start + DUR) || M.find(m => !res(m.n)); i = cur ? idxOf(cur.n) : items.length - 1; }
+  f = target = i;
+})();
+refresh();
+routeHash();
+new ResizeObserver(() => layout()).observe(stage);
+setInterval(() => { renderTop(); renderScrub(); layout(); }, 60e3);
+(async () => {
+  try {
+    if (FB_CONFIG && !(window.claude && claude.use)) { await initWeb(); return; }
+    if (!window.claude || !claude.use) return;
+    claude.use('downloads').then(x => { dl = x; renderTop(); }).catch(() => {});
+    art = await claude.use('artifact');
+    usr = await claude.use('user');
+    db = await claude.use('db');
+    if (usr) { try { myId = await usr.id(); } catch(e) {} }
+    const ok = !!(art && usr && await usr.canEdit());
+    ab.hidden = !ok;
+    if (ok) { sample = await claude.use('sample'); if (db) watchQueue(); if (dirty()) { admin = true; ab.setAttribute('aria-pressed', true); ab.textContent = 'Ferdig med admin'; } }
+    refresh();
+  } catch(e) {}
+})();
+}
+</script>
+<!--RC-END-->
+</body></html>
