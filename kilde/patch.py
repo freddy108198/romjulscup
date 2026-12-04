@@ -40,6 +40,11 @@ rep('.prev{display:grid;gap:6px}', '''.prev{display:grid;gap:6px}
 .hofx li .v{font:800 20px var(--display);font-variant-numeric:tabular-nums}
 .hy2 .cnt{color:var(--muted);font-size:13px}
 .yed{display:grid;gap:8px}.yed .frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.ytab{table-layout:fixed;width:100%}
+.ytab th:nth-child(1){width:50px}.ytab th:nth-child(3){width:46px;text-align:center}.ytab td:nth-child(3){text-align:center}
+.ytab td.l{overflow-wrap:break-word;word-break:normal;hyphens:manual}
+.ytab td{vertical-align:top}
+@media(max-width:600px){.ytab th:nth-child(1){width:42px}.ytab td,.ytab th{font-size:13px;padding:5px 3px}}
 .adml{display:grid;gap:6px}.adml div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}''')
 
 # ---------- state ----------
