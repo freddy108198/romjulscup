@@ -19,6 +19,17 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow write: if isSuper();
     }
+    match /innboks/{id} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if id.size() >= 20 && request.resource.data.msgs.size() == 1 && request.resource.size() < 20000;
+      allow update: if isAdmin() || (request.resource.data.msgs.size() <= 200 && request.resource.data.msgs.size() >= resource.data.msgs.size() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['msgs','upd','ulest','navn','nyttSvar']));
+      allow delete: if isSuper();
+    }
+    match /cfg/ai {
+      allow read: if isAdmin();
+      allow write: if isSuper();
+    }
     match /forslag/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
       allow read, update: if isAdmin();

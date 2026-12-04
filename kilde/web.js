@@ -35,7 +35,7 @@ async function initWeb(){
   const app = A.initializeApp(FB_CONFIG), fs = F.getFirestore(app), auth = U.getAuth(app);
   const stateRef = F.doc(fs, 'cup', 'state');
   let names = {}, unsubQ = null;
-  web = {user: null};
+  web = {user: null, F, fs};
   dl = {save: async ({filename, data}) => { const u = URL.createObjectURL(new Blob([data], {type:'text/html'})); const a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); }};
   web.login = () => U.signInWithPopup(auth, new U.GoogleAuthProvider()).catch(e => { if (e && e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') U.signInWithRedirect(auth, new U.GoogleAuthProvider()); });
   web.logout = () => U.signOut(auth);
@@ -81,5 +81,7 @@ async function initWeb(){
     if (canAdmin) watchQueue(); else if (unsubQ) { unsubQ(); unsubQ = null; queue = []; }
     refresh();
     if (dlg.open) renderDialog();
+    chatAdmin(canAdmin);
   });
+  chatMount();
 }

@@ -45,6 +45,22 @@ rep('.prev{display:grid;gap:6px}', '''.prev{display:grid;gap:6px}
 .ytab td.l{overflow-wrap:break-word;word-break:normal;hyphens:manual}
 .ytab td{vertical-align:top}
 @media(max-width:600px){.ytab th:nth-child(1){width:42px}.ytab td,.ytab th{font-size:13px;padding:5px 3px}}
+.chatfab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;border:0;background:var(--pitch);color:#fff;font-size:26px;box-shadow:0 10px 28px rgba(0,0,0,.35);display:grid;place-items:center}
+body:has(.abar:not([hidden])) .chatfab,body:has(.abar:not([hidden])) .chatpanel{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.chatfab i{position:absolute;top:-2px;right:-2px;background:#d33;color:#fff;font:700 12px/20px var(--body);min-width:20px;height:20px;border-radius:10px;font-style:normal;padding:0 5px}
+.chatpanel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:31;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100svh - 120px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:600px){.chatpanel{right:8px;left:8px;width:auto}}
+.chh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--pitch-soft)}
+.chh .x{border:0;background:none;font-size:18px}
+.chtabs{display:flex;gap:6px;padding:8px 12px 0}.chtabs button{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px;font-size:13px}.chtabs button[aria-pressed=true]{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.chbody{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.chfoot{border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:grid;gap:6px}
+.chfoot input,.chfoot textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--bg);color:var(--ink);resize:none}
+.chrow{display:flex;gap:6px;align-items:end}
+.cm{align-self:flex-start;max-width:88%;background:var(--bg);border-radius:12px 12px 12px 4px;padding:7px 10px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm.me{align-self:flex-end;background:var(--pitch-soft);border-radius:12px 12px 4px 12px}.cm small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.cth{display:grid;text-align:left;gap:1px;border:1px solid var(--line);background:none;border-radius:10px;padding:8px 10px}.cth span{font-size:13px;color:var(--muted)}.cth small{font-size:11px;color:var(--muted)}.cth.un{border-color:var(--pitch);background:var(--pitch-soft)}
+.chops{margin:6px 0;padding-left:16px;font-size:12px;white-space:normal}.chops code{font-size:11px}
 .adml{display:grid;gap:6px}.adml div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}''')
 
 # ---------- state ----------
@@ -167,6 +183,7 @@ rep("  renderQBtn(); $('printb').hidden = !dl;", "  renderQBtn(); $('printb').hi
 rep("(async () => {\n  try {\n    if (!window.claude || !claude.use) return;",
     "(async () => {\n  try {\n    if (FB_CONFIG && !(window.claude && claude.use)) { await initWeb(); return; }\n    if (!window.claude || !claude.use) return;")
 
+rep("/* ---------- oppstart ---------- */", open('/home/claude/rc/chat.js', encoding='utf-8').read() + "\n/* ---------- oppstart ---------- */")
 rep("/* ---------- oppstart ---------- */", open('/home/claude/rc/web.js', encoding='utf-8').read() + "\n/* ---------- oppstart ---------- */")
 
 rep("  if (yd.src) b += `<p class=\"msg\" style=\"margin:0\">Kilde: ${esc(yd.src)}</p>`;",
