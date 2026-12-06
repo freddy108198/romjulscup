@@ -166,6 +166,7 @@ footer{color:var(--muted);font-size:13px}
 .card.yr .wn i{font-size:12.5px;color:#7a5a10}
 .card.yr .wn .unk{font-weight:500;font-style:italic;color:#8a7440}
 .card.yr.off{background:linear-gradient(160deg,#e8ebee,#d5dade);color:#3d464d;border-top-color:#8c969e}
+.card{cursor:pointer;transition:box-shadow .2s,filter .15s}.card:hover{filter:brightness(1.05);box-shadow:0 26px 48px -10px rgba(0,0,0,.7),0 0 0 2px rgba(241,196,106,.55)}.card:active{filter:brightness(.94)}.card .more{font-weight:600;font-size:12.5px;opacity:.75;white-space:nowrap}.card:hover .more{opacity:1}
 .card.start{background:linear-gradient(#17784c,#0f5536);color:#fff;border-top-color:#f1c46a;justify-content:center}
 .tk.hy{background:#b8860b;height:22px}.tk.hy.un{background:#5d5232}.tk.hy.off{background:#39444a;height:10px}
 .teamgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
@@ -331,13 +332,6 @@ body:has(.abar:not([hidden])) .chatfab,body:has(.abar:not([hidden])) .chatpanel{
   <div class="hofx" id="hofx"></div>
   <p class="msg" id="hofnote" style="margin-top:10px"></p>
  </section>
- <section>
-  <h2>Påmeldte lag</h2>
-  <div style="display:grid;gap:10px">
-   <details><summary>Gutteklassen (24 lag)</summary><div class="scroll"><table id="gt"></table></div></details>
-   <details><summary>Jenteklassen (5 lag)</summary><div class="scroll"><table id="jt"></table></div></details>
-  </div>
- </section>
  <footer id="foot">Romjulscup 2026, kampoppsett versjon 2.</footer>
 </div></main>
 <dialog id="dlg"><div class="dh"><div><h3 id="dlgt"></h3><p id="dlgs"></p></div><button type="button" class="x" id="dlgx" aria-label="Lukk">✕</button></div><div class="db" id="dlgb"></div></dialog>
@@ -500,8 +494,8 @@ function topScorers(){
 }
 function cardHtml(it, i){
   if (it.year) return yearCard(it.year, i);
-  if (it.start) return `<div class="card start" data-i="${i}"><div style="font:800 54px/.9 var(--display)">2026</div><div style="font:700 22px var(--display);margin-top:6px">Romjulscup nr. ${C.years.filter(y=>!y.off).length+1}</div><div style="font-size:14px;margin-top:8px;opacity:.9">29 lag · 64 kamper · Bjørnemyrhallen<br>Avspark lørdag 26. desember kl. 09:00</div></div>`;
-  if (it.night) return `<div class="card night" data-i="${i}"><div class="moon"></div><div style="font:700 26px var(--display)">Natt</div><div style="font-size:14px;margin-top:4px">3. juledag starter kl. 11:00 med siste runde i gruppe D, E og F</div></div>`;
+  if (it.start) return `<div class="card start" data-i="${i}"><div style="font:800 54px/.9 var(--display)">2026</div><div style="font:700 22px var(--display);margin-top:6px">Romjulscup nr. ${C.years.filter(y=>!y.off).length+1}</div><div style="font-size:14px;margin-top:8px;opacity:.9">29 lag · 64 kamper · Bjørnemyrhallen<br>Avspark lørdag 26. desember kl. 09:00</div><div class="more" style="margin-top:14px">Trykk for mer ›</div></div>`;
+  if (it.night) return `<div class="card night" data-i="${i}"><div class="moon"></div><div style="font:700 26px var(--display)">Natt</div><div style="font-size:14px;margin-top:4px">3. juledag starter kl. 11:00 med siste runde i gruppe D, E og F</div><div class="more" style="margin-top:14px">Trykk for mer ›</div></div>`;
   const m = it.m, r = res(m.n), [h,a] = C.side[m.n], st = status(m), ko = !m.group;
   const cls = [ko ? 'ko' : m.k, m.fin ? 'fin' : '', team && involves(m, team) ? 'me' : ''].join(' ');
   const pending = JSON.stringify(ST.r[m.n]||null) !== JSON.stringify(DATA.r[m.n]||null);
@@ -517,7 +511,7 @@ function cardHtml(it, i){
     rows = `<div class="row">${tm(h,m)}${sc('h')}</div>${gl('h')}<div class="row">${tm(a,m)}${sc('a')}</div>${gl('a')}`;
   }
   const lab = st==='done' ? `<span class="done">Ferdig${r&&r.h===r.a&&ko&&r.w?' (sudden death)':''}</span>` : st==='live' ? '<span class="live">● Pågår nå</span>' : st==='wait' ? '<span>Venter på resultat</span>' : `<span>${m.day==='2. juledag'?'Lør':'Søn'} ${m.t}</span>`;
-  let act = '';
+  let act = '<span class="more">Trykk for mer ›</span>';
   if (admin) act = r ? `<span style="display:flex;gap:4px">${r.h+r.a>0?'<button type="button" class="mini" data-act="goals">Målscorere</button>':''}<button type="button" class="mini" data-act="clr">Fjern</button></span>` : `<button type="button" class="mini" data-act="zero">Sett 0–0</button>`;
   return `<div class="card ${cls}" data-i="${i}" data-n="${m.n}"><div class="ct"><span class="t">${m.t}</span><span class="n">Kamp ${m.n}${pending?' · ulagret':''}</span></div><span class="tag">${esc(m.stage)}${m.group&&m.stage!=='Jenteklassen'?' · gutter':''}</span><div class="teams">${rows}</div><div class="st">${lab}${act}</div></div>`;
 }
@@ -668,7 +662,7 @@ function renderTopsc(){
 }
 function renderTables(){
   const thirdsOk = new Set(C.thirds.slice(0,4).map(r => r.t));
-  $('tables').innerHTML = GROUPS.map(([g]) => {
+  $('tables').innerHTML = [...GROUPS.filter(([g]) => g === 'Jenteklassen'), ...GROUPS.filter(([g]) => g !== 'Jenteklassen')].map(([g]) => {
     const j = g === 'Jenteklassen', n = M.filter(m => m.stage === g), pl = n.filter(m => res(m.n)).length;
     const rows = C.tab[g].map((r,i) => {
       const q = j ? i < 4 : i < 2, q3 = !j && i === 2 && thirdsOk.has(r.t) && C.tab[g].some(x=>x.k);
@@ -692,7 +686,7 @@ function renderBracket(){
 }
 document.querySelectorAll('#bracket,#jbracket').forEach(el => el.addEventListener('click', e => { const b = e.target.closest('.bm'); if (!b) return; go(idxOf(+b.dataset.n)); toStage(); }));
 const tbl = rows => '<tr><th>Nr</th><th class="l">Lag</th><th class="l">Lagleder</th></tr>' + rows.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
-$('gt').innerHTML = tbl(D.gt); $('jt').innerHTML = tbl(D.jt);
+if ($('gt')) $('gt').innerHTML = tbl(D.gt); if ($('jt')) $('jt').innerHTML = tbl(D.jt);
 
 /* ---------- historikk ---------- */
 function yearCounts(y){

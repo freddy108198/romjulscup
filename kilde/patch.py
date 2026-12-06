@@ -311,5 +311,17 @@ rep(".hofx{display:grid;", "[data-tname]{cursor:pointer;text-decoration:underlin
 rep("<td class=\"l\">${esc(r.t)}</td><td>${r.g.slice(-1)}</td>", "<td class=\"l\"><span data-tname=\"${esc(r.t)}\">${esc(r.t)}</span></td><td>${r.g.slice(-1)}</td>")
 rep("/* ---------- faner ---------- */", "document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('main [data-tname]'); if (!t) return; e.preventDefault(); e.stopPropagation(); openTeam(t.dataset.tname); }, true);\n/* ---------- faner ---------- */")
 
+# --- 6. des: jenteklassen først, fjern påmeldte lag, trykk-hint på fliser ---
+rep("$('tables').innerHTML = GROUPS.map(([g]) => {", "$('tables').innerHTML = [...GROUPS.filter(([g]) => g === 'Jenteklassen'), ...GROUPS.filter(([g]) => g !== 'Jenteklassen')].map(([g]) => {")
+import re as _re
+_m = _re.search(r" <section>\n  <h2>Påmeldte lag</h2>.*?</section>\n", s, _re.S)
+assert _m, 'pameldte'
+s = s[:_m.start()] + s[_m.end():]
+rep("$('gt').innerHTML = tbl(D.gt); $('jt').innerHTML = tbl(D.jt);", "if ($('gt')) $('gt').innerHTML = tbl(D.gt); if ($('jt')) $('jt').innerHTML = tbl(D.jt);")
+rep("  let act = '';\n  if (admin) act =", "  let act = '<span class=\"more\">Trykk for mer ›</span>';\n  if (admin) act =")
+rep("Avspark lørdag 26. desember kl. 09:00</div></div>`;", "Avspark lørdag 26. desember kl. 09:00</div><div class=\"more\" style=\"margin-top:14px\">Trykk for mer ›</div></div>`;")
+rep("med siste runde i gruppe D, E og F</div></div>`;", "med siste runde i gruppe D, E og F</div><div class=\"more\" style=\"margin-top:14px\">Trykk for mer ›</div></div>`;")
+rep(".card.start{", ".card{cursor:pointer;transition:box-shadow .2s,filter .15s}.card:hover{filter:brightness(1.05);box-shadow:0 26px 48px -10px rgba(0,0,0,.7),0 0 0 2px rgba(241,196,106,.55)}.card:active{filter:brightness(.94)}.card .more{font-weight:600;font-size:12.5px;opacity:.75;white-space:nowrap}.card:hover .more{opacity:1}\n.card.start{")
+
 open(sys.argv[2], 'w', encoding='utf-8').write(s)
 print('ok', len(s))
