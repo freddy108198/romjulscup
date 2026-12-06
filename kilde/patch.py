@@ -216,5 +216,90 @@ rep("  body += `<div><b>Kamper i 2026</b>", "  body += photosHtml(t);\n  body +=
 rep("  const nm = n => { const c = currentTeamFor(n); return c ? `<button type=\"button\" class=\"linkb\" data-team=\"${esc(c)}\">${esc(n)}</button>${key(c)!==key(n)?` <small class=\"msg\">(nå ${esc(c)})</small>`:''}` : esc(n); };",
     "  const nm = n => { const c = currentTeamFor(n); return c ? `<button type=\"button\" class=\"linkb\" data-team=\"${esc(c)}\">${esc(n)}</button>${key(c)!==key(n)?` <small class=\"msg\">(nå ${esc(c)})</small>`:''}` : `<button type=\"button\" class=\"linkb\" data-team=\"${esc(n)}\">${esc(n)}</button>`; };")
 
+# ---------- faner + utvidede fliser ----------
+rep('<main class="wrapx"><div class="inner" style="display:flex;flex-direction:column;gap:44px">',
+    '<nav class="tabbar wrapx" id="tabbar" aria-label="Kategorier"><div class="inner tabs" id="tabs" role="tablist"></div></nav>\n<main class="wrapx"><div class="inner" style="display:flex;flex-direction:column;gap:44px;padding-top:18px">')
+rep(".hofx{display:grid;", """.tabbar{position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 14px var(--body);white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+main section[data-tab]:not(.on){display:none}
+@keyframes grow{from{transform:scale(.86) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+dialog[open]{animation:grow .22s ease-out}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.kd{display:grid;gap:12px}.kd .sc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center}
+.kd .sc b{font:800 44px/1 var(--display)}.kd .sc .t{font:700 18px/1.2 var(--display)}.kd .sc .t small{display:block;font:500 12px var(--body);color:var(--muted)}
+.kd table{width:100%}.kd td,.kd th{padding:4px 6px;font-size:13px;text-align:left}.kd tr.me td{background:var(--hl)}
+.hofx{display:grid;""")
+rep("  const c = e.target.closest && e.target.closest('.card'); if (!c) return;\n  const it = items[+c.dataset.i];\n  if (+c.dataset.i === Math.round(target) && it && it.year) openYear(it.year.y); else go(+c.dataset.i);",
+    "  const c = e.target.closest && e.target.closest('.card'); if (!c) return;\n  const it = items[+c.dataset.i];\n  if (+c.dataset.i !== Math.round(target)) go(+c.dataset.i);\n  openItem(it);")
+rep("function showDlg(){", r"""function openItem(it){
+  if (!it) return;
+  if (it.year) return openYear(it.year.y);
+  if (it.m) { mode = 'kamp'; openN = it.m.n; return showDlg(); }
+  mode = it.night ? 'natt' : 'start'; showDlg();
+}
+function prevMeetings(a, b){
+  if (!a || !b) return [];
+  const A = aliasSet(a), B = aliasSet(b), out = [];
+  Object.keys(ST.yrs).sort().forEach(y => (ST.yrs[y].m||[]).forEach(m => { const h = key(m.h), w = key(m.a); if ((A.has(h) && B.has(w)) || (A.has(w) && B.has(h))) out.push({y, ...m}); }));
+  return out;
+}
+function renderKamp(){
+  const m = M.find(x => x.n === openN), r = res(openN), [h,a] = C.side[openN], st = status(m);
+  $('dlgt').textContent = `Kamp ${m.n} · ${m.stage}`;
+  $('dlgs').textContent = `${DAYN[m.day]} kl. ${m.t} · Bjørnemyrhallen · ${m.k === 'Jenter' ? 'Jenteklassen' : 'Gutteklassen'} · ${st === 'done' ? 'Ferdigspilt' : st === 'live' ? 'Pågår nå' : st === 'wait' ? 'Venter på resultat' : 'Ikke spilt'}`;
+  const side = s => s.team ? `<button type="button" class="linkb" data-team="${esc(s.team)}">${esc(s.team)}</button>${leader[s.team]?`<small>Lagleder: ${esc(leader[s.team])}</small>`:''}` : `${esc(s.label)}${s.prov?`<small>nå: ${esc(s.prov)}</small>`:''}`;
+  let b = `<div class="kd"><div class="sc"><div class="t">${side(h)}</div><b>${r ? r.h + '–' + r.a : '–'}</b><div class="t">${side(a)}</div></div>`;
+  if (r && r.w && r.h === r.a) b += `<p class="msg" style="margin:0;text-align:center">Avgjort på sudden death: ${esc((r.w==='h'?h:a).team||'')}</p>`;
+  if (r && r.g && ((r.g.h||[]).length || (r.g.a||[]).length)) b += `<div><b>Målscorere</b><div class="msg">${esc(h.team||h.label)}: ${gfmt(r.g.h)||'–'}<br>${esc(a.team||a.label)}: ${gfmt(r.g.a)||'–'}</div></div>`;
+  if (m.group && C.tab[m.stage]) b += `<div><b>${esc(m.stage)}</b><div class="scroll"><table><tr><th>Lag</th><th>K</th><th>V</th><th>U</th><th>T</th><th>Mål</th><th>P</th></tr>${C.tab[m.stage].map(x => `<tr class="${x.t===h.team||x.t===a.team?'me':''}"><td>${esc(x.t)}</td><td>${x.k}</td><td>${x.v}</td><td>${x.u}</td><td>${x.tp}</td><td>${x.f}–${x.a}</td><td><b>${x.p}</b></td></tr>`).join('')}</table></div></div>`;
+  const nxt = !m.group && M.find(x => x.h === 'Vinner ' + m.stage.toLowerCase() || x.a === 'Vinner ' + m.stage.toLowerCase() || x.h.toLowerCase() === ('vinner ' + m.stage).toLowerCase() || x.a.toLowerCase() === ('vinner ' + m.stage).toLowerCase());
+  if (nxt) b += `<p class="msg" style="margin:0">Vinneren går videre til ${esc(nxt.stage)} (${nxt.day === '2. juledag' ? 'lør' : 'søn'} ${nxt.t}).</p>`;
+  const pm = prevMeetings(h.team, a.team);
+  if (pm.length) b += `<div><b>Tidligere møter</b><ul style="margin:4px 0 0;padding-left:18px;font-size:14px">${pm.map(x => `<li><button type="button" class="linkb" data-yr="${x.y}">${x.y}</button> ${esc(x.s||'')}: ${esc(x.h)} ${x.hs!=null?esc(x.hs)+'–'+esc(x.as):'–'} ${esc(x.a)}</li>`).join('')}</ul></div>`;
+  [h,a].forEach(s => { if (!s.team) return; const th = teamHistory(s.team), ty = teamYears(s.team); if (th.length || ty.length) b += `<div class="msg"><b>${esc(s.team)}</b>: ${th.length?'🏆 '+esc(th.join(', '))+' · ':''}${ty.length?'med '+ty.length+' gang'+(ty.length>1?'er':'')+' før ('+ty.map(x=>x.y).join(', ')+')':'første gang med'}</div>`; });
+  if (admin) b += `<div class="btns"><button type="button" class="b2 go" data-kgoals="${m.n}">Målscorere</button></div>`;
+  $('dlgb').innerHTML = b + '</div>';
+}
+function renderStart(){
+  const nat = mode === 'natt';
+  $('dlgt').textContent = nat ? 'Natt mellom 2. og 3. juledag' : 'Romjulscup 2026';
+  $('dlgs').textContent = nat ? '3. juledag starter kl. 11:00' : `Romjulscup nr. ${C.years.filter(y=>!y.off).length+1} · Bjørnemyrhallen · 26.–27. desember`;
+  let b = '<div class="kd">';
+  if (nat) { const d3 = M.filter(x => x.day === '3. juledag'); b += `<div><b>Program 3. juledag</b><ul style="margin:4px 0 0;padding-left:18px;font-size:14px">${d3.map(x => { const [h,a] = C.side[x.n]; return `<li>${x.t} ${esc(x.stage)}: ${esc(h.team||h.label)} – ${esc(a.team||a.label)}</li>`; }).join('')}</ul></div>`; }
+  else {
+    b += `<p style="margin:0">${allTeams.filter(x=>x.k==='Gutter').length} guttelag i ${GROUPS.length-1} grupper og ${allTeams.filter(x=>x.k==='Jenter').length} jentelag alle mot alle. 64 kamper à 12 minutter. Avspark lørdag 26. desember kl. 09:00, finaler søndag 27. desember.</p>`;
+    b += `<div class="ygrid">${GROUPS.map(([g,ts]) => `<div><small class="msg">${esc(g)}</small><ul>${ts.map(t => `<li><button type="button" class="linkb" data-team="${esc(t)}">${esc(t)}</button></li>`).join('')}</ul></div>`).join('')}</div>`;
+    b += `<p class="msg" style="margin:0">Gutteklassen: vinner og nr. 2 i hver gruppe og de fire beste treerne går til 8-delsfinale. Jenteklassen: topp fire til semifinale.</p>`;
+  }
+  $('dlgb').innerHTML = b + '</div>';
+}
+function showDlg(){""")
+rep("  if (mode === 'goals') return renderGoals();\n  if (mode === 'admins')", "  if (mode === 'goals') return renderGoals();\n  if (mode === 'kamp') return renderKamp();\n  if (mode === 'start' || mode === 'natt') return renderStart();\n  if (mode === 'admins')")
+rep("  const ys = e.target.closest('[data-ysave]');", "  const kg = e.target.closest('[data-kgoals]'); if (kg && admin) { openGoals(+kg.dataset.kgoals); return; }\n  const ys = e.target.closest('[data-ysave]');")
+rep("/* ---------- oppstart ---------- */", r"""/* ---------- faner ---------- */
+const TABS = [];
+(function buildTabs(){
+  const ids = ['program','tabeller','sluttspill','lag','historikk','halloffame','pameldte'];
+  const names = {program:'Kampprogram', tabeller:'Tabeller', sluttspill:'Sluttspill', lag:'Lag', historikk:'Historikk', halloffame:'Hall of Fame', pameldte:'Påmeldte lag'};
+  document.querySelectorAll('main section').forEach((sec, i) => { const id = sec.id || ids[i] || 'fane' + i; sec.id = id; sec.dataset.tab = id; TABS.push({id, name: names[id] || (sec.querySelector('h2')||{}).textContent || id}); });
+  $('tabs').innerHTML = TABS.map(t => `<button type="button" role="tab" data-tab="${t.id}" aria-selected="false">${esc(t.name)}</button>`).join('');
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { showTab(b.dataset.tab); try { history.replaceState(null, '', '#' + b.dataset.tab); } catch(_) {} } });
+})();
+function showTab(id, scroll){
+  if (!TABS.some(t => t.id === id)) id = TABS[0].id;
+  document.querySelectorAll('main section[data-tab]').forEach(s => s.classList.toggle('on', s.dataset.tab === id));
+  $('tabs').querySelectorAll('[data-tab]').forEach(b => { const on = b.dataset.tab === id; b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({block:'nearest', inline:'center'}); });
+  try { localStorage.setItem('rc-tab', id); } catch(_) {}
+  if (scroll !== false) { const top = $('tabbar').getBoundingClientRect().top + scrollY; scrollTo({top, behavior: reduce ? "auto" : "smooth"}); }
+}
+function tabFromHash(){ const h = location.hash.slice(1); if (TABS.some(t => t.id === h)) { showTab(h); return true; } return false; }
+if (!tabFromHash()) { let t = null; try { t = localStorage.getItem('rc-tab'); } catch(_) {} showTab(t || 'program', false); }
+window.addEventListener('hashchange', tabFromHash);
+const _siv = Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView = function(o){ const sec = this.closest && this.closest('main section[data-tab]'); if (sec && !sec.classList.contains('on')) showTab(sec.dataset.tab, false); return _siv.call(this, o); };
+/* ---------- oppstart ---------- */""")
+
 open(sys.argv[2], 'w', encoding='utf-8').write(s)
 print('ok', len(s))
