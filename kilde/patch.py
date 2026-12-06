@@ -301,5 +301,15 @@ const _siv = Element.prototype.scrollIntoView;
 Element.prototype.scrollIntoView = function(o){ const sec = this.closest && this.closest('main section[data-tab]'); if (sec && !sec.classList.contains('on')) showTab(sec.dataset.tab, false); return _siv.call(this, o); };
 /* ---------- oppstart ---------- */""")
 
+# ---------- klikkbare lagnavn i program, tabeller og sluttspill ----------
+rep("  if (s.team) return `<span class=\"${s.team===team?'me ':''}${C.win[m.n]===s.team?'w':''}\">${esc(s.team)}</span>`;",
+    "  if (s.team) return `<span class=\"${s.team===team?'me ':''}${C.win[m.n]===s.team?'w':''}\" data-tname=\"${esc(s.team)}\">${esc(s.team)}</span>`;")
+rep("<td class=\"l\">${esc(r.t)}</td><td>${r.k}</td><td>${r.v}</td>", "<td class=\"l\"><span data-tname=\"${esc(r.t)}\">${esc(r.t)}</span></td><td>${r.k}</td><td>${r.v}</td>")
+rep("<span class=\"${s.team?(w&&w===s.team?'w':''):'ph'}\">${esc(s.team || s.label)}</span>", "<span class=\"${s.team?(w&&w===s.team?'w':''):'ph'}\"${s.team?` data-tname=\"${esc(s.team)}\"`:''}>${esc(s.team || s.label)}</span>")
+rep("<td style=\"text-align:left\">${esc(x.t)}</td><td><b>${x.c}</b></td>", "<td style=\"text-align:left\"><span data-tname=\"${esc(x.t)}\">${esc(x.t)}</span></td><td><b>${x.c}</b></td>")
+rep(".hofx{display:grid;", "[data-tname]{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}\n[data-tname]:hover{text-decoration-style:solid}\n.hofx{display:grid;")
+rep("<td class=\"l\">${esc(r.t)}</td><td>${r.g.slice(-1)}</td>", "<td class=\"l\"><span data-tname=\"${esc(r.t)}\">${esc(r.t)}</span></td><td>${r.g.slice(-1)}</td>")
+rep("/* ---------- faner ---------- */", "document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('main [data-tname]'); if (!t) return; e.preventDefault(); e.stopPropagation(); openTeam(t.dataset.tname); }, true);\n/* ---------- faner ---------- */")
+
 open(sys.argv[2], 'w', encoding='utf-8').write(s)
 print('ok', len(s))

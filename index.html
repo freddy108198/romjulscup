@@ -217,6 +217,8 @@ dialog[open]{animation:grow .22s ease-out}
 .kd{display:grid;gap:12px}.kd .sc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center}
 .kd .sc b{font:800 44px/1 var(--display)}.kd .sc .t{font:700 18px/1.2 var(--display)}.kd .sc .t small{display:block;font:500 12px var(--body);color:var(--muted)}
 .kd table{width:100%}.kd td,.kd th{padding:4px 6px;font-size:13px;text-align:left}.kd tr.me td{background:var(--hl)}
+[data-tname]{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+[data-tname]:hover{text-decoration-style:solid}
 .hofx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .hofx .g{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .hofx h3{font:800 22px/1.1 var(--display);margin:0 0 8px;color:var(--ko)}
@@ -628,7 +630,7 @@ const sel = $('team');
 });
 sel.value = team;
 function side(s, m){
-  if (s.team) return `<span class="${s.team===team?'me ':''}${C.win[m.n]===s.team?'w':''}">${esc(s.team)}</span>`;
+  if (s.team) return `<span class="${s.team===team?'me ':''}${C.win[m.n]===s.team?'w':''}" data-tname="${esc(s.team)}">${esc(s.team)}</span>`;
   return `<span class="ph">${esc(s.label)}</span>`;
 }
 function renderProgram(){
@@ -662,7 +664,7 @@ sel.addEventListener('change', () => { team = sel.value; try { localStorage.setI
 /* ---------- tabeller og sluttspill ---------- */
 function renderTopsc(){
   const ts = topScorers().slice(0,15);
-  $('topsc').innerHTML = ts.length ? `<thead><tr><th>#</th><th style="text-align:left">Spiller</th><th style="text-align:left">Lag</th><th>Mål</th></tr></thead><tbody>${ts.map((x,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${esc(x.n)}</td><td style="text-align:left">${esc(x.t)}</td><td><b>${x.c}</b></td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="msg" style="text-align:left">Ingen målscorere registrert ennå.</td></tr></tbody>';
+  $('topsc').innerHTML = ts.length ? `<thead><tr><th>#</th><th style="text-align:left">Spiller</th><th style="text-align:left">Lag</th><th>Mål</th></tr></thead><tbody>${ts.map((x,i)=>`<tr><td>${i+1}</td><td style="text-align:left">${esc(x.n)}</td><td style="text-align:left"><span data-tname="${esc(x.t)}">${esc(x.t)}</span></td><td><b>${x.c}</b></td></tr>`).join('')}</tbody>` : '<tbody><tr><td class="msg" style="text-align:left">Ingen målscorere registrert ennå.</td></tr></tbody>';
 }
 function renderTables(){
   const thirdsOk = new Set(C.thirds.slice(0,4).map(r => r.t));
@@ -670,16 +672,16 @@ function renderTables(){
     const j = g === 'Jenteklassen', n = M.filter(m => m.stage === g), pl = n.filter(m => res(m.n)).length;
     const rows = C.tab[g].map((r,i) => {
       const q = j ? i < 4 : i < 2, q3 = !j && i === 2 && thirdsOk.has(r.t) && C.tab[g].some(x=>x.k);
-      return `<tr class="${q?'q':''}${q3?' q3':''}${r.t===team?' me':''}"><td>${i+1}</td><td class="l">${esc(r.t)}</td><td>${r.k}</td><td>${r.v}</td><td>${r.u}</td><td>${r.tp}</td><td style="white-space:nowrap">${r.f}–${r.a}</td><td class="p">${r.p}</td></tr>`;
+      return `<tr class="${q?'q':''}${q3?' q3':''}${r.t===team?' me':''}"><td>${i+1}</td><td class="l"><span data-tname="${esc(r.t)}">${esc(r.t)}</span></td><td>${r.k}</td><td>${r.v}</td><td>${r.u}</td><td>${r.tp}</td><td style="white-space:nowrap">${r.f}–${r.a}</td><td class="p">${r.p}</td></tr>`;
     }).join('');
     return `<div class="g${j?' jenter':''}"><h3>${esc(g)}<small>${pl} av ${n.length} spilt${C.done[g]?' · ferdig':''}</small></h3><div class="scroll"><table><tr><th>#</th><th class="l">Lag</th><th>K</th><th>V</th><th>U</th><th>T</th><th>Mål</th><th>P</th></tr>${rows}</table></div></div>`;
   }).join('');
   $('thirds').innerHTML = '<tr><th>#</th><th class="l">Lag</th><th>Gr.</th><th>K</th><th>Mål</th><th>P</th></tr>' + C.thirds.map((r,i) =>
-    `<tr class="${i<4?'q3':''}${r.t===team?' me':''}"><td>${i+1}</td><td class="l">${esc(r.t)}</td><td>${r.g.slice(-1)}</td><td>${r.k}</td><td style="white-space:nowrap">${r.f}–${r.a}</td><td class="p">${r.p}</td></tr>`).join('');
+    `<tr class="${i<4?'q3':''}${r.t===team?' me':''}"><td>${i+1}</td><td class="l"><span data-tname="${esc(r.t)}">${esc(r.t)}</span></td><td>${r.g.slice(-1)}</td><td>${r.k}</td><td style="white-space:nowrap">${r.f}–${r.a}</td><td class="p">${r.p}</td></tr>`).join('');
 }
 function bm(st){
   const m = byStage[st.toLowerCase()], r = res(m.n), [h,a] = C.side[m.n], w = C.win[m.n];
-  const rr = (s,k) => `<div class="r"><span class="${s.team?(w&&w===s.team?'w':''):'ph'}">${esc(s.team || s.label)}</span><b>${r ? r[k] : ''}</b></div>`;
+  const rr = (s,k) => `<div class="r"><span class="${s.team?(w&&w===s.team?'w':''):'ph'}"${s.team?` data-tname="${esc(s.team)}"`:''}>${esc(s.team || s.label)}</span><b>${r ? r[k] : ''}</b></div>`;
   return `<button type="button" class="bm${m.fin?' fin':''}" data-n="${m.n}"><span class="meta">${esc(m.stage)} · ${m.day==='2. juledag'?'lør':'søn'} ${m.t}${r&&r.h===r.a&&r.w?' · sudden death':''}</span>${rr(h,'h')}${rr(a,'a')}</button>`;
 }
 function renderBracket(){
@@ -1499,6 +1501,7 @@ async function initWeb(){
   chatMount();
 }
 
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('main [data-tname]'); if (!t) return; e.preventDefault(); e.stopPropagation(); openTeam(t.dataset.tname); }, true);
 /* ---------- faner ---------- */
 const TABS = [];
 (function buildTabs(){
