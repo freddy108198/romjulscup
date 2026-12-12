@@ -1,5 +1,5 @@
 {
- "seedv": 2,
+ "seedv": 3,
  "yrs": {
   "2013": {
    "ingress": "Her begynte det hele. Den første Romjulscupen ble totaldominert av Rasputin FK 1 og Rasputin FK 2, så suverent at Rasputin trakk førstelaget etter gruppespillet for ikke å ødelegge cupen. De ble aldri sett igjen. FC Farsmelk vant, men det er det ingen som husker.",
@@ -26,12 +26,14 @@
      "t": "Rasputin FK 1",
      "k": "Gutter",
      "res": "Trakk seg",
-     "note": "Trukket etter gruppespillet for ikke å ødelegge cupen. Aldri sett igjen."
+     "note": "Trukket etter gruppespillet for ikke å ødelegge cupen. Aldri sett igjen. Samme lag som senere spilte som Trailer Park Boys, San Marino og Fake Taxi.",
+     "l": "Fred Skøien"
     },
     {
      "t": "Rasputin FK 2",
      "k": "Gutter",
-     "note": "Totaldominerte sammen med førstelaget. Aldri sett igjen."
+     "note": "Totaldominerte sammen med førstelaget. Aldri sett igjen.",
+     "l": "Frederik Lund Vang"
     }
    ],
    "src": "Arrangøren (Fred, desember 2026); Facebook: lagpresentasjoner desember 2017"
@@ -126,7 +128,7 @@
      "k": "Gutter",
      "g": "Gruppe 2",
      "l": "F. Skøien",
-     "note": "Vant gruppe 2, videre til kvartfinale mot Skinkekameratene."
+     "note": "Vant gruppe 2, videre til kvartfinale mot Skinkekameratene. Samme lag som Rasputin FK 1, San Marino og Fake Taxi."
     },
     {
      "t": "Kompani Bang",
@@ -187,7 +189,8 @@
      "k": "Gutter",
      "g": "Gruppe 4",
      "l": "Casper De Capua",
-     "note": "Foreløpig lagnavn ved påmelding. Trolig samme lag som vant cupen som Lokomotiv Kalinka: kontaktpersonen Casper De Capua ble toppscorer, og han ledet Lokomotiv Kalinka i 2016."
+     "note": "Samme lag som Lokomotiv Kalinka (bekreftet av arrangøren). Påmeldt som STG, vant cupen som Lokomotiv Kalinka.",
+     "res": "Vinner"
     },
     {
      "t": "Ribba IL",
@@ -4573,7 +4576,7 @@
    "y": 2015,
    "k": "Gutter",
    "w": "Lokomotiv Kalinka",
-   "note": "Trolig påmeldt som STG (Casper De Capua)."
+   "note": "Påmeldt som STG (bekreftet av arrangøren)."
   },
   {
    "y": 2015,
@@ -4697,8 +4700,7 @@
    "k": "Gutter",
    "t": "Toppscorer",
    "n": "Casper De Capua",
-   "lag": "STG",
-   "note": "Laget var trolig Lokomotiv Kalinka, som vant cupen."
+   "lag": "Lokomotiv Kalinka"
   },
   {
    "y": 2015,
@@ -5004,6 +5006,16 @@
   [
    "Ballblitz",
    "04 Ballblitz"
+  ],
+  [
+   "Lokomotiv Kalinka",
+   "STG"
+  ],
+  [
+   "San Marino",
+   "Fake Taxi",
+   "Trailer Park Boys",
+   "Rasputin FK 1"
   ]
  ],
  "usikre": [
@@ -5014,14 +5026,6 @@
   {
    "tema": "2015: Tunnelsyn og Chat shit get banged",
    "tekst": "Begge lagene står i gruppe 1, men ikke i påmeldingslista 11.12. Samtidig mangler «2 girls, 1 romjulscup» (M. J. Arntsen) og «Reservelaget» (Christian Davidsen) i gruppeoppsettet. Er de samme lag med nye navn – og i så fall hvilket er hvilket? Svett med Tvedt står heller ikke i påmeldingslista, men er med i gruppe 1."
-  },
-  {
-   "tema": "2015: Lokomotiv Kalinka = STG?",
-   "tekst": "Lokomotiv Kalinka vant, men står ikke i påmeldings- eller gruppelistene. Casper De Capua var kontaktperson for STG (gruppe 4), ble toppscorer og ledet Lokomotiv Kalinka i 2016. Var STG det samme laget? Og hvem var finalemotstanderen?"
-  },
-  {
-   "tema": "2015: San Marino-sporet",
-   "tekst": "Fred Skøien snakker i 2017 om «fadesen fra -15 og -16». Var Trailer Park Boys (F. Skøien) i 2015 forløperen til San Marino?"
   },
   {
    "tema": "2016: Jentevinner",
@@ -5117,6 +5121,25 @@
   }
  ],
  "fakta": [
+  {
+   "id": "f2013-rasputin-arv",
+   "y": 2013,
+   "kat": "Anekdote",
+   "tit": "Rasputin lever videre",
+   "x": "Rasputin FK 1 forsvant aldri helt: det samme laget har senere spilt som Trailer Park Boys, San Marino og Fake Taxi. Fred Skøien har ledet tre av dem og Frederik Lund Vang ett. Rasputin FK 2 ble ledet av Frederik Lund Vang.",
+   "lag": [
+    "Rasputin FK 1",
+    "Rasputin FK 2",
+    "Trailer Park Boys",
+    "San Marino",
+    "Fake Taxi"
+   ],
+   "pers": [
+    "Fred Skøien",
+    "Frederik Lund Vang"
+   ],
+   "src": "Arrangøren"
+  },
   {
    "id": "f2013-rasputin",
    "y": 2013,
@@ -5324,7 +5347,7 @@
    "y": 2015,
    "kat": "Anekdote",
    "tit": "Vinneren som ikke var påmeldt",
-   "x": "Lokomotiv Kalinka står verken i påmeldingslista eller i gruppeoppsettet for 2015. Casper De Capua var kontaktperson for STG og ble toppscorer, og han ledet Lokomotiv Kalinka året etter – så STG var trolig vinnerlaget under et foreløpig navn.",
+   "x": "Lokomotiv Kalinka står verken i påmeldingslista eller i gruppeoppsettet for 2015. Laget var påmeldt som STG, med Casper De Capua som kontaktperson – og vant cupen under et nytt navn.",
    "lag": [
     "Lokomotiv Kalinka",
     "STG"
@@ -5332,7 +5355,7 @@
    "pers": [
     "Casper De Capua"
    ],
-   "src": "Facebook 2015–2016 (tolkning)"
+   "src": "Facebook 2015 / arrangøren"
   },
   {
    "id": "f2015-toppscorere",
