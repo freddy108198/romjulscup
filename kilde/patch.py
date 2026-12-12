@@ -183,8 +183,8 @@ rep("  renderQBtn(); $('printb').hidden = !dl;", "  renderQBtn(); $('printb').hi
 rep("(async () => {\n  try {\n    if (!window.claude || !claude.use) return;",
     "(async () => {\n  try {\n    if (FB_CONFIG && !(window.claude && claude.use)) { await initWeb(); return; }\n    if (!window.claude || !claude.use) return;")
 
-rep("/* ---------- oppstart ---------- */", open('/home/claude/rc/chat.js', encoding='utf-8').read() + "\n/* ---------- oppstart ---------- */")
-rep("/* ---------- oppstart ---------- */", open('/home/claude/rc/web.js', encoding='utf-8').read() + "\n/* ---------- oppstart ---------- */")
+rep("/* ---------- oppstart ---------- */", open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'chat.js'), encoding='utf-8').read() + "\n/* ---------- oppstart ---------- */")
+rep("/* ---------- oppstart ---------- */", open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'web.js'), encoding='utf-8').read() + "\n/* ---------- oppstart ---------- */")
 
 rep("  if (yd.src) b += `<p class=\"msg\" style=\"margin:0\">Kilde: ${esc(yd.src)}</p>`;",
     "  const fo = (yd.foto||[]).filter(x => /^\\d{5,25}$/.test(String(x.id||'')));\n  if (fo.length) b += `<div><b>Bilder på Facebook</b><ul style=\"margin:4px 0 0;padding-left:18px;font-size:14px\">${fo.map(x => `<li><a href=\"https://www.facebook.com/photo/?fbid=${x.id}\" target=\"_blank\" rel=\"noopener noreferrer\">${esc(x.t||'Bilde')} ↗</a></li>`).join('')}</ul></div>`;\n  if (yd.src) b += `<p class=\"msg\" style=\"margin:0\">Kilde: ${esc(yd.src)}</p>`;")
