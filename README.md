@@ -7,7 +7,7 @@ admins logger inn med Google.
 - `kilde/src.html` – grunnlaget (samme som Claude-artifacten romjulscup-tidslinje.html)
 - `patch.py` + `web.js` – legger til Firebase-modus, Hall of Fame, årsredigering og adminstyring
 - `build.py` – setter inn Firebase-konfig og lager det ferdige dokumentet
-- **Bygg alt med `kilde/bygg.sh index.html`** (patch.py → lekpatch.py → build.py)
+- **Bygg alt med `kilde/bygg.sh`** (skriver index.html i rota) (patch.py → lekpatch.py → build.py)
 
 ## Leksikonet (desember 2026)
 - `kilde/leksikon.json` – all historikk 2013–2025: år (ingress, punkter, format, pris, bankett, lag med lagleder/tropp/resultat, kamper, tabeller), vinnere, kåringer, navnebytter, fakta/historier, regler per år, bilder, personer og åpne spørsmål (`usikre`).

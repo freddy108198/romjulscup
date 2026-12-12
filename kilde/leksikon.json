@@ -1,14 +1,14 @@
 {
- "seedv": 1,
+ "seedv": 2,
  "yrs": {
   "2013": {
-   "ingress": "Her begynte det hele. Arrangøren har bekreftet at 2013 var den første Romjulscupen i Bjørnemyrhallen. Facebook-siden fantes ikke ennå, så historien hviler på hukommelse og på lagpresentasjonene fra 2017 – og batsignalet er sendt ut for å finne mer.",
-   "note": "Første cup. FC Farsmelk vant, Vika-Taka var med fra start.",
+   "ingress": "Her begynte det hele. Den første Romjulscupen ble totaldominert av Rasputin FK 1 og Rasputin FK 2, så suverent at Rasputin trakk førstelaget etter gruppespillet for ikke å ødelegge cupen. De ble aldri sett igjen. FC Farsmelk vant, men det er det ingen som husker.",
+   "note": "Første cup. Rasputin dominerte og trakk seg, FC Farsmelk vant.",
    "punkter": [
     "Den aller første Romjulscupen",
-    "FC Farsmelk vant gutteklassen",
-    "Vika-Taka med fra første stund",
-    "Ingen Facebook-side ennå – batsignalet er sendt"
+    "Rasputin FK 1 og 2 totaldominerte gruppespillet",
+    "Rasputin FK 1 trukket for ikke å ødelegge cupen",
+    "FC Farsmelk vant – det er det ingen som husker"
    ],
    "teams": [
     {
@@ -21,9 +21,20 @@
      "t": "Vika-Taka",
      "k": "Gutter",
      "note": "Har «deltatt hvert år siden 2013»"
+    },
+    {
+     "t": "Rasputin FK 1",
+     "k": "Gutter",
+     "res": "Trakk seg",
+     "note": "Trukket etter gruppespillet for ikke å ødelegge cupen. Aldri sett igjen."
+    },
+    {
+     "t": "Rasputin FK 2",
+     "k": "Gutter",
+     "note": "Totaldominerte sammen med førstelaget. Aldri sett igjen."
     }
    ],
-   "src": "Arrangøren; Facebook: lagpresentasjoner desember 2017"
+   "src": "Arrangøren (Fred, desember 2026); Facebook: lagpresentasjoner desember 2017"
   },
   "2014": {
    "ingress": "Andre utgave, og fortsatt før Facebook-æraen. Vika-Taka tok gull med Nikko Aasen som MVP – han skal visstnok fortsatt sove med pokalen. Påmeldingsinnlegget i 2015 kalte fjorårets cup «en kjempesuksess».",
@@ -4540,7 +4551,7 @@
    "y": 2013,
    "k": "Gutter",
    "w": "FC Farsmelk",
-   "note": "Første cup. Kilde: lagpresentasjonene fra 2017."
+   "note": "Rasputin FK 1 og 2 dominerte, men førstelaget ble trukket etter gruppespillet. FC Farsmelk vant – det er det ingen som husker."
   },
   {
    "y": 2013,
@@ -5107,6 +5118,33 @@
  ],
  "fakta": [
   {
+   "id": "f2013-rasputin",
+   "y": 2013,
+   "kat": "Anekdote",
+   "tit": "Rasputin – for gode for sitt eget beste",
+   "x": "Turneringen i 2013 ble totaldominert av Rasputin FK 1 og Rasputin FK 2, på et sånt nivå at de valgte å trekke førstelaget etter gruppespillet for ikke å ødelegge cupen. De ble aldri sett igjen.",
+   "lag": [
+    "Rasputin FK 1",
+    "Rasputin FK 2"
+   ],
+   "pers": [],
+   "src": "Arrangøren"
+  },
+  {
+   "id": "f2013-rasputin-tips",
+   "y": 2013,
+   "kat": "Anekdote",
+   "tit": "Et rasende vinnertips",
+   "x": "Heller ikke sett igjen: en totalt rasende Håvard Lunde, som hadde Rasputin som vinnertips i en intern familiekonkurranse.",
+   "lag": [
+    "Rasputin FK 1"
+   ],
+   "pers": [
+    "Håvard Lunde"
+   ],
+   "src": "Arrangøren"
+  },
+  {
    "id": "f2013-forste",
    "y": 2013,
    "kat": "Rekord",
@@ -5121,12 +5159,12 @@
    "y": 2013,
    "kat": "Sluttspill",
    "tit": "FC Farsmelk – første mester",
-   "x": "FC Farsmelk vant den første cupen. I 2016 «kopierte» de triumfen, og i 2017 stilte de som tittelforsvarer.",
+   "x": "FC Farsmelk vant den første cupen, men det er det ingen som husker. I 2016 «kopierte» de triumfen, og i 2017 stilte de som tittelforsvarer.",
    "lag": [
     "FC Farsmelk"
    ],
    "pers": [],
-   "src": "Facebook, lagpresentasjon FC Farsmelk 2017"
+   "src": "Arrangøren / Facebook, lagpresentasjon FC Farsmelk 2017"
   },
   {
    "id": "f2013-vikataka",
