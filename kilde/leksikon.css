@@ -183,3 +183,10 @@ table.lkm{font-size:13.5px}.lkm td{text-align:left;padding:5px 6px;vertical-alig
 .hofx .g.wide{grid-column:1/-1}
 .hofx .g.wide ul{columns:2 300px;column-gap:28px;display:block}
 .hofx .g.wide li{display:list-item;grid-template-columns:none;margin-bottom:4px;break-inside:avoid}
+.card.story{background:linear-gradient(170deg,#fffaf0,#f7ecd6);color:#2b2214;border-top:6px solid var(--berry);gap:8px}
+.card.story .ct{display:flex;justify-content:space-between;align-items:center}
+.card.story .sy{font:800 26px/1 var(--display);color:var(--berry)}
+.card.story .kat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#8a6a2a}
+.card.story h4{margin:0;font:700 21px/1.1 var(--display);color:#1d1609}
+.card.story p{margin:0;font-size:13.5px;line-height:1.45;flex:1;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;color:#4a3d25}
+.card.story .st{display:flex;justify-content:space-between;font-size:12px;color:#8a6a2a}

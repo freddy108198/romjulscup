@@ -180,6 +180,7 @@ function openPerson(n){ if (!dlg.open) navStack.length = 0; pushNav(['person', n
 function navBack(){ navStack.pop(); const e = navStack.pop(); if (!e) return; if (e[0] === 'team') openTeam(e[1]); else if (e[0] === 'year') openYear(e[1]); else if (e[0] === 'person') openPerson(e[1]); }
 function renderDialog(){
   if (mode === 'person') renderPerson();
+  else if (mode === 'story') renderStory();
   else {
     renderDialog0();
     if (mode === 'team' && openT && (openT in groupOf)) {
@@ -221,6 +222,35 @@ function yearCard(y, i){
     return `<div class="w1"><small>${lab}</small>${h && h.w ? `<b>🏆 ${esc(h.w)}</b>` : `<b class="unk">ukjent</b>`}</div>`; };
   const pk = (yd.punkter||[]).filter(p => !/^vinner/i.test(p)).slice(0, 3);
   return `<div class="card yr" data-i="${i}"><div class="ct"><span class="big">${y.y}</span><span class="n">${ed ? ed + '. utgave' : ''}</span></div><div class="wn">${one('Gutter')}${one('Jenter')}</div>${pk.length ? `<ul class="pk">${pk.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : `<p class="pk0">${esc(yd.note || countsTxt(y.y) || '')}</p>`}<div class="st"><span>${esc(countsTxt(y.y))}</span><span class="more">Trykk for mer ›</span></div></div>`;
+}
+
+/* ----- historiekort i tidslinjen ----- */
+const STORY_SEED = Math.floor(Math.random() * 1e6);
+function storyPick(arr, n){ const a = arr.slice(); let x = STORY_SEED; for (let i = a.length - 1; i > 0; i--) { x = (x * 9301 + 49297) % 233280; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); }
+function buildItems(){
+  buildItems0();
+  const F = (LKD.fakta||[]).filter(f => f.x && f.tit && !/^(Rekord|Påmelding|Media)$/.test(f.kat||'') || /Anekdote|Bankett|Kiosk|Podkast/.test(f.kat||''));
+  const used = new Set(), out = [];
+  let mc = 0;
+  items.forEach(it => {
+    out.push(it);
+    if (it.year && !it.year.off) { const c = storyPick(F.filter(f => f.y === it.year.y && !used.has(f.id)), 1)[0]; if (c) { used.add(c.id); out.push({story:c}); } }
+    if (it.m && ++mc % 9 === 0) { const c = storyPick(F.filter(f => !used.has(f.id)), 1)[0]; if (c) { used.add(c.id); out.push({story:c}); } }
+  });
+  items = out;
+}
+function cardHtml(it, i){
+  if (!it.story) return cardHtml0(it, i);
+  const f = it.story;
+  return `<div class="card story" data-i="${i}"><div class="ct"><span class="sy">${f.y}</span><span class="kat">${esc(f.kat||'Historie')}</span></div><h4>${esc(f.tit)}</h4><p>${esc(f.x)}</p><div class="st"><span>Historie fra ${f.y}</span><span class="more">Les mer ›</span></div></div>`;
+}
+let openStory = null;
+function openItem(it){ if (it && it.story) { if (!dlg.open) navStack.length = 0; mode = 'story'; openStory = it.story; showDlg(); return; } openItem0(it); }
+function renderStory(){
+  const f = openStory; if (!f) return;
+  $('dlgt').textContent = f.tit; $('dlgs').textContent = `Historie fra Romjulscup ${f.y}` + (f.kat ? ' · ' + f.kat : '');
+  const more = storyPick((LKD.fakta||[]).filter(x => x.y === f.y && x.id !== f.id), 3);
+  $('dlgb').innerHTML = `<div class="fkl">${faktaHtml(f)}</div><div class="btns"><button type="button" class="b2 go" data-yr="${f.y}">Alt om ${f.y} ›</button></div>${more.length ? `<div><b>Mer fra ${f.y}</b><div class="fkl">${more.map(x => faktaHtml(x)).join('')}</div></div>` : ''}`;
 }
 
 /* ----- Leksikon-fanen ----- */

@@ -37,6 +37,10 @@ rep("function openYear(y){ mode = 'year'; openY = +y; showDlg(); try { history.r
 rep('function renderOldTeam(t){', 'function renderOldTeam0(t){')
 rep('function renderYear(){', 'function renderYear0(){')
 rep('function yearCard(y, i){', 'function yearCard0(y, i){')
+rep('function buildItems(){', 'function buildItems0(){')
+rep('function cardHtml(it, i){', 'function cardHtml0(it, i){')
+rep('function openItem(it){', 'function openItem0(it){')
+rep("it.night ? 'Natt mellom dagene' :", "it.night ? 'Natt mellom dagene' : it.story ? 'Historie fra ' + it.story.y :")
 rep("`<span>${champs} cuper spilt siden 2014</span>`", "`<span>${champs} cuper spilt siden ${(C.years.find(y => !y.off)||{y:2013}).y}</span>`")
 # kode og stil
 rep("/* ---------- oppstart ---------- */", open(os.path.join(D,'seed.js'), encoding='utf-8').read() + '\n' + open(os.path.join(D,'leksikon.js'), encoding='utf-8').read() + "\n/* ---------- oppstart ---------- */")
