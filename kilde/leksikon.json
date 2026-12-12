@@ -1,5 +1,5 @@
 {
- "seedv": 3,
+ "seedv": 4,
  "yrs": {
   "2013": {
    "ingress": "Her begynte det hele. Den første Romjulscupen ble totaldominert av Rasputin FK 1 og Rasputin FK 2, så suverent at Rasputin trakk førstelaget etter gruppespillet for ikke å ødelegge cupen. De ble aldri sett igjen. FC Farsmelk vant, men det er det ingen som husker.",
@@ -2473,7 +2473,9 @@
     {
      "t": "Fake Taxi",
      "k": "Gutter",
-     "g": "Grønn gruppe"
+     "g": "Grønn gruppe",
+     "l": "Frederik Lund Vang",
+     "note": "Lagleder trolig Frederik Lund Vang (ifølge arrangøren)."
     },
     {
      "t": "Vika-Taka",
@@ -5126,7 +5128,7 @@
    "y": 2013,
    "kat": "Anekdote",
    "tit": "Rasputin lever videre",
-   "x": "Rasputin FK 1 forsvant aldri helt: det samme laget har senere spilt som Trailer Park Boys, San Marino og Fake Taxi. Fred Skøien har ledet tre av dem og Frederik Lund Vang ett. Rasputin FK 2 ble ledet av Frederik Lund Vang.",
+   "x": "Rasputin FK 1 forsvant aldri helt: det samme laget har senere spilt som Trailer Park Boys, San Marino og Fake Taxi. Fred Skøien ledet de tre første, mens Fake Taxi trolig ble ledet av Frederik Lund Vang – som også ledet Rasputin FK 2 i 2013.",
    "lag": [
     "Rasputin FK 1",
     "Rasputin FK 2",
