@@ -1,5 +1,5 @@
 {
- "seedv": 4,
+ "seedv": 5,
  "yrs": {
   "2013": {
    "ingress": "Her begynte det hele. Den første Romjulscupen ble totaldominert av Rasputin FK 1 og Rasputin FK 2, så suverent at Rasputin trakk førstelaget etter gruppespillet for ikke å ødelegge cupen. De ble aldri sett igjen. FC Farsmelk vant, men det er det ingen som husker.",
@@ -4832,24 +4832,9 @@
    "Farsmelk"
   ],
   [
-   "Vintoget",
-   "Vintåget"
-  ],
-  [
    "Anders og gjengen",
    "Anders & Gjengen",
    "Anders og Gjengen"
-  ],
-  [
-   "Guttastemning",
-   "Guttastemning GK",
-   "StandardGuttaMørings",
-   "SGM",
-   "Mørings"
-  ],
-  [
-   "Ben Dover",
-   "Ben Dover BK"
   ],
   [
    "Hissige på grøten",
@@ -4857,23 +4842,10 @@
    "Hissig på grøten"
   ],
   [
-   "Alma FC",
-   "Alma",
-   "Gutta"
-  ],
-  [
-   "1450 Hooligans",
-   "Hooligans"
-  ],
-  [
    "Bjørnemyr Tigers ReUnited",
    "Bjørnemyr Tigers Reunited",
    "Bjørnemyr Tigers ReUnited 1453",
    "Bjørnemyr Tigers Reunited 1453"
-  ],
-  [
-   "Team Lakenskrekk",
-   "Team Lakenskrelk"
   ],
   [
    "Lekves leginærer",
@@ -4885,16 +4857,8 @@
    "Tekkersoslovakia"
   ],
   [
-   "En hyllest til mamma",
-   "En hyllest til mamma!"
-  ],
-  [
    "Shirts of neon",
    "Shirts of Neon"
-  ],
-  [
-   "GBC Arntzen og co.",
-   "GBC Arntzen og Co."
   ],
   [
    "3-laget",
@@ -4903,11 +4867,6 @@
   [
    "CamelToe",
    "Cameltoe"
-  ],
-  [
-   "Unge Naive",
-   "Unge naive",
-   "Unge (Naive)"
   ],
   [
    "Læik med kula",
@@ -4990,14 +4949,6 @@
    "Titsi-taka"
   ],
   [
-   "Haugstad & co",
-   "Haugstad & Co"
-  ],
-  [
-   "FC Henning",
-   "Fc Henning"
-  ],
-  [
    "Roger that",
    "Roger That"
   ],
@@ -5010,17 +4961,72 @@
    "04 Ballblitz"
   ],
   [
-   "Lokomotiv Kalinka",
-   "STG"
-  ],
-  [
    "San Marino",
    "Fake Taxi",
    "Trailer Park Boys",
    "Rasputin FK 1"
+  ],
+  [
+   "Unge Naive",
+   "Ben Dover",
+   "Lokomotiv Kalinka",
+   "STG",
+   "Ben Dover BK"
+  ],
+  [
+   "FK Forflytning",
+   "Rasputin FK 2"
+  ],
+  [
+   "Vintoget",
+   "Vintåget",
+   "Team Lakenskrekk",
+   "Team Lakenskrelk"
+  ],
+  [
+   "Gretne Gamle Karer",
+   "Guttastemning",
+   "StandardGuttaMørings",
+   "Guttastemning GK",
+   "SGM",
+   "Mørings"
+  ],
+  [
+   "1-4-5-smultring",
+   "Kompani Bang"
+  ],
+  [
+   "Vi fant Ø på en rasteplass",
+   "GBC Arntzen og co."
+  ],
+  [
+   "7 Flasker Vodka",
+   "(T)unge Spillere"
+  ],
+  [
+   "Haugstad & co",
+   "Haugstad og gjengen",
+   "Neinei Toure",
+   "Ribba IL"
+  ],
+  [
+   "FC Henning",
+   "De Verste Jentene",
+   "Hooligans",
+   "1450 Hooligans"
+  ],
+  [
+   "Alma FC",
+   "Gutta",
+   "En hyllest til mamma",
+   "Alma"
   ]
  ],
  "usikre": [
+  {
+   "tema": "Koblet etter lagleder (12. des)",
+   "tekst": "Etter regelen «samme lagleder = samme lag» er disse koblet: STG/Lokomotiv Kalinka → Ben Dover → Unge Naive (Casper De Capua). Rasputin FK 2 → FK Forflytning (Frederik Lund Vang). Team Lakenskrekk → Vintåget/Vintoget (Gry Svae). Guttastemning/StandardGuttaMørings → Gretne Gamle Karer (Henrik Lundqvist). Kompani Bang → 1-4-5-smultring (Lars Bang-Ellingsen). GBC Arntzen og co. → Vi fant Ø på en rasteplass (Mats Arntzen). (T)unge Spillere → 7 Flasker Vodka (Omar Herrada Berg). Ribba IL → Neinei Toure → Haugstad og gjengen → Haugstad & co (Sondre Haugstad). Hooligans → De Verste Jentene → FC Henning (June Sandnes). En hyllest til mamma → Gutta → Alma FC (Tallak). Ikke koblet: Better Call Sjur 2026 (Bjørn Henrik Nordlund Lundqvist – samme som Henrik Lundqvist?) og 2 girls, 1 romjulscup 2015 (M. J. Arntsen – samme som Mats Arntzen?). Si fra hvis noe er feil."
+  },
   {
    "tema": "2013–2014",
    "tekst": "Facebook-siden teller fra 2014 («Fjorårets cup» i 2015, «Tiende året på rad» i 2025), mens arrangøren har bekreftet 2013 som første cup. Hvem vant jenteklassen i 2013 og 2014, og var det jentelag i det hele tatt? Hvilke andre lag var med?"
@@ -5072,22 +5078,6 @@
   {
    "tema": "2019: Kamp 21",
    "tekst": "Wonder Bois–Real Nesodden er lest som 1–0 i siste gjennomgang (usikkert), men som 1–6 tidligere. Hva var riktig? Kamp 20 (Lucky Losers–Team Lakenskrekk 0–6) er også usikkert lest."
-  },
-  {
-   "tema": "Team Lakenskrekk, Vintåget og Vintoget",
-   "tekst": "Gry M. M. Svae ledet Team Lakenskrekk i 2016 og Vintåget i 2017, og i 2019 står Vintåget på oppsettet, men Team Lakenskrekk på resultatarket. Vintoget spilte finale i 2023. Er alle dette samme lag?"
-  },
-  {
-   "tema": "De Verste Jentene og FC Henning",
-   "tekst": "Begge er knyttet til June M. Sandnes, men den gamle databasen oppgir Elisabeth Fagereng som lagleder for FC Henning i 2017. Er De Verste Jentene (2016) og FC Henning (2017–) samme lag?"
-  },
-  {
-   "tema": "Casper De Capuas lag",
-   "tekst": "Lokomotiv Kalinka (2016), Ben Dover (2017) og Unge Naive (2018) hadde alle Casper De Capua som lagleder. Skal de regnes som samme lag? Er Ben Dover i 2022 samme lag som Ben Dover i 2017?"
-  },
-  {
-   "tema": "Haugstad-lagene",
-   "tekst": "Ribba IL (K. og S. Haugstad, 2015), Neinei Toure (Sondre Haugstad, 2016), Haugstad og gjengen (2019) og Haugstad & Co (2022–2026). Samme lag?"
   },
   {
    "tema": "Tunnelsyn 2015 og 2024",
