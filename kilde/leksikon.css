@@ -190,3 +190,12 @@ table.lkm{font-size:13.5px}.lkm td{text-align:left;padding:5px 6px;vertical-alig
 .card.story h4{margin:0;font:700 21px/1.1 var(--display);color:#1d1609}
 .card.story p{margin:0;font-size:13.5px;line-height:1.45;flex:1;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;color:#4a3d25}
 .card.story .st{display:flex;justify-content:space-between;font-size:12px;color:#8a6a2a}
+
+.lkros{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 12px}
+.lkros li{display:grid;line-height:1.25;padding:3px 0;border-bottom:1px solid var(--line)}
+.lkros small{font-size:11.5px;color:var(--muted)}.lkros i{font-style:normal;font-weight:600}
+.lky .ld .linkb{font-size:inherit}
+.khl{display:grid;gap:8px;margin-top:6px}
+.kh{background:var(--bg);border-radius:12px;padding:8px 10px;display:grid;gap:6px}
+.khh{display:grid}.khh>.linkb{font-weight:700;text-align:left;justify-self:start}.khh small{font-size:12px;color:var(--muted)}
+.khy{display:flex;flex-wrap:wrap;gap:4px 10px}.khy span{display:inline-flex;align-items:center;gap:4px;font-size:13px}.khy .rb{margin-left:0}.khy small{font-size:11.5px;color:var(--muted)}

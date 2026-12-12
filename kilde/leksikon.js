@@ -63,6 +63,30 @@ const teamRec = name => { const I = lkIndex(); return I.T[idOf(name)] || null; }
 const persRec = name => { const I = lkIndex(); return I.P[pkey(name)] || I.P[PERS_SAME[pkey(name)]] || null; };
 const tlink = (name, label) => isTeam(name) ? `<button type="button" class="linkb" data-team="${esc(name)}">${esc(label ?? name)}</button>` : esc(label ?? name);
 const plink = (name, label) => name ? `<button type="button" class="linkb lp" data-pers="${esc(name)}">${esc(label ?? name)}</button>` : '';
+const splitL = l => String(l||'').split(/\s+og\s+|\s*\/\s*|,\s*/).map(x => x.trim()).filter(x => x.length > 2);
+const leadLinks = l => splitL(l).map(n => plink(n)).join(' og ');
+function rosterHtml(o){
+  const R = {};
+  o.ylist.filter(e => e.y < 2026 || e.cur).forEach(e => {
+    const add = (n, role) => { const p = persRec(n), k = p ? p.k : pkey(n); if (!k) return; const r = R[k] = R[k] || {n: p ? p.n : n, ys:new Set(), l:false, s:false}; r.ys.add(e.y); r[role] = true; };
+    splitL(e.l).forEach(n => add(n, 'l')); (e.sp||[]).forEach(n => add(n, 's'));
+  });
+  const list = Object.values(R).map(r => ({...r, ys:[...r.ys].sort((a,b) => a-b)})).sort((a,b) => b.ys.length - a.ys.length || b.ys[b.ys.length-1] - a.ys[a.ys.length-1] || a.n.localeCompare(b.n,'nb'));
+  if (!list.length) return '';
+  return `<div><b>Spillere og lagledere gjennom årene</b> <span class="msg">(${list.length})</span><ul class="lkros">${list.map(r => `<li>${plink(r.n)}<small>${r.l ? `<i>${r.s ? 'lagleder og spiller' : 'lagleder'}</i> · ` : ''}${r.ys.join(', ')}</small></li>`).join('')}</ul><p class="msg" style="margin:4px 0 0">Bygger på troppslister og lagledere som er registrert. Mangler noen? Skriv i chatten.</p></div>`;
+}
+function kampHist(h, a){
+  const one = s => {
+    if (!s.team) return '';
+    const o = teamRec(s.team), past = o ? o.ylist.filter(e => e.y < 2026) : [], pm = o ? o.m.filter(m => !m.cur) : [], w = wdl(pm);
+    if (!past.length) return `<div class="kh"><div class="khh">${tlink(s.team)}<small>Første gang med i cupen</small></div></div>`;
+    const best = past.reduce((b, e) => (RES_RANK[e.res] ?? -2) > (RES_RANK[b.res] ?? -2) ? e : b, past[0]);
+    const sub = [`${past.length} ${past.length === 1 ? 'deltakelse' : 'deltakelser'}`, o.ti.length ? `🏆 ${o.ti.length} ${o.ti.length === 1 ? 'tittel' : 'titler'}` : '', w.n ? `${w.v}-${w.u}-${w.t} i kjente kamper` : '', !o.ti.length && best.res ? `beste: ${best.res.toLowerCase()} ${best.y}` : ''].filter(Boolean).join(' · ');
+    return `<div class="kh"><div class="khh">${tlink(s.team)}<small>${esc(sub)}</small></div><div class="khy">${past.slice().reverse().map(e => `<span>${ylink(e.y)}${key(e.as) !== key(s.team) ? `<small>som ${esc(e.as)}</small>` : ''}${e.res ? resBadge(e.res) : '<small class="msg">resultat ukjent</small>'}</span>`).join('')}</div></div>`;
+  };
+  const x = one(h) + one(a);
+  return x ? `<div><b>Tidligere deltakelser</b><div class="khl">${x}</div></div>` : '';
+}
 const ylink = y => `<button type="button" class="linkb" data-yr="${y}">${y}</button>`;
 function linkify(text, lag, pers){
   let s = esc(text || ''); const tok = [];
@@ -88,10 +112,11 @@ function teamLeksHtml(t){
     const ms = o.m.filter(m => m.y === e.y), sp = e.sp || [];
     const det = ms.length || sp.length || e.note;
     const inner = (e.note ? `<p class="msg">${esc(e.note)}</p>` : '') + (ms.length ? `<table class="lkm">${ms.map(m => `<tr><td>${esc(m.t||'')}</td><td>${esc(m.s||'')}</td><td>mot ${tlink(m.opp)}</td><td><b>${score(m)}</b>${m.pen ? ` <small>${esc(m.pen)}</small>` : ''}${m.note ? ` <small>${esc(m.note)}</small>` : ''}</td></tr>`).join('')}</table>` : '') + (sp.length ? `<p class="sp"><b>Tropp:</b> ${sp.map(n => plink(n)).join(', ')}</p>` : '');
-    const head = `<span class="y">${e.y}</span><span class="nm">${esc(e.as)}${e.g ? ` <small>· ${esc(e.g)}</small>` : ''}</span><span class="ld">${e.l ? 'Lagleder: ' + esc(e.l) : ''}</span>${resBadge(e.res)}`;
+    const head = `<span class="y">${e.y}</span><span class="nm">${esc(e.as)}${e.g ? ` <small>· ${esc(e.g)}</small>` : ''}</span><span class="ld">${e.l ? 'Lagleder: ' + leadLinks(e.l) : ''}</span>${resBadge(e.res)}`;
     return det ? `<details class="lky"><summary>${head}</summary><div class="lkyb"><div class="btns" style="margin:0 0 6px">${e.y < 2026 ? `<button type="button" class="mini" data-yr="${e.y}">Hele ${e.y} ›</button>` : ''}${e.l ? plink(String(e.l).split(/\s+og\s+|,\s*/)[0], 'Om lagleder ›') : ''}</div>${inner}</div></details>` : `<div class="lky nodet"><div class="sm">${head}</div></div>`;
   }).join('');
   b += `<div><b>År for år</b><div class="lkyl">${rows || '<p class="msg">Ingen år registrert.</p>'}</div></div>`;
+  b += rosterHtml(o);
   const aw = o.aw; if (aw.length) b += `<div><b>Kåringer</b><ul class="lkul">${aw.map(a => `<li>${ylink(a.y)} ${esc(a.t)}: ${plink(a.n)}</li>`).join('')}</ul></div>`;
   const fk = uniq(o.fakta); if (fk.length) b += `<div><b>Historier og fakta</b><div class="fkl">${fk.sort((a,b) => a.y - b.y).map(f => faktaHtml(f, true)).join('')}</div></div>`;
   if (o.bilder.length) b += `<div><b>Bilder</b><div class="lkgal">${o.bilder.map(figHtml).join('')}</div></div>`;
@@ -187,6 +212,7 @@ function renderDialog(){
       const box = [...$('dlgb').children].find(d => d.tagName === 'DIV' && d.firstElementChild && d.firstElementChild.tagName === 'B' && d.firstElementChild.textContent === 'Historikk');
       const html = `<details class="ymd lkh" open><summary>Lagets historikk</summary><div class="kd">${teamLeksHtml(openT)}</div></details>`;
       if (box) box.outerHTML = html; else $('dlgb').insertAdjacentHTML('afterbegin', html);
+      if (leader[openT]) $('dlgb').insertAdjacentHTML('afterbegin', `<p style="margin:0"><b>Lagleder:</b> ${leadLinks(leader[openT])}</p>`);
     }
   }
   const nb = $('dlgback'); if (nb) nb.hidden = navStack.length < 2 || !['team','year','person'].includes(mode);

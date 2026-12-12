@@ -249,7 +249,7 @@ function renderKamp(){
   const m = M.find(x => x.n === openN), r = res(openN), [h,a] = C.side[openN], st = status(m);
   $('dlgt').textContent = `Kamp ${m.n} · ${m.stage}`;
   $('dlgs').textContent = `${DAYN[m.day]} kl. ${m.t} · Bjørnemyrhallen · ${m.k === 'Jenter' ? 'Jenteklassen' : 'Gutteklassen'} · ${st === 'done' ? 'Ferdigspilt' : st === 'live' ? 'Pågår nå' : st === 'wait' ? 'Venter på resultat' : 'Ikke spilt'}`;
-  const side = s => s.team ? `<button type="button" class="linkb" data-team="${esc(s.team)}">${esc(s.team)}</button>${leader[s.team]?`<small>Lagleder: ${esc(leader[s.team])}</small>`:''}` : `${esc(s.label)}${s.prov?`<small>nå: ${esc(s.prov)}</small>`:''}`;
+  const side = s => s.team ? `<button type="button" class="linkb" data-team="${esc(s.team)}">${esc(s.team)}</button>${leader[s.team]?`<small>Lagleder: ${splitL(leader[s.team]).map(n => plink(n)).join(' og ')}</small>`:''}` : `${esc(s.label)}${s.prov?`<small>nå: ${esc(s.prov)}</small>`:''}`;
   let b = `<div class="kd"><div class="sc"><div class="t">${side(h)}</div><b>${r ? r.h + '–' + r.a : '–'}</b><div class="t">${side(a)}</div></div>`;
   if (r && r.w && r.h === r.a) b += `<p class="msg" style="margin:0;text-align:center">Avgjort på sudden death: ${esc((r.w==='h'?h:a).team||'')}</p>`;
   if (r && r.g && ((r.g.h||[]).length || (r.g.a||[]).length)) b += `<div><b>Målscorere</b><div class="msg">${esc(h.team||h.label)}: ${gfmt(r.g.h)||'–'}<br>${esc(a.team||a.label)}: ${gfmt(r.g.a)||'–'}</div></div>`;
@@ -258,7 +258,8 @@ function renderKamp(){
   if (nxt) b += `<p class="msg" style="margin:0">Vinneren går videre til ${esc(nxt.stage)} (${nxt.day === '2. juledag' ? 'lør' : 'søn'} ${nxt.t}).</p>`;
   const pm = prevMeetings(h.team, a.team);
   if (pm.length) b += `<div><b>Tidligere møter</b><ul style="margin:4px 0 0;padding-left:18px;font-size:14px">${pm.map(x => `<li><button type="button" class="linkb" data-yr="${x.y}">${x.y}</button> ${esc(x.s||'')}: ${esc(x.h)} ${x.hs!=null?esc(x.hs)+'–'+esc(x.as):'–'} ${esc(x.a)}</li>`).join('')}</ul></div>`;
-  [h,a].forEach(s => { if (!s.team) return; const th = teamHistory(s.team), ty = teamYears(s.team); if (th.length || ty.length) b += `<div class="msg"><b>${esc(s.team)}</b>: ${th.length?'🏆 '+esc(th.join(', '))+' · ':''}${ty.length?'med '+ty.length+' gang'+(ty.length>1?'er':'')+' før ('+ty.map(x=>x.y).join(', ')+')':'første gang med'}</div>`; });
+  b += kampHist(h, a);
+  if (0) [h,a].forEach(s => { if (!s.team) return; const th = teamHistory(s.team), ty = teamYears(s.team); if (th.length || ty.length) b += `<div class="msg"><b>${esc(s.team)}</b>: ${th.length?'🏆 '+esc(th.join(', '))+' · ':''}${ty.length?'med '+ty.length+' gang'+(ty.length>1?'er':'')+' før ('+ty.map(x=>x.y).join(', ')+')':'første gang med'}</div>`; });
   if (admin) b += `<div class="btns"><button type="button" class="b2 go" data-kgoals="${m.n}">Målscorere</button></div>`;
   $('dlgb').innerHTML = b + '</div>';
 }
