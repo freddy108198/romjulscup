@@ -69,7 +69,7 @@ td .cm{display:block;background:none;color:var(--acc);text-decoration:underline;
 <h1>Bygg fantasylaget ditt</h1>
 <p>Velg fire utespillere, en keeper og en innbytter fra seks ulike lag, for høyst 60 pepperkaker. Sett opp laget selv, eller be om et forslag.</p>
 <div class="nums"><div><b id="tx"></b>forventede poeng</div><div><b id="tp"></b>av 60 pepperkaker</div></div>
-<div class="tabs" id="pre" role="group" aria-label="Laget"><button data-i="u" aria-controls="ut">Utelukk lag</button><button data-i="b">Høyest xPts</button><button data-i="x">Tøm laget</button></div>
+<div class="tabs" id="pre" role="group" aria-label="Laget"><button data-i="u" aria-controls="ut">Utelukk lag</button><button data-i="b">Vis laget med høyest xPts</button><button data-i="x">Tøm laget</button></div>
 <div id="ut" hidden></div></div>
 <div><div class="pitch"><svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="2.5" aria-hidden="true"><g><rect x="1" y="1" width="98" height="98" rx="5" vector-effect="non-scaling-stroke" stroke-dasharray="1 5" stroke-linecap="round"/></g></svg><button id="hj"></button><p id="pd" role="status"></p><div id="team"></div><div class="sum"><span id="s1"></span><span id="s2"></span></div></div><div class="tabs get"><button id="pdf" hidden>Last ned PDF</button><button id="cp">Kopier laget</button></div><p id="msg" role="status"></p></div>
 </div></section>
@@ -150,7 +150,7 @@ const hjKnapp=()=>{const n=S.filter(i=>i!=null).length,b=$('hj');b.disabled=egne
 // Velg lag: beholder spillerne som er valgt for hånd. beste=true gir laget med høyest xPts
 const hjelp=(beste=false)=>{calc();act=null;const F=[0,1,2,3,4,5].map(s=>egne.has(s)?S[s]:null);const b=beste?best(F)[0]:forslag(F);let m;
 if(!b)m=egne.size?'Det går ikke å fylle laget rundt de du har valgt. Bytt ut en dyr spiller eller ta inn igjen noen lag.':'Du har utelukket så mange lag at det ikke går å fylle seks plasser. Ta inn igjen noen.';
-else{S=b[1].slice();const d=beste?0:b[2]-b[0];m=(d<.05?'Laget med høyest xPts':no(d)+' xPts under det aller beste laget')+(ute.size?' uten '+(ute.size>3?ute.size+' lag':[...ute].map(t=>T[t].n).join(', ')):'')+(egne.size?' rundt dine valg':'')+'.'}
+else{S=b[1].slice();const d=beste?0:b[2]-b[0];m=(d<.05?'Laget med høyest xPts':no(d)+' xPts under det aller beste laget')+(ute.size?' uten '+(ute.size>3?ute.size+' lag':[...ute].map(t=>T[t].n).join(', ')):'')+(egne.size?' rundt dine valg':'')+'.'+(beste?' Det er alltid det samme. Trykk «Gi meg et nytt forslag» for å variere.':'')}
 draw();$('pd').textContent=m};
 $('hj').onclick=()=>hjelp();
 const utDraw=()=>{$('ut').hidden=!panel;const b=$('pre').querySelector('[data-i=u]');b.setAttribute('aria-expanded',panel);b.setAttribute('aria-pressed',ute.size>0);b.textContent=ute.size?'Utelukk lag ('+ute.size+')':'Utelukk lag';const k=(f,h)=>`<p>${h}</p><div class="tabs">`+T.map((t,i)=>[t,i]).filter(([t])=>f(t)).sort((a,b)=>b[0].b-a[0].b).map(([t,i])=>`<button data-u="${i}" aria-pressed="${ute.has(i)}">${e(t.n)}</button>`).join('')+'</div>';$('ut').innerHTML=k(t=>t.g!=='J','Trykk på lagene du ikke vil ha spillere fra. Guttelag:')+k(t=>t.g==='J','Jentelag:')+(ute.size?'<div class="tabs last"><button data-u="n">Ta inn alle igjen</button></div>':'')};
